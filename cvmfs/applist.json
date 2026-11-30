@@ -4547,6 +4547,18 @@
             ]
         },
         {
+            "application": "protoqc_0.1.0_20261129",
+            "categories": [
+                "quality control"
+            ]
+        },
+        {
+            "application": "protoqc_arm64_0.1.0_20261129",
+            "categories": [
+                "quality control"
+            ]
+        },
+        {
             "application": "pycortex_1.4.0_20261112",
             "categories": [
                 "functional imaging",
