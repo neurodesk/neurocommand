@@ -35,9 +35,10 @@ import tempfile
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -52,6 +53,13 @@ UNIT_TEST_COMMAND = [sys.executable, "maintenance/check.py", "tests"]
 MAX_UNIT_TEST_OUTPUT_LINES = 80
 MAX_PR_BODY_DIFF_CHARS = 15_000
 MAX_PR_COMMENT_DIFF_CHARS = 55_000
+GITHUB_REQUEST_TIMEOUT_SECONDS = 30.0
+GITHUB_REQUEST_MAX_ATTEMPTS = 4
+GITHUB_REQUEST_RETRY_DELAY_SECONDS = 1.0
+GITHUB_REQUEST_MAX_RETRY_DELAY_SECONDS = 60.0
+RETRYABLE_HTTP_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
+RETRYABLE_HTTP_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "PATCH", "DELETE"})
+TRANSIENT_REQUEST_ERRORS = (URLError, HTTPException, TimeoutError, ConnectionError)
 
 
 @dataclass
@@ -253,6 +261,19 @@ def require_token() -> str:
     return token
 
 
+def _retry_delay_seconds(exc: HTTPError, attempt: int, base_delay: float) -> float:
+    backoff = base_delay * (2 ** (attempt - 1))
+    retry_after = exc.headers.get("Retry-After") if exc.headers else None
+    if retry_after is not None:
+        try:
+            parsed = float(retry_after.strip())
+        except ValueError:
+            parsed = None
+        if parsed is not None and parsed >= 0:
+            return min(max(parsed, backoff), GITHUB_REQUEST_MAX_RETRY_DELAY_SECONDS)
+    return min(backoff, GITHUB_REQUEST_MAX_RETRY_DELAY_SECONDS)
+
+
 def github_request(
     method: str,
     api_url: str,
@@ -260,6 +281,10 @@ def github_request(
     token: str,
     query: Optional[Dict[str, Any]] = None,
     payload: Optional[Dict[str, Any]] = None,
+    *,
+    attempts: int = GITHUB_REQUEST_MAX_ATTEMPTS,
+    retry_delay_seconds: float = GITHUB_REQUEST_RETRY_DELAY_SECONDS,
+    timeout_seconds: float = GITHUB_REQUEST_TIMEOUT_SECONDS,
 ) -> Any:
     url = f"{api_url.rstrip('/')}{path}"
     if query:
@@ -269,22 +294,51 @@ def github_request(
     if payload is not None:
         data = json.dumps(payload).encode("utf-8")
 
-    req = Request(
-        url,
-        method=method,
-        data=data,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {token}",
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
-    )
+    upper_method = method.upper()
+    max_attempts = max(1, attempts) if upper_method in RETRYABLE_HTTP_METHODS else 1
 
-    with urlopen(req) as resp:
-        body = resp.read().decode("utf-8")
-        if not body:
-            return None
-        return json.loads(body)
+    for attempt in range(1, max_attempts + 1):
+        req = Request(
+            url,
+            method=upper_method,
+            data=data,
+            headers={
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {token}",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+        )
+        try:
+            with urlopen(req, timeout=timeout_seconds) as resp:
+                body = resp.read().decode("utf-8")
+                if not body:
+                    return None
+                return json.loads(body)
+        except HTTPError as exc:
+            if attempt == max_attempts or exc.code not in RETRYABLE_HTTP_STATUS_CODES:
+                raise
+            delay = _retry_delay_seconds(exc, attempt, retry_delay_seconds)
+            exc.close()
+            print(
+                f"WARNING: GitHub API {upper_method} {path} failed with HTTP "
+                f"{exc.code} (attempt {attempt}/{max_attempts}); retrying in "
+                f"{delay:.1f}s",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
+        except TRANSIENT_REQUEST_ERRORS as exc:
+            if attempt == max_attempts:
+                raise
+            delay = min(
+                retry_delay_seconds * (2 ** (attempt - 1)),
+                GITHUB_REQUEST_MAX_RETRY_DELAY_SECONDS,
+            )
+            print(
+                f"WARNING: GitHub API {upper_method} {path} failed with {exc} "
+                f"(attempt {attempt}/{max_attempts}); retrying in {delay:.1f}s",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
 
 
 def github_paginated_get(
@@ -830,6 +884,9 @@ def merge_pull_request(
             if exc.code not in (405, 409) or attempt == attempts:
                 break
             time.sleep(retry_delay_seconds)
+        except TRANSIENT_REQUEST_ERRORS as exc:
+            last_error = str(exc) or exc.__class__.__name__
+            break
     return f"failed ({last_error})"
 
 
