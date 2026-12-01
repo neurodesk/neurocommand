@@ -28,13 +28,16 @@ import argparse
 import copy
 import difflib
 import json
+import math
 import os
+import ssl
 import subprocess
 import sys
 import tempfile
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from http.client import HTTPException
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence
@@ -261,17 +264,38 @@ def require_token() -> str:
     return token
 
 
-def _retry_delay_seconds(exc: HTTPError, attempt: int, base_delay: float) -> float:
-    backoff = base_delay * (2 ** (attempt - 1))
+def _parse_retry_after(value: str) -> Optional[float]:
+    stripped = value.strip()
+    try:
+        seconds = float(stripped)
+    except ValueError:
+        try:
+            retry_at = parsedate_to_datetime(stripped)
+        except (TypeError, ValueError):
+            return None
+        if retry_at.tzinfo is None:
+            retry_at = retry_at.replace(tzinfo=timezone.utc)
+        return max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+    if not math.isfinite(seconds) or seconds < 0:
+        return None
+    return seconds
+
+
+def _retry_delay_seconds(
+    exc: HTTPError, attempt: int, base_delay: float
+) -> Optional[float]:
+    """Return how long to sleep before retrying, or None to abort retries."""
+    backoff = min(
+        base_delay * (2 ** (attempt - 1)), GITHUB_REQUEST_MAX_RETRY_DELAY_SECONDS
+    )
     retry_after = exc.headers.get("Retry-After") if exc.headers else None
     if retry_after is not None:
-        try:
-            parsed = float(retry_after.strip())
-        except ValueError:
-            parsed = None
-        if parsed is not None and parsed >= 0:
-            return min(max(parsed, backoff), GITHUB_REQUEST_MAX_RETRY_DELAY_SECONDS)
-    return min(backoff, GITHUB_REQUEST_MAX_RETRY_DELAY_SECONDS)
+        parsed = _parse_retry_after(retry_after)
+        if parsed is not None:
+            if parsed > GITHUB_REQUEST_MAX_RETRY_DELAY_SECONDS:
+                return None
+            return max(parsed, backoff)
+    return backoff
 
 
 def github_request(
@@ -318,6 +342,8 @@ def github_request(
             if attempt == max_attempts or exc.code not in RETRYABLE_HTTP_STATUS_CODES:
                 raise
             delay = _retry_delay_seconds(exc, attempt, retry_delay_seconds)
+            if delay is None:
+                raise
             exc.close()
             print(
                 f"WARNING: GitHub API {upper_method} {path} failed with HTTP "
@@ -327,7 +353,10 @@ def github_request(
             )
             time.sleep(delay)
         except TRANSIENT_REQUEST_ERRORS as exc:
-            if attempt == max_attempts:
+            if attempt == max_attempts or (
+                isinstance(exc, URLError)
+                and isinstance(exc.reason, ssl.SSLCertVerificationError)
+            ):
                 raise
             delay = min(
                 retry_delay_seconds * (2 ** (attempt - 1)),
@@ -886,6 +915,19 @@ def merge_pull_request(
             time.sleep(retry_delay_seconds)
         except TRANSIENT_REQUEST_ERRORS as exc:
             last_error = str(exc) or exc.__class__.__name__
+            # The merge may have completed before the connection dropped;
+            # confirm the PR's state so source PRs are closed if it landed.
+            try:
+                pr_state = github_request(
+                    "GET",
+                    api_url,
+                    f"/repos/{repo}/pulls/{pr_number}",
+                    token,
+                )
+            except (HTTPError, *TRANSIENT_REQUEST_ERRORS):
+                pr_state = None
+            if isinstance(pr_state, dict) and pr_state.get("merged"):
+                return "merged"
             break
     return f"failed ({last_error})"
 
