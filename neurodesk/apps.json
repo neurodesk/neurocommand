@@ -4008,6 +4008,25 @@
                 "version": "20260527",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "gouhfi 2.0.1": {
+                "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image segmentation"
+        ],
+        "citation": "@article{fortin2025gouhfi,\n  title={GOUHFI: a novel contrast- and resolution-agnostic segmentation tool for Ultra-High Field MRI},\n  author={Fortin, Marc-Antoine and Kristoffersen, Anne Louise and Larsen, Michael Staff and Lamalle, Laurent and Stirnberg, Ruediger and Goa, Paal Erik},\n  journal={arXiv preprint arXiv:2505.11445},\n  year={2025},\n  doi={10.48550/arXiv.2505.11445}\n}",
+        "description": "GOUHFI is a fully automatic, contrast- and resolution-agnostic, DL-based brain segmentation tool optimized for Ultra-High Field MRI (UHF-MRI)"
+    },
+    "gouhfi_arm64": {
+        "apps": {
+            "gouhfi_arm64 2.0.1": {
+                "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -4427,6 +4446,16 @@
             },
             "itksnapGUI-itksnap 4.4.0": {
                 "version": "20260117",
+                "exec": "itksnap",
+                "apptainer_args": []
+            },
+            "itksnap 4.6.0": {
+                "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "itksnapGUI-itksnap 4.6.0": {
+                "version": "20261201",
                 "exec": "itksnap",
                 "apptainer_args": []
             }
@@ -5773,7 +5802,7 @@
                 "apptainer_args": []
             },
             "mne 1.13.2": {
-                "version": "20261126",
+                "version": "20261129",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -5787,7 +5816,7 @@
     "mne_arm64": {
         "apps": {
             "mne_arm64 1.13.2": {
-                "version": "20261126",
+                "version": "20261129",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6205,7 +6234,7 @@
     "mrtrix3src": {
         "apps": {
             "mrtrix3src latest": {
-                "version": "20261127",
+                "version": "20261201",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7454,7 +7483,7 @@
     "protoqc": {
         "apps": {
             "protoqc 0.1.0": {
-                "version": "20261129",
+                "version": "20261201",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7467,7 +7496,7 @@
     "protoqc_arm64": {
         "apps": {
             "protoqc_arm64 0.1.0": {
-                "version": "20261129",
+                "version": "20261201",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7785,7 +7814,7 @@
                 "apptainer_args": []
             },
             "qsmxt 12.2.0": {
-                "version": "20261122",
+                "version": "20261201",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -7890,6 +7919,24 @@
             },
             "qsmxt 9.8.0": {
                 "version": "20260721",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image reconstruction",
+            "phase processing",
+            "quantitative imaging",
+            "structural imaging",
+            "workflows"
+        ],
+        "citation": "Stewart AW, Robinson SD, O\u2019Brien K, Jin J, Widhalm G, Hangel G, Walls A, Goodwin J, Eckstein K, Tourell M, Morgan C, Narayanan A, Barth M, Bollmann S. \u201cQSMxT: Robust masking and artifact reduction for quantitative susceptibility mapping\u201d. Magnetic resonance in medicine 87.3 (2022): 1289-1300. https://doi.org/10.1002/mrm.29048",
+        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 12.2.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
+    },
+    "qsmxt_arm64": {
+        "apps": {
+            "qsmxt_arm64 12.2.0": {
+                "version": "20261201",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8924,6 +8971,11 @@
                 "version": "20261010",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "spmpython 26.10.1": {
+                "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -8939,6 +8991,11 @@
         "apps": {
             "spmpython_arm64 25.1.2.post2": {
                 "version": "20261010",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "spmpython_arm64 26.10.1": {
+                "version": "20261201",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9346,6 +9403,11 @@
                 "version": "20261119",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "topofit 0.9.0": {
+                "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -9711,6 +9773,11 @@
             },
             "webknossos 5.1.0": {
                 "version": "20261127",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "webknossos 5.2.0": {
+                "version": "20261201",
                 "exec": "",
                 "apptainer_args": []
             }
