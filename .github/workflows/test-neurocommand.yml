@@ -86,14 +86,11 @@ jobs:
         cvmfs: [enabled, disabled]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Login to GHCR
-        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
-        with:
-          registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
       - name: Pull neurocommand image
-        run: docker pull "$NEUROCOMMAND_IMAGE"
+        env:
+          GHCR_USERNAME: ${{ github.repository_owner }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/workflows/scripts/pull_ghcr_image.sh "$NEUROCOMMAND_IMAGE"
       # The image runs Apptainer with setuid disabled, as neurodesktop does, so
       # it needs user namespaces. Ubuntu 24.04 denies them to unconfined
       # processes, including those in privileged containers.
