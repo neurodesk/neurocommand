@@ -281,10 +281,9 @@ def record_gui_profiles(
                     if process.poll() is not None:
                         output.seek(0)
                         log_tail = output.read()[-4000:]
-                        if (
-                            _is_invalid_strace_syscall_error(log_tail)
-                            and candidate_index + 1 < len(STRACE_TRACE_CANDIDATES)
-                        ):
+                        if _is_invalid_strace_syscall_error(
+                            log_tail
+                        ) and candidate_index + 1 < len(STRACE_TRACE_CANDIDATES):
                             candidate_index += 1
                             continue
                         raise ValueError(
@@ -338,10 +337,9 @@ def record_cli_profile(image: Path, traces: Path, profile: PrefetchProfile) -> N
                 if returncode != 0:
                     output.seek(0)
                     log_tail = output.read()[-4000:]
-                    if (
-                        _is_invalid_strace_syscall_error(log_tail)
-                        and candidate_index + 1 < len(STRACE_TRACE_CANDIDATES)
-                    ):
+                    if _is_invalid_strace_syscall_error(
+                        log_tail
+                    ) and candidate_index + 1 < len(STRACE_TRACE_CANDIDATES):
                         continue
                     raise ValueError(
                         f"CLI profile {command} failed with exit code {returncode}: "

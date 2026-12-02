@@ -952,9 +952,7 @@ def test_reconciler_adds_startup_hook_for_manifest_declared_module_trigger(tmp_p
     assert TRIGGER in tcl_text
 
 
-def test_record_cli_profile_falls_back_on_invalid_strace_syscall(
-    tmp_path, monkeypatch
-):
+def test_record_cli_profile_falls_back_on_invalid_strace_syscall(tmp_path, monkeypatch):
     image = tmp_path / "demo.simg"
     image.mkdir()
     traces = tmp_path / "traces"
