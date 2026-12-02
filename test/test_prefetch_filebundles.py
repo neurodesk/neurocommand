@@ -8,7 +8,11 @@ import sys
 
 import pytest
 
-from artifact_renderer import read_container_inventory, render_module
+from artifact_renderer import (
+    PREFETCH_MANIFEST_RELPATH,
+    read_container_inventory,
+    render_module,
+)
 from cvmfs import prefetch_filebundles as prefetch
 from cvmfs import reconcile_module_files as reconcile
 from test.support.module_engines import module_init
@@ -18,6 +22,13 @@ from test.support.shell import clean_env
 
 IMAGE = "fsl_6.0.7.23_20261013"
 TRIGGER = ".neurodesk-startup"
+
+
+def _write_prefetch_manifest(image: Path, payload: dict) -> Path:
+    manifest = image / PREFETCH_MANIFEST_RELPATH
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return manifest
 
 
 @pytest.fixture
@@ -35,6 +46,8 @@ def repository(tmp_path):
     for name in ("fsl", "fsleyes"):
         (fsl / "bin" / name).write_text("#!/bin/bash\n")
     (fsl / "etc/fslconf/fsl.sh").write_text("export FSLOUTPUTTYPE=NIFTI_GZ\n")
+    (fsl / "lib/zzz-first.so").write_text("first opened\n")
+    (fsl / "lib/aaa-second.so").write_text("second opened\n")
     (image / ".singularity.d/env").mkdir(parents=True)
     (image / ".singularity.d/env/90-environment.sh").write_text(
         "export FSLDIR=/opt/fsl-6.0.7.23\n"
@@ -46,39 +59,45 @@ def repository(tmp_path):
     (fsl / "data/big-model.nii.gz").write_bytes(b"do not prefetch")
     traces = repo / "traces"
     traces.mkdir()
-    for command in ("fsl", "fsleyes"):
-        (traces / (command + ".trace")).write_text(
-            f'123 execve("/opt/fsl-6.0.7.23/bin/{command}", [], []) = 0\n'
-            '123 openat(AT_FDCWD, "/opt/fsl-6.0.7.23/etc/fslconf/fsl.sh", O_RDONLY) = 3</opt/fsl-6.0.7.23/etc/fslconf/fsl.sh>\n'
-            '123 openat(AT_FDCWD, "/absent", O_RDONLY) = -1 ENOENT\n'
-            '123 openat(AT_FDCWD, "/", O_RDONLY|O_DIRECTORY) = 3</>\n'
-            '123 openat(AT_FDCWD, "/tmp/runtime", O_RDONLY) = 3</tmp/runtime>\n'
-        )
+    (traces / "fsl.trace").write_text(
+        '123 execve("/opt/fsl-6.0.7.23/bin/fsl", [], []) = 0\n'
+        '123 openat(AT_FDCWD, "/opt/fsl-6.0.7.23/lib/zzz-first.so", O_RDONLY) = 3</opt/fsl-6.0.7.23/lib/zzz-first.so>\n'
+        '123 openat(AT_FDCWD, "/opt/fsl-6.0.7.23/etc/fslconf/fsl.sh", O_RDONLY) = 4</opt/fsl-6.0.7.23/etc/fslconf/fsl.sh>\n'
+        '123 openat(AT_FDCWD, "/absent", O_RDONLY) = -1 ENOENT\n'
+        '123 openat(AT_FDCWD, "/", O_RDONLY|O_DIRECTORY) = 3</>\n'
+        '123 openat(AT_FDCWD, "/tmp/runtime", O_RDONLY) = 3</tmp/runtime>\n'
+    )
+    (traces / "fsleyes.trace").write_text(
+        '124 execve("/opt/fsl-6.0.7.23/bin/fsleyes", [], []) = 0\n'
+        '124 openat(AT_FDCWD, "/opt/fsl-6.0.7.23/lib/aaa-second.so", O_RDONLY) = 3</opt/fsl-6.0.7.23/lib/aaa-second.so>\n'
+        '124 openat(AT_FDCWD, "/opt/fsl-6.0.7.23/etc/fslconf/fsl.sh", O_RDONLY) = 4</opt/fsl-6.0.7.23/etc/fslconf/fsl.sh>\n'
+    )
     log = tmp_path / "log.txt"
     log.write_text(f"{IMAGE} categories:structural imaging,\n")
     return repo, directory, image, fsl, log
 
 
-def cli(repo, log, *args):
+def cli(repo, log, *args, use_traces=True):
+    cmd = [
+        sys.executable,
+        str(ROOT / "cvmfs/prefetch_filebundles.py"),
+        "--repo-root",
+        str(repo),
+        "--log",
+        str(log),
+    ]
+    if use_traces:
+        cmd.extend(["--traces", str(repo / "traces")])
+    cmd.extend(args)
     return subprocess.run(
-        [
-            sys.executable,
-            str(ROOT / "cvmfs/prefetch_filebundles.py"),
-            "--repo-root",
-            str(repo),
-            "--log",
-            str(log),
-            "--traces",
-            str(repo / "traces"),
-            *args,
-        ],
+        cmd,
         capture_output=True,
         text=True,
         timeout=15,
     )
 
 
-def test_cli_publishes_repository_paths_and_reuses_profile_for_the_same_build(
+def test_cli_publishes_first_open_ordered_wrapper_and_module_bundles_and_reuses(
     repository,
 ):
     repo, directory, image, fsl, log = repository
@@ -86,46 +105,308 @@ def test_cli_publishes_repository_paths_and_reuses_profile_for_the_same_build(
     assert not (directory / TRIGGER).exists()
     result = cli(repo, log)
     assert result.returncode == 0, result.stderr
+    prefix = f"/containers/{IMAGE}"
+
+    # Dedicated per-command wrapper bundles preserve exact first-open order.
+    fsl_bundle = json.loads((directory / ".cvmfsbundle-fsl").read_text())
+    assert fsl_bundle == {
+        "name": "CVMFS_BUNDLE",
+        "version": "1.0.0",
+        "encoding": "UTF-8",
+        "dependencies": [
+            f"{prefix}/container_runtime.sh",
+            f"{prefix}/fsl",
+            f"{prefix}/{IMAGE}.simg/.singularity.d/env/90-environment.sh",
+            f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/bin/fsl",
+            f"{prefix}/{IMAGE}.simg/usr/bin/bash",
+            f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/lib/zzz-first.so",
+            f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/etc/fslconf/fsl.sh",
+        ],
+    }
+    fsleyes_bundle = json.loads((directory / ".cvmfsbundle-fsleyes").read_text())
+    assert fsleyes_bundle["dependencies"] == [
+        f"{prefix}/container_runtime.sh",
+        f"{prefix}/fsleyes",
+        f"{prefix}/{IMAGE}.simg/.singularity.d/env/90-environment.sh",
+        f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/bin/fsleyes",
+        f"{prefix}/{IMAGE}.simg/usr/bin/bash",
+        f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/lib/aaa-second.so",
+        f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/etc/fslconf/fsl.sh",
+    ]
+
+    # Module-load trigger bundle interleaves profiles round-robin in first-open order.
     manifest = directory / (".cvmfsbundle-" + TRIGGER)
     actual = json.loads(manifest.read_text())
-    prefix = f"/containers/{IMAGE}"
     assert actual == {
         "name": "CVMFS_BUNDLE",
         "version": "1.0.0",
         "encoding": "UTF-8",
-        "dependencies": sorted(
-            [
-                *(
-                    f"{prefix}/{name}"
-                    for name in ("container_runtime.sh", "fsl", "fsleyes")
-                ),
-                f"{prefix}/{IMAGE}.simg/.singularity.d/env/90-environment.sh",
-                f"{prefix}/{IMAGE}.simg/usr/bin/bash",
-                *(
-                    f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/bin/{name}"
-                    for name in ("fsl", "fsleyes")
-                ),
-                f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/etc/fslconf/fsl.sh",
-            ]
-        ),
+        "dependencies": [
+            f"{prefix}/container_runtime.sh",
+            f"{prefix}/fsl",
+            f"{prefix}/fsleyes",
+            f"{prefix}/{IMAGE}.simg/.singularity.d/env/90-environment.sh",
+            f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/bin/fsl",
+            f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/bin/fsleyes",
+            f"{prefix}/{IMAGE}.simg/usr/bin/bash",
+            f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/lib/zzz-first.so",
+            f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/lib/aaa-second.so",
+            f"{prefix}/{IMAGE}.simg/opt/fsl-6.0.7.23/etc/fslconf/fsl.sh",
+        ],
     }
     assert (
         directory / TRIGGER
-    ).read_bytes() == f"neurodesk-fsl-gui-startup-v1\n{IMAGE}.simg\n".encode()
+    ).read_bytes() == f"neurodesk-startup-v2\n{IMAGE}.simg\n".encode()
+
     before = manifest.stat().st_mtime_ns
     # A valid published profile needs no display, runtime, or previous traces.
     shutil.rmtree(repo / "traces")
-    assert cli(repo, log, "--check").returncode == 0
-    assert cli(repo, log).returncode == 0
+    assert cli(repo, log, "--check", use_traces=False).returncode == 0
+    assert cli(repo, log, use_traces=False).returncode == 0
     assert manifest.stat().st_mtime_ns == before
-    assert cli(repo, log, "--refresh", "--check").returncode == 1
+    assert cli(repo, log, "--refresh", "--check", use_traces=False).returncode == 1
     (fsl / "etc/fslconf/fsl.sh").unlink()
-    assert cli(repo, log, "--check").returncode == 1
+    assert cli(repo, log, "--check", use_traces=False).returncode == 1
     assert manifest.stat().st_mtime_ns == before
+
+
+def test_data_driven_manifest_publishes_any_version_and_arm64_and_cli_only(tmp_path):
+    repo = tmp_path / "repo"
+    traces = repo / "traces"
+
+    # 1. fsl_arm64 6.0.7.24 with GUI module + command triggers
+    arm_image_name = "fsl_arm64_6.0.7.24_20261128"
+    arm_dir = repo / "containers" / arm_image_name
+    arm_img = arm_dir / f"{arm_image_name}.simg"
+    (arm_img / "opt/fsl/bin").mkdir(parents=True)
+    (arm_img / "lib").mkdir(parents=True)
+    (arm_img / "lib/ld-linux-aarch64.so.1").write_text("loader\n")
+    (arm_dir / "commands.txt").write_text("fsl\nfsleyes\n")
+    (arm_dir / "env.txt").write_text("DEPLOY_ENV_FSLDIR=BASEPATH/opt/fsl\n")
+    for name in ("container_runtime.sh", "fsl", "fsleyes"):
+        (arm_dir / name).write_text("#!/bin/bash\n")
+    (arm_img / "opt/fsl/bin/fsleyes").write_text("elf\n")
+    _write_prefetch_manifest(
+        arm_img,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "fsleyes",
+                    "mode": "gui",
+                    "window_title": "FSLeyes",
+                    "triggers": ["command", "module"],
+                }
+            ],
+        },
+    )
+    (traces / arm_image_name).mkdir(parents=True)
+    (traces / arm_image_name / "fsleyes.trace").write_text(
+        '10 execve("/opt/fsl/bin/fsleyes", [], []) = 0\n'
+    )
+
+    # 2. Custom CLI tool with command-only trigger (no .neurodesk-startup)
+    cli_image_name = "mytool_2.0_20261201"
+    cli_dir = repo / "containers" / cli_image_name
+    cli_img = cli_dir / f"{cli_image_name}.simg"
+    (cli_img / "usr/bin").mkdir(parents=True)
+    (cli_img / "usr/bin/mytool").write_text("elf\n")
+    (cli_dir / "commands.txt").write_text("mytool\n")
+    (cli_dir / "env.txt").write_text("")
+    for name in ("container_runtime.sh", "mytool"):
+        (cli_dir / name).write_text("#!/bin/bash\n")
+    _write_prefetch_manifest(
+        cli_img,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "mytool",
+                    "mode": "cli",
+                    "args": ["--version"],
+                    "triggers": ["command"],
+                }
+            ],
+        },
+    )
+    (traces / cli_image_name).mkdir(parents=True)
+    (traces / cli_image_name / "mytool.trace").write_text(
+        '20 execve("/usr/bin/mytool", [], []) = 0\n'
+    )
+
+    log = tmp_path / "log.txt"
+    log.write_text(
+        f"{arm_image_name} categories:structural imaging,\n"
+        f"{cli_image_name} categories:visualization,\n"
+    )
+
+    assert prefetch.publish(repo, log, check=True) is True
+    assert prefetch.publish(repo, log, traces=traces) is True
+    assert prefetch.publish(repo, log, check=True) is False
+
+    # ARM64 FSL got both wrapper bundle and module trigger + modulefile hook.
+    assert (arm_dir / ".cvmfsbundle-fsleyes").is_file()
+    assert (arm_dir / TRIGGER).is_file()
+    assert (arm_dir / (".cvmfsbundle-" + TRIGGER)).is_file()
+    arm_bundle = json.loads((arm_dir / ".cvmfsbundle-fsleyes").read_text())
+    assert (
+        f"/containers/{arm_image_name}/{arm_image_name}.simg/lib/ld-linux-aarch64.so.1"
+        in arm_bundle["dependencies"]
+    )
+    arm_spec = read_container_inventory(arm_dir)
+    assert arm_spec.cvmfs_startup_trigger is True
+    assert TRIGGER in render_module(arm_spec, format="lua").decode()
+    assert TRIGGER in render_module(arm_spec, format="tcl").decode()
+
+    # CLI tool got wrapper bundle ONLY — no .neurodesk-startup and no module hook.
+    assert (cli_dir / ".cvmfsbundle-mytool").is_file()
+    assert not (cli_dir / TRIGGER).exists()
+    assert not (cli_dir / (".cvmfsbundle-" + TRIGGER)).exists()
+    cli_spec = read_container_inventory(cli_dir)
+    assert cli_spec.cvmfs_startup_trigger is False
+    assert TRIGGER not in render_module(cli_spec, format="lua").decode()
+    assert TRIGGER not in render_module(cli_spec, format="tcl").decode()
+
+
+def test_explicit_opt_out_overrides_legacy_fsl_default(repository):
+    repo, directory, image, fsl, log = repository
+    _write_prefetch_manifest(
+        image, {"schema_version": 1, "enabled": False, "profiles": []}
+    )
+    spec = read_container_inventory(directory)
+    assert spec.cvmfs_startup_trigger is False
+    assert TRIGGER not in render_module(spec, format="lua").decode()
+    assert prefetch.publish(repo, log, check=True) is False
+    assert prefetch.publish(repo, log, traces=repo / "traces") is False
+    assert not (directory / TRIGGER).exists()
+    assert not (directory / ".cvmfsbundle-fsl").exists()
+
+
+def test_queue_budget_caps_large_traces_in_first_open_order(repository):
+    repo, directory, image, fsl, log = repository
+    # Create 80 files opened in reverse-alphabetical order (z_000 .. z_079).
+    many = fsl / "lib/many"
+    many.mkdir(parents=True)
+    trace_lines = ['123 execve("/opt/fsl-6.0.7.23/bin/fsl", [], []) = 0']
+    for index in range(80):
+        # Reverse alphabetical names so alphabetical sorting would invert order.
+        name = f"mod_{99 - index:02d}.so"
+        (many / name).write_text("payload\n")
+        trace_lines.append(
+            f'123 openat(AT_FDCWD, "/opt/fsl-6.0.7.23/lib/many/{name}", O_RDONLY) = '
+            f"3</opt/fsl-6.0.7.23/lib/many/{name}>"
+        )
+    (repo / "traces/fsl.trace").write_text("\n".join(trace_lines) + "\n")
+    _write_prefetch_manifest(
+        image,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "fsl",
+                    "mode": "gui",
+                    "window_title": "FSL",
+                    "triggers": ["command"],
+                    "max_queue_bytes": 2048,
+                }
+            ],
+        },
+    )
+
+    assert prefetch.publish(repo, log, traces=repo / "traces") is True
+    deps = json.loads((directory / ".cvmfsbundle-fsl").read_text())["dependencies"]
+    total_queue = sum(prefetch.queue_entry_bytes(item) for item in deps)
+    assert total_queue <= 2048
+    many_deps = [item for item in deps if "/lib/many/" in item]
+    assert len(many_deps) >= 1
+    assert len(many_deps) < 80
+    # Must be the earliest first-opened files (mod_99, mod_98, ...), not mod_20!
+    assert many_deps[0].endswith("/mod_99.so")
+    if len(many_deps) > 1:
+        assert many_deps[1].endswith("/mod_98.so")
+    # Existing over-budget manifest is detected as stale by --check.
+    oversized = deps + [
+        f"/containers/{IMAGE}/{IMAGE}.simg/opt/fsl-6.0.7.23/lib/many/mod_{99 - i:02d}.so"
+        for i in range(len(many_deps), 80)
+    ]
+    (directory / ".cvmfsbundle-fsl").write_text(
+        json.dumps({**prefetch.BUNDLE_SCHEMA, "dependencies": oversized}) + "\n"
+    )
+    assert prefetch.publish(repo, log, check=True) is True
+
+
+def test_cli_profile_runs_without_x11_tools(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    image_name = "demo_1.0_20261201"
+    directory = repo / "containers" / image_name
+    image = directory / f"{image_name}.simg"
+    (image / "usr/bin").mkdir(parents=True)
+    (image / "usr/bin/demo").write_text("elf\n")
+    (image / "etc").mkdir(parents=True)
+    (image / "etc/demo.cfg").write_text("cfg\n")
+    (directory / "commands.txt").write_text("demo\n")
+    (directory / "env.txt").write_text("")
+    for name in ("container_runtime.sh", "demo"):
+        (directory / name).write_text("#!/bin/bash\n")
+    _write_prefetch_manifest(
+        image,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "demo",
+                    "mode": "cli",
+                    "args": ["--version"],
+                    "triggers": ["command"],
+                }
+            ],
+        },
+    )
+    log = tmp_path / "log.txt"
+    log.write_text(f"{image_name} categories:visualization,\n")
+
+    # Fake container runtime writes a valid strace output and verifies --version.
+    runtime = tmp_path / "runtime"
+    runtime.write_text(
+        f"#!{sys.executable}\n"
+        "import pathlib, sys\n"
+        "args = sys.argv[1:]\n"
+        "bind_host = args[args.index('--bind') + 1].split(':')[0]\n"
+        "out_idx = args.index('-o') + 1\n"
+        "trace_path = pathlib.Path(args[out_idx].replace('/neurodesk-prefetch-profile', bind_host))\n"
+        "cmd_args = args[out_idx + 1:]\n"
+        "assert cmd_args == ['demo', '--version'], cmd_args\n"
+        "trace_path.write_text('1 execve(\"/usr/bin/demo\", [], []) = 0\\n'\n"
+        "                      '1 openat(AT_FDCWD, \"/etc/demo.cfg\", O_RDONLY) = 3</etc/demo.cfg>\\n')\n"
+    )
+    runtime.chmod(0o755)
+    # Remove X11 tools from PATH to prove CLI mode does not require Xvfb.
+    monkeypatch.setenv("PATH", str(tmp_path / "empty-bin"))
+    monkeypatch.setenv("NEURODESK_PREFETCH_TOOLS", str(tmp_path / "missing-toolkit"))
+    monkeypatch.setenv("NEURODESK_CONTAINER_RUNTIME", str(runtime))
+
+    assert prefetch.publish(repo, log) is True
+    deps = json.loads((directory / ".cvmfsbundle-demo").read_text())["dependencies"]
+    assert f"/containers/{image_name}/{image_name}.simg/usr/bin/demo" in deps
+    assert f"/containers/{image_name}/{image_name}.simg/etc/demo.cfg" in deps
 
 
 @pytest.mark.parametrize(
-    "defect", ["missing-file", "symlink-loop", "escape", "sif", "size", "empty-trace"]
+    "defect",
+    [
+        "missing-file",
+        "symlink-loop",
+        "escape",
+        "sif",
+        "size",
+        "empty-trace",
+        "bad-manifest",
+        "undeclared-command",
+    ],
 )
 def test_invalid_dependencies_do_not_publish(repository, monkeypatch, defect):
     repo, directory, image, fsl, log = repository
@@ -141,6 +422,19 @@ def test_invalid_dependencies_do_not_publish(repository, monkeypatch, defect):
         image.touch()
     elif defect == "empty-trace":
         (repo / "traces/fsleyes.trace").write_text("")
+    elif defect == "bad-manifest":
+        _write_prefetch_manifest(image, {"schema_version": 99, "enabled": True})
+    elif defect == "undeclared-command":
+        _write_prefetch_manifest(
+            image,
+            {
+                "schema_version": 1,
+                "enabled": True,
+                "profiles": [
+                    {"command": "missing_cmd", "mode": "cli", "triggers": ["command"]}
+                ],
+            },
+        )
     else:
         monkeypatch.setattr(prefetch, "MAX_BUNDLE_BYTES", 1)
     with pytest.raises((ValueError, OSError)):
@@ -159,6 +453,7 @@ def test_selects_only_requested_version_and_latest_kept_build(repository):
     )
     assert prefetch.publish(repo, log, traces=repo / "traces")
     assert (newer / TRIGGER).is_file()
+    assert (newer / ".cvmfsbundle-fsl").is_file()
     assert not (directory / TRIGGER).exists()
     log.write_text("fsl_6.0.7.22_20260416 categories:x,\n")
     assert cli(repo, log, "--check").returncode == 0
@@ -195,7 +490,7 @@ def test_missing_profiling_tools_report_the_publisher_repair(repository, tmp_pat
     )
     assert result.returncode == 2
     assert (
-        "Missing FSL profiling tools: xvfb-run, Xvfb, xauth, xwininfo" in result.stderr
+        "Missing GUI profiling tools: xvfb-run, Xvfb, xauth, xwininfo" in result.stderr
     )
     assert "sudo bash cvmfs/install_prefetch_tools.sh" in result.stderr
     assert not (directory / TRIGGER).exists()
@@ -246,7 +541,7 @@ os.execvp('strace', ['strace', *trace_args, 'xmessage', '-title', title, '-file'
 """)
     runtime.chmod(0o755)
     monkeypatch.setenv("NEURODESK_CONTAINER_RUNTIME", str(runtime))
-    assert prefetch.capture_startup(image) == {fsl / "fsl.conf", fsl / "fsleyes.conf"}
+    assert prefetch.capture_startup(image) == [fsl / "fsl.conf", fsl / "fsleyes.conf"]
     if use_toolkit:
         assert set(tool_calls.read_text().splitlines()) == {
             "xvfb-run",
@@ -386,3 +681,43 @@ def test_reconciler_refreshes_existing_fsl_modules_and_category_copies(repositor
     assert (repo / "containers/modules/fsl/6.0.7.23").read_bytes() == render_module(
         spec, format="tcl"
     )
+
+
+def test_reconciler_adds_startup_hook_for_manifest_declared_module_trigger(tmp_path):
+    repo = tmp_path / "repo"
+    image_name = "fsl_6.0.7.24_20261128"
+    directory = repo / "containers" / image_name
+    image = directory / f"{image_name}.simg"
+    (image / "opt/fsl").mkdir(parents=True)
+    (directory / "commands.txt").write_text("fsl\nfsleyes\n")
+    (directory / "env.txt").write_text("DEPLOY_ENV_FSLDIR=BASEPATH/opt/fsl\n")
+    _write_prefetch_manifest(
+        image,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "fsleyes",
+                    "mode": "gui",
+                    "window_title": "FSLeyes",
+                    "triggers": ["command", "module"],
+                }
+            ],
+        },
+    )
+    log = tmp_path / "log.txt"
+    log.write_text(f"{image_name} categories:structural imaging,\n")
+
+    from artifact_renderer import legacy_module_content
+
+    spec = read_container_inventory(directory)
+    module = repo / "containers/modules/fsl/6.0.7.24.lua"
+    module.parent.mkdir(parents=True)
+    module.write_text(legacy_module_content(spec, directory, format="lua"))
+
+    reconcile.apply_changes(reconcile.plan_module_reconciliation(repo, log))
+    lua_text = module.read_text()
+    tcl_text = (repo / "containers/modules/fsl/6.0.7.24").read_text()
+    assert TRIGGER in lua_text
+    assert TRIGGER in tcl_text
