@@ -36,7 +36,9 @@ PREFETCH_DEFAULT_GUI_SETTLE_SECONDS = 2.0
 PREFETCH_DEFAULT_CLI_SETTLE_SECONDS = 0.0
 PREFETCH_MAX_BUNDLE_BYTES = 1024 * 1024 * 1024
 PREFETCH_MIN_QUEUE_BYTES = 1024
-PREFETCH_MAX_QUEUE_BYTES = 65536
+# Keep headroom below Linux's 64 KiB pipe capacity used by CVMFS 2.14.2's
+# non-blocking bundle queue (12-byte Command + size_t header + path bytes).
+PREFETCH_MAX_QUEUE_BYTES = 60 * 1024
 PREFETCH_DEFAULT_QUEUE_BYTES = 48 * 1024
 PREFETCH_MAX_FILES = 4096
 _PREFETCH_COMMAND_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.+-]*$")
@@ -158,6 +160,7 @@ def parse_prefetch_manifest(payload: object) -> PrefetchSpec:
             not isinstance(command, str)
             or not _PREFETCH_COMMAND_RE.fullmatch(command)
             or not safe_command(command)
+            or command.endswith(".cvmfsbundle")
         ):
             raise ValueError(f"Unsafe prefetch command: {command!r}")
         if command in seen_commands:
@@ -221,6 +224,10 @@ def parse_prefetch_manifest(payload: object) -> PrefetchSpec:
         ):
             raise ValueError(
                 f"settle_seconds for '{command}' must be a finite number between 0 and 30"
+            )
+        if mode == "cli" and float(raw_settle) != 0.0:
+            raise ValueError(
+                f"CLI prefetch profile '{command}' must not set nonzero settle_seconds"
             )
         max_files = (
             _require_int_in_range(
@@ -295,25 +302,46 @@ def legacy_prefetch_spec(module: ModuleId) -> PrefetchSpec | None:
 
 
 def read_prefetch_spec(
-    directory: Path, image_basename: str, module: ModuleId
+    directory: Path,
+    image_basename: str,
+    module: ModuleId,
+    *,
+    strict: bool = True,
 ) -> PrefetchSpec | None:
     image = directory / image_basename
     if image.is_dir() and not image.is_symlink():
-        manifest = resolve_image_path(image, PREFETCH_MANIFEST_RELPATH)
-        if manifest.exists() or manifest.is_symlink():
-            manifest.relative_to(image)
-            if (
-                not stat.S_ISREG(manifest.stat().st_mode)
-                or manifest.resolve() != manifest
-            ):
-                raise ValueError(f"Prefetch manifest is not a regular file: {manifest}")
+        try:
+            manifest = resolve_image_path(image, PREFETCH_MANIFEST_RELPATH)
             try:
-                payload = json.loads(manifest.read_text(encoding="utf-8"))
-            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
-                raise ValueError(
-                    f"Invalid prefetch manifest {manifest}: {error}"
-                ) from error
-            return parse_prefetch_manifest(payload)
+                manifest_stat = os.lstat(manifest)
+            except FileNotFoundError:
+                manifest_stat = None
+            if manifest_stat is not None:
+                if not stat.S_ISREG(manifest_stat.st_mode):
+                    raise ValueError(
+                        f"Prefetch manifest is not a regular file: {manifest}"
+                    )
+                image_root = image.resolve()
+                manifest_resolved = manifest.resolve()
+                if not manifest_resolved.is_relative_to(image_root):
+                    raise ValueError(
+                        f"Prefetch manifest escapes image root: {manifest}"
+                    )
+                try:
+                    payload = json.loads(manifest.read_text(encoding="utf-8"))
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+                    raise ValueError(
+                        f"Invalid prefetch manifest {manifest}: {error}"
+                    ) from error
+                return parse_prefetch_manifest(payload)
+        except (OSError, ValueError) as error:
+            if strict:
+                raise
+            print(
+                f"[WARN] Ignoring unusable prefetch manifest for {image_basename}: {error}",
+                file=sys.stderr,
+            )
+            return None
     return legacy_prefetch_spec(module)
 
 
@@ -417,7 +445,7 @@ def read_container_inventory(
             return source.read().rstrip("\n")
 
     module = ModuleId(name, version)
-    prefetch_spec = read_prefetch_spec(directory, image_basename, module)
+    prefetch_spec = read_prefetch_spec(directory, image_basename, module, strict=False)
     return ContainerSpec(
         module,
         image_basename,

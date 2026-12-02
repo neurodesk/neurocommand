@@ -40,11 +40,21 @@ from cvmfs.reconcile_module_files import ContainerEntry, parse_log
 
 MAX_BUNDLE_BYTES = PREFETCH_MAX_BUNDLE_BYTES
 DEFAULT_MAX_QUEUE_BYTES = PREFETCH_DEFAULT_QUEUE_BYTES
-# Conservative per-path framing overhead for CVMFS 2.14.2's 64 KiB pipe queue.
-QUEUE_ENTRY_OVERHEAD_BYTES = 8
+# CVMFS 2.14.2 cvmfs/bundle_mgr.cc (TrySendPath, lines 439-467) writes a 4-byte
+# enum Command + 8-byte size_t length prefix before each UTF-8 path on 64-bit
+# Linux into a shared 64 KiB non-blocking pipe.
+QUEUE_ENTRY_OVERHEAD_BYTES = 12
+EXIT_PARTIAL = 3
 BUNDLE_SCHEMA = {"name": "CVMFS_BUNDLE", "version": "1.0.0", "encoding": "UTF-8"}
 
 image_path = resolve_image_path
+
+
+@dataclass(frozen=True)
+class PublishResult:
+    changed: bool
+    published_images: tuple[str, ...]
+    errors: tuple[tuple[str, str], ...]
 
 
 @dataclass(frozen=True)
@@ -492,11 +502,28 @@ def _bootstrap_dependencies(
     return _dedupe_ordered(ordered)
 
 
+def _check_artifact_path(path: Path, *, allow_missing: bool = True) -> bool:
+    """Verify an output/trigger path is a regular non-symlink file (never a FIFO)."""
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        if allow_missing:
+            return False
+        raise ValueError(f"Required artifact is missing: {path}") from None
+    if stat.S_ISLNK(st.st_mode):
+        raise ValueError(f"Refusing to use or replace a symlink: {path}")
+    if not stat.S_ISREG(st.st_mode):
+        raise ValueError(f"Refusing to use or replace a non-regular file: {path}")
+    return True
+
+
 def _validate_regular_file(directory: Path, path: Path) -> int:
     path.relative_to(directory)
-    st = path.stat()
-    if not stat.S_ISREG(st.st_mode) or path.resolve() != path:
+    st = os.lstat(path)
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
         raise ValueError(f"Bundle dependency is not a regular file: {path}")
+    if not path.resolve().is_relative_to(directory.resolve()):
+        raise ValueError(f"Bundle dependency escapes container directory: {path}")
     return st.st_size
 
 
@@ -653,10 +680,9 @@ def plan_targets(
 
 
 def _manifest_is_current(repo: Path, directory: Path, target: BundleTarget) -> bool:
-    for path in (target.trigger, target.manifest):
-        if path.is_symlink():
-            raise ValueError(f"Refusing to replace a symlink: {path}")
-    if not target.trigger.exists() or not target.manifest.exists():
+    trigger_exists = _check_artifact_path(target.trigger, allow_missing=True)
+    manifest_exists = _check_artifact_path(target.manifest, allow_missing=True)
+    if not trigger_exists or not manifest_exists:
         return False
     if (
         target.trigger_content is not None
@@ -701,10 +727,35 @@ def _manifest_is_current(repo: Path, directory: Path, target: BundleTarget) -> b
         return False
 
 
-def _resolve_trace_dir(traces: Path, image_dir_name: str) -> Path:
+def _obsolete_artifacts(directory: Path, targets: Sequence[BundleTarget]) -> list[Path]:
+    """Find published .cvmfsbundle-* or .neurodesk-startup files no longer declared."""
+    desired_manifests = {target.manifest.name for target in targets}
+    wants_module_trigger = any(
+        target.trigger.name == CVMFS_STARTUP_TRIGGER for target in targets
+    )
+    obsolete: list[Path] = []
+    for child in sorted(directory.iterdir()):
+        name = child.name
+        if name.startswith(".cvmfsbundle-") and name not in desired_manifests:
+            obsolete.append(child)
+        elif name == CVMFS_STARTUP_TRIGGER and not wants_module_trigger:
+            obsolete.append(child)
+    for path in obsolete:
+        _check_artifact_path(path, allow_missing=False)
+    return obsolete
+
+
+def _resolve_trace_dir(
+    traces: Path, image_dir_name: str, *, multi_container: bool = False
+) -> Path:
     per_image = traces / image_dir_name
     if per_image.is_dir():
         return per_image
+    if multi_container:
+        raise ValueError(
+            f"Missing per-image trace directory {per_image} when publishing "
+            "multiple containers with --traces"
+        )
     return traces
 
 
@@ -719,20 +770,32 @@ def _validate_declared_commands(
                 f"{directory / 'commands.txt'}"
             )
         wrapper = directory / profile.command
-        if wrapper.is_symlink() or not wrapper.is_file():
-            raise ValueError(
-                f"Prefetch profile wrapper is missing or not a regular file: {wrapper}"
-            )
+        _check_artifact_path(wrapper, allow_missing=False)
 
 
-def latest_entries(log: Path) -> list[ContainerEntry]:
+def latest_entries(
+    log: Path, *, only: Sequence[str] | None = None
+) -> list[ContainerEntry]:
     latest: dict[tuple[str, str], ContainerEntry] = {}
     for entry in parse_log(log):
         key = (entry.tool, entry.version)
         previous = latest.get(key)
         if previous is None or entry.builddate > previous.builddate:
             latest[key] = entry
-    return [latest[key] for key in sorted(latest)]
+    entries = [latest[key] for key in sorted(latest)]
+    if only:
+        requested = set(only)
+        filtered = [
+            entry
+            for entry in entries
+            if entry.image in requested or f"{entry.tool}/{entry.version}" in requested
+        ]
+        if not filtered:
+            raise ValueError(
+                f"No log entries matched --only filter: {', '.join(sorted(requested))}"
+            )
+        return filtered
+    return entries
 
 
 def publish_container(
@@ -742,6 +805,7 @@ def publish_container(
     check: bool = False,
     refresh: bool = False,
     traces: Path | None = None,
+    multi_container: bool = False,
 ) -> bool:
     directory = repo / "containers" / entry.image
     if not (directory / "commands.txt").is_file():
@@ -756,63 +820,82 @@ def publish_container(
         return False
 
     spec = read_container_inventory(directory)
-    prefetch_spec = read_prefetch_spec(directory, spec.image_basename, spec.module)
-    if prefetch_spec is None or not prefetch_spec.enabled:
-        return False
+    prefetch_spec = read_prefetch_spec(
+        directory, spec.image_basename, spec.module, strict=True
+    )
+    targets: list[BundleTarget] = []
+    if prefetch_spec is not None and prefetch_spec.enabled:
+        _validate_declared_commands(directory, spec, prefetch_spec)
+        targets = plan_targets(directory, spec.image_basename, prefetch_spec)
 
-    _validate_declared_commands(directory, spec, prefetch_spec)
-    targets = plan_targets(directory, spec.image_basename, prefetch_spec)
+    # Always validate output paths and obsolete artifacts before any capture or
+    # write (including under --refresh) so FIFOs/symlinks fail fast.
+    obsolete = _obsolete_artifacts(directory, targets)
+    for target in targets:
+        _check_artifact_path(
+            target.trigger, allow_missing=(target.trigger_content is not None)
+        )
+        _check_artifact_path(target.manifest, allow_missing=True)
+
     stale = [
         target
         for target in targets
         if refresh or not _manifest_is_current(repo, directory, target)
     ]
-    if not stale:
+    if not stale and not obsolete:
         return False
     if check:
         return True
 
-    image = directory / spec.image_basename
-    if not image.is_dir() or image.is_symlink():
-        raise ValueError(f"Startup bundles require an unpacked image: {image}")
+    planned_writes: list[tuple[BundleTarget, list[str], int]] = []
+    if stale:
+        image = directory / spec.image_basename
+        if not image.is_dir() or image.is_symlink():
+            raise ValueError(f"Startup bundles require an unpacked image: {image}")
 
-    needed_profiles: list[PrefetchProfile] = []
-    seen_commands: set[str] = set()
-    for target in stale:
-        for profile in target.profiles:
-            if profile.command not in seen_commands:
-                seen_commands.add(profile.command)
-                needed_profiles.append(profile)
+        needed_profiles: list[PrefetchProfile] = []
+        seen_commands: set[str] = set()
+        for target in stale:
+            for profile in target.profiles:
+                if profile.command not in seen_commands:
+                    seen_commands.add(profile.command)
+                    needed_profiles.append(profile)
 
-    if traces is not None:
-        trace_root = _resolve_trace_dir(traces, entry.image)
-        captured = trace_dependencies(
-            image, trace_root, [profile.command for profile in needed_profiles]
-        )
-    else:
-        captured = capture_profiles(image, needed_profiles)
+        if traces is not None:
+            trace_root = _resolve_trace_dir(
+                traces, entry.image, multi_container=multi_container
+            )
+            captured = trace_dependencies(
+                image, trace_root, [profile.command for profile in needed_profiles]
+            )
+        else:
+            captured = capture_profiles(image, needed_profiles)
 
-    for target in stale:
-        commands = [profile.command for profile in target.profiles]
-        required = _bootstrap_dependencies(directory, image, commands)
-        per_profile_traced = [
-            _expand_with_interpreters(captured[profile.command], image)
-            for profile in target.profiles
-        ]
-        optional = (
-            per_profile_traced[0]
-            if len(per_profile_traced) == 1
-            else _interleave_lists(per_profile_traced)
-        )
-        dependencies, dropped = budget_dependencies(
-            repo,
-            directory,
-            required,
-            optional,
-            max_bytes=target.max_bytes,
-            max_queue_bytes=target.max_queue_bytes,
-            max_files=target.max_files,
-        )
+        # Validate and budget every target in memory before writing any artifact.
+        for target in stale:
+            commands = [profile.command for profile in target.profiles]
+            required = _bootstrap_dependencies(directory, image, commands)
+            per_profile_traced = [
+                _expand_with_interpreters(captured[profile.command], image)
+                for profile in target.profiles
+            ]
+            optional = (
+                per_profile_traced[0]
+                if len(per_profile_traced) == 1
+                else _interleave_lists(per_profile_traced)
+            )
+            dependencies, dropped = budget_dependencies(
+                repo,
+                directory,
+                required,
+                optional,
+                max_bytes=target.max_bytes,
+                max_queue_bytes=target.max_queue_bytes,
+                max_files=target.max_files,
+            )
+            planned_writes.append((target, dependencies, dropped))
+
+    for target, dependencies, dropped in planned_writes:
         write_artifact(
             target.manifest,
             (
@@ -827,7 +910,67 @@ def publish_container(
             f"[INFO] Published {entry.image} {target.name} bundle with "
             f"{len(dependencies)} files{suffix}"
         )
+
+    for path in obsolete:
+        path.unlink()
+        print(
+            f"[INFO] Removed obsolete prefetch artifact {path.name} from {entry.image}"
+        )
     return True
+
+
+def reconcile_all(
+    repo: Path,
+    log: Path,
+    *,
+    check: bool = False,
+    refresh: bool = False,
+    traces: Path | None = None,
+    only: Sequence[str] | None = None,
+) -> PublishResult:
+    entries = latest_entries(log, only=only)
+    multi_container = False
+    if traces is not None and not check:
+        active_prefetch = 0
+        for entry in entries:
+            directory = repo / "containers" / entry.image
+            if not (directory / "commands.txt").is_file():
+                continue
+            try:
+                spec = read_container_inventory(directory)
+                prefetch_spec = read_prefetch_spec(
+                    directory, spec.image_basename, spec.module, strict=False
+                )
+            except (OSError, ValueError):
+                continue
+            if prefetch_spec is not None and prefetch_spec.enabled:
+                active_prefetch += 1
+        multi_container = active_prefetch > 1
+    published: list[str] = []
+    errors: list[tuple[str, str]] = []
+    for entry in entries:
+        try:
+            changed = publish_container(
+                repo,
+                entry,
+                check=check,
+                refresh=refresh,
+                traces=traces,
+                multi_container=multi_container,
+            )
+            if changed:
+                published.append(entry.image)
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            print(
+                f"[ERROR] Skipping startup bundle for {entry.image}: {error}",
+                file=sys.stderr,
+            )
+            errors.append((entry.image, str(error)))
+    return PublishResult(
+        changed=bool(published),
+        published_images=tuple(published),
+        errors=tuple(errors),
+    )
 
 
 def publish(
@@ -837,20 +980,20 @@ def publish(
     check: bool = False,
     refresh: bool = False,
     traces: Path | None = None,
+    only: Sequence[str] | None = None,
 ) -> bool:
-    changed = False
-    for entry in latest_entries(log):
-        if publish_container(
-            repo,
-            entry,
-            check=check,
-            refresh=refresh,
-            traces=traces,
-        ):
-            changed = True
-            if check:
-                return True
-    return changed
+    result = reconcile_all(
+        repo,
+        log,
+        check=check,
+        refresh=refresh,
+        traces=traces,
+        only=only,
+    )
+    if result.errors and not result.changed:
+        image, message = result.errors[0]
+        raise ValueError(f"{image}: {message}")
+    return result.changed
 
 
 def main() -> int:
@@ -891,19 +1034,31 @@ def main() -> int:
         type=Path,
         help="Use existing strace -yy traces instead of launching containers",
     )
+    parser.add_argument(
+        "--only",
+        action="append",
+        help="Restrict check/publish/refresh to a specific image name or tool/version (repeatable)",
+    )
     args = parser.parse_args()
     try:
-        drift = publish(
+        result = reconcile_all(
             args.repo_root.resolve(),
             args.log,
             check=args.check,
             refresh=args.refresh,
             traces=args.traces,
+            only=args.only,
         )
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"[ERROR] Cannot publish startup bundle: {error}", file=sys.stderr)
         return 2
-    return int(args.check and drift)
+    if args.check:
+        if result.changed:
+            return 1
+        return 2 if result.errors else 0
+    if result.errors:
+        return EXIT_PARTIAL if result.changed else 2
+    return 0
 
 
 if __name__ == "__main__":

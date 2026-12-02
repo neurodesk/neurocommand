@@ -318,8 +318,9 @@ def test_queue_budget_caps_large_traces_in_first_open_order(repository):
 
     assert prefetch.publish(repo, log, traces=repo / "traces") is True
     deps = json.loads((directory / ".cvmfsbundle-fsl").read_text())["dependencies"]
-    total_queue = sum(prefetch.queue_entry_bytes(item) for item in deps)
-    assert total_queue <= 2048
+    # Independent CVMFS 2.14.2 pipe accounting: 4-byte Command + 8-byte size_t + UTF-8 path.
+    independent_pipe_bytes = sum(12 + len(item.encode("utf-8")) for item in deps)
+    assert independent_pipe_bytes <= 2048
     many_deps = [item for item in deps if "/lib/many/" in item]
     assert len(many_deps) >= 1
     assert len(many_deps) < 80
@@ -327,6 +328,12 @@ def test_queue_budget_caps_large_traces_in_first_open_order(repository):
     assert many_deps[0].endswith("/mod_99.so")
     if len(many_deps) > 1:
         assert many_deps[1].endswith("/mod_98.so")
+    # Verify boundary: adding the very next traced file would exceed the 2048 B pipe cap.
+    next_path = (
+        f"/containers/{IMAGE}/{IMAGE}.simg/opt/fsl-6.0.7.23/lib/many/"
+        f"mod_{99 - len(many_deps):02d}.so"
+    )
+    assert independent_pipe_bytes + 12 + len(next_path.encode("utf-8")) > 2048
     # Existing over-budget manifest is detected as stale by --check.
     oversized = deps + [
         f"/containers/{IMAGE}/{IMAGE}.simg/opt/fsl-6.0.7.23/lib/many/mod_{99 - i:02d}.so"
@@ -336,6 +343,227 @@ def test_queue_budget_caps_large_traces_in_first_open_order(repository):
         json.dumps({**prefetch.BUNDLE_SCHEMA, "dependencies": oversized}) + "\n"
     )
     assert prefetch.publish(repo, log, check=True) is True
+
+
+def test_opt_out_and_profile_removal_clean_up_published_bundles(repository):
+    repo, directory, image, fsl, log = repository
+    assert prefetch.publish(repo, log, traces=repo / "traces") is True
+    assert (directory / ".cvmfsbundle-fsl").is_file()
+    assert (directory / ".cvmfsbundle-fsleyes").is_file()
+    assert (directory / TRIGGER).is_file()
+    assert (directory / (".cvmfsbundle-" + TRIGGER)).is_file()
+
+    # Remove module trigger and fsleyes profile; keep only fsl command bundle.
+    _write_prefetch_manifest(
+        image,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "fsl",
+                    "mode": "gui",
+                    "window_title": "FSL",
+                    "triggers": ["command"],
+                }
+            ],
+        },
+    )
+    assert prefetch.publish(repo, log, check=True) is True
+    assert prefetch.publish(repo, log, traces=repo / "traces") is True
+    assert (directory / ".cvmfsbundle-fsl").is_file()
+    assert not (directory / ".cvmfsbundle-fsleyes").exists()
+    assert not (directory / TRIGGER).exists()
+    assert not (directory / (".cvmfsbundle-" + TRIGGER)).exists()
+    assert prefetch.publish(repo, log, check=True) is False
+
+    # Opt out completely: remaining command bundle must be removed too.
+    _write_prefetch_manifest(
+        image, {"schema_version": 1, "enabled": False, "profiles": []}
+    )
+    assert prefetch.publish(repo, log, check=True) is True
+    assert prefetch.publish(repo, log) is True
+    assert not (directory / ".cvmfsbundle-fsl").exists()
+    assert prefetch.publish(repo, log, check=True) is False
+
+
+def test_broken_container_does_not_block_healthy_container_publication(tmp_path):
+    repo = tmp_path / "repo"
+    traces = repo / "traces"
+
+    # Container A has an invalid manifest (broken).
+    bad_name = "aaa_1.0_20261201"
+    bad_dir = repo / "containers" / bad_name
+    bad_img = bad_dir / f"{bad_name}.simg"
+    bad_img.mkdir(parents=True)
+    (bad_dir / "commands.txt").write_text("aaa\n")
+    (bad_dir / "env.txt").write_text("")
+    for name in ("container_runtime.sh", "aaa"):
+        (bad_dir / name).write_text("#!/bin/bash\n")
+    _write_prefetch_manifest(bad_img, {"schema_version": 99, "enabled": True})
+
+    # Container B is healthy.
+    good_name = "zzz_2.0_20261201"
+    good_dir = repo / "containers" / good_name
+    good_img = good_dir / f"{good_name}.simg"
+    (good_img / "usr/bin").mkdir(parents=True)
+    (good_img / "usr/bin/zzz").write_text("elf\n")
+    (good_dir / "commands.txt").write_text("zzz\n")
+    (good_dir / "env.txt").write_text("")
+    for name in ("container_runtime.sh", "zzz"):
+        (good_dir / name).write_text("#!/bin/bash\n")
+    _write_prefetch_manifest(
+        good_img,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "zzz",
+                    "mode": "cli",
+                    "args": ["--version"],
+                    "triggers": ["command"],
+                }
+            ],
+        },
+    )
+    (traces / good_name).mkdir(parents=True)
+    (traces / good_name / "zzz.trace").write_text(
+        '1 execve("/usr/bin/zzz", [], []) = 0\n'
+    )
+
+    log = tmp_path / "log.txt"
+    log.write_text(
+        f"{bad_name} categories:visualization,\n{good_name} categories:visualization,\n"
+    )
+
+    # --check still reports drift (exit 1) for container B and logs error for A.
+    check_res = cli(repo, log, "--check", use_traces=False)
+    assert check_res.returncode == 1
+    assert bad_name in check_res.stderr
+
+    # Publish publishes B and returns partial exit code 3 (so sync still publishes!).
+    pub_res = cli(repo, log)
+    assert pub_res.returncode == prefetch.EXIT_PARTIAL, pub_res.stderr
+    assert (good_dir / ".cvmfsbundle-zzz").is_file()
+    assert bad_name in pub_res.stderr
+
+    # With B now up to date, --check reports the remaining error on A (exit 2).
+    after_check = cli(repo, log, "--check", use_traces=False)
+    assert after_check.returncode == 2
+    assert bad_name in after_check.stderr
+
+    # --only scopes cleanly to the healthy container (exit 0).
+    only_check = cli(repo, log, "--check", "--only", "zzz/2.0", use_traces=False)
+    assert only_check.returncode == 0
+
+
+def test_read_container_inventory_is_nonfatal_on_future_manifest_and_symlinked_parent(
+    tmp_path, capsys
+):
+    real_root = tmp_path / "real-repo"
+    link_root = tmp_path / "symlink-repo"
+    link_root.symlink_to(real_root)
+    image_name = "demo_1.0_20261201"
+    directory = real_root / "containers" / image_name
+    image = directory / f"{image_name}.simg"
+    image.mkdir(parents=True)
+    (directory / "commands.txt").write_text("demo\n")
+    (directory / "env.txt").write_text("")
+    _write_prefetch_manifest(
+        image,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "demo",
+                    "mode": "gui",
+                    "window_title": "Demo",
+                    "triggers": ["module"],
+                }
+            ],
+        },
+    )
+    # Symlinked parent directory must still load valid manifest cleanly!
+    linked_spec = read_container_inventory(link_root / "containers" / image_name)
+    assert linked_spec.cvmfs_startup_trigger is True
+
+    # Future schema_version must NOT break module rendering in read_container_inventory.
+    _write_prefetch_manifest(
+        image, {"schema_version": 2, "enabled": True, "future_field": True}
+    )
+    future_spec = read_container_inventory(link_root / "containers" / image_name)
+    assert future_spec.cvmfs_startup_trigger is False
+    assert "Ignoring unusable prefetch manifest" in capsys.readouterr().err
+
+
+def test_fifo_at_artifact_path_fails_without_hanging(repository):
+    repo, directory, image, fsl, log = repository
+    os.mkfifo(directory / ".cvmfsbundle-fsl")
+    with pytest.raises(ValueError, match="non-regular file"):
+        prefetch.publish(repo, log, check=True)
+    with pytest.raises(ValueError, match="non-regular file"):
+        prefetch.publish(repo, log, refresh=True, traces=repo / "traces")
+    assert not (directory / TRIGGER).exists()
+
+
+def test_rejects_cvmfsbundle_suffix_and_nonzero_cli_settle(repository):
+    repo, directory, image, fsl, log = repository
+    _write_prefetch_manifest(
+        image,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [{"command": "tool.cvmfsbundle", "mode": "cli"}],
+        },
+    )
+    with pytest.raises(ValueError, match="Unsafe prefetch command"):
+        prefetch.publish(repo, log, check=True)
+
+    _write_prefetch_manifest(
+        image,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [{"command": "fsl", "mode": "cli", "settle_seconds": 1.5}],
+        },
+    )
+    with pytest.raises(ValueError, match="nonzero settle_seconds"):
+        prefetch.publish(repo, log, check=True)
+
+
+def test_multi_container_traces_requires_per_image_subdirectory(tmp_path):
+    repo = tmp_path / "repo"
+    traces = repo / "traces"
+    traces.mkdir(parents=True)
+    (traces / "tool.trace").write_text('1 execve("/usr/bin/tool", [], []) = 0\n')
+    for image_name in ("one_1.0_20261201", "two_1.0_20261201"):
+        directory = repo / "containers" / image_name
+        image = directory / f"{image_name}.simg"
+        (image / "usr/bin").mkdir(parents=True)
+        (image / "usr/bin/tool").write_text("elf\n")
+        (directory / "commands.txt").write_text("tool\n")
+        (directory / "env.txt").write_text("")
+        for name in ("container_runtime.sh", "tool"):
+            (directory / name).write_text("#!/bin/bash\n")
+        _write_prefetch_manifest(
+            image,
+            {
+                "schema_version": 1,
+                "enabled": True,
+                "profiles": [
+                    {"command": "tool", "mode": "cli", "triggers": ["command"]}
+                ],
+            },
+        )
+    log = tmp_path / "log.txt"
+    log.write_text(
+        "one_1.0_20261201 categories:visualization,\n"
+        "two_1.0_20261201 categories:visualization,\n"
+    )
+    with pytest.raises(ValueError, match="Missing per-image trace directory"):
+        prefetch.publish(repo, log, traces=traces)
 
 
 def test_cli_profile_runs_without_x11_tools(tmp_path, monkeypatch):
@@ -560,6 +788,7 @@ os.execvp('strace', ['strace', *trace_args, 'xmessage', '-title', title, '-file'
     [
         (0, 0, ""),
         (1, 0, "open\nwrite\npublish\n"),
+        (1, 3, "open\nwrite\npublish\n"),
         (1, 2, "open\nwrite\nabort\n"),
         (2, 0, ""),
     ],

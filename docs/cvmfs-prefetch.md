@@ -20,27 +20,31 @@ Each profile supports two trigger modes:
 
 ## Ordering and CVMFS 2.14.2 queue budget
 
-CVMFS 2.14.2's bundle dispatcher writes dependency paths into a non-blocking
-64 KiB Linux pipe and drops paths on `EAGAIN`. To keep every published path
-inside the prefetch queue and avoid dropping late dependencies:
+CVMFS 2.14.2's bundle dispatcher (`cvmfs/bundle_mgr.cc`, `TrySendPath`) writes
+a 12-byte header (4-byte `Command` + 8-byte `size_t` length on 64-bit Linux)
+plus each UTF-8 dependency path into a shared non-blocking 64 KiB Linux pipe
+and drops paths on `EAGAIN`. To keep published paths inside the queue and avoid
+dropping late dependencies:
 
 - Dependencies are recorded and published in **execution and first-open order**
   (host wrappers, Apptainer bootstrap, dynamic loader, then traced files with
   their `#!` interpreters), never re-sorted alphabetically.
 - Multi-profile `.neurodesk-startup` bundles interleave profiles round-robin so
   each declared startup command shares the head of the queue.
-- Each bundle defaults to a **48 KiB pipe queue budget**
-  (`DEFAULT_MAX_QUEUE_BYTES`, accounting for per-path pipe framing) and a
+- Each bundle defaults to a **48 KiB per-bundle pipe queue estimate**
+  (`DEFAULT_MAX_QUEUE_BYTES`, accounting for 12 bytes of framing per path) and a
   **1 GiB payload byte cap** (`MAX_BUNDLE_BYTES`). Profiles can tighten or adjust
-  `max_files`, `max_bytes`, and `max_queue_bytes` in `/.neurodesk/prefetch.json`.
+  `max_files`, `max_bytes`, and `max_queue_bytes` (up to `61440` bytes to keep
+  headroom inside the shared 64 KiB pipe) in `/.neurodesk/prefetch.json`.
 
 ## Prepare the publisher
 
-Use CVMFS publisher and client version `2.14.1` or later. The publisher needs
-Python 3 and Apptainer or Singularity. Containers with `gui` profiles also need
-`xvfb-run`, `Xvfb`, `xauth`, and `xwininfo`; `cli`-only profiles do not require
-X11 tools. Target images must include `strace`. `NEURODESK_CONTAINER_RUNTIME`
-can select an explicit runtime executable.
+Use CVMFS publisher and client version `2.14.1` or later (the 64 KiB pipe queue
+budget specifically targets CVMFS `2.14.2`'s non-blocking dispatcher). The
+publisher needs Python 3 and Apptainer or Singularity. Containers with `gui`
+profiles also need `xvfb-run`, `Xvfb`, `xauth`, and `xwininfo`; `cli`-only
+profiles do not require X11 tools. Target images must include `strace`.
+`NEURODESK_CONTAINER_RUNTIME` can select an explicit runtime executable.
 
 On publishers without the X11 tools, including the Rocky Linux 10 publisher,
 install the isolated profiling toolkit before running sync:
@@ -78,29 +82,41 @@ manifests and any module triggers.
 
 Temporary, virtual filesystem, and home-directory paths are excluded. Every
 referenced path must resolve to a regular non-symlink file inside the container
-directory. A failed capture or invalid manifest aborts publication.
+directory. Output paths are validated before any capture or write, and obsolete
+`.cvmfsbundle-*` or `.neurodesk-startup` artifacts are removed automatically
+when a build opts out (`enabled: false`) or removes a profile or trigger.
+
+Failures are isolated per container: if one container has an invalid manifest,
+missing `strace`, or failed capture, it is logged and skipped while healthy
+containers still publish. The CLI exits `0` when all healthy containers succeed
+with no errors, `3` when healthy bundles were published and at least one other
+container was skipped (`sync_containers_to_cvmfs.sh` still publishes the
+healthy transaction), and `2` when no healthy bundles could be published.
 
 A published profile is reused for its immutable container build. To record
-startup again, run these commands from the Neurocommand checkout with exclusive
-access to the publisher transaction:
+startup again for a specific build (or all builds without `--only`), run these
+commands from the Neurocommand checkout with exclusive access to the publisher
+transaction:
 
 ```bash
 cvmfs_server transaction neurodesk.ardc.edu.au
 python3 cvmfs/prefetch_filebundles.py \
   --repo-root /cvmfs/neurodesk.ardc.edu.au \
-  --log cvmfs/log.txt --refresh
+  --log cvmfs/log.txt --only fsl/6.0.7.24 --refresh
 cvmfs_server publish neurodesk.ardc.edu.au
 ```
 
-Publish only after the Python command succeeds. If it fails, run
-`cvmfs_server abort -f neurodesk.ardc.edu.au`.
+Publish only after the Python command succeeds (exit `0` or `3`). If it fails
+(exit `2`), run `cvmfs_server abort -f neurodesk.ardc.edu.au`.
 
 For diagnosis, `--traces DIRECTORY` imports existing `<command>.trace` files
-(or `<image_dir>/<command>.trace` when multiple images are present) recorded
-with `strace -f -qq -yy -s 4096 -e trace=open,openat,openat2,execve`. `--check`
-performs no writes and launches no containers. Its exit codes are `0` for no
-pending change, `1` for a missing or stale bundle, and `2` for an inspection
-error.
+for a single container or `<image_dir>/<command>.trace` directories when
+publishing multiple containers, recorded with
+`strace -f -qq -yy -s 4096 -e trace=open,openat,openat2,execve`. `--check`
+performs no writes, launches no containers, and scans every latest log entry.
+Its exit codes are `0` for no pending change, `1` when at least one healthy
+bundle needs publication or cleanup, and `2` for an inspection error with no
+healthy pending work.
 
 ## Enable the client before mounting
 
