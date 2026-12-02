@@ -669,7 +669,15 @@ fi
 if [[ $PREFETCH_STATUS -eq 1 ]]; then
     open_cvmfs_transaction neurodesk.ardc.edu.au
     if python3 "$NEUROCOMMAND_LOCAL_REPO/cvmfs/prefetch_filebundles.py" "${prefetch_args[@]}"; then
-        publish_cvmfs_transaction neurodesk.ardc.edu.au "published FSL startup file bundle"
+        PREFETCH_WRITE_STATUS=0
+    else
+        PREFETCH_WRITE_STATUS=$?
+    fi
+    if [[ $PREFETCH_WRITE_STATUS -eq 0 ]]; then
+        publish_cvmfs_transaction neurodesk.ardc.edu.au "published CVMFS startup file bundles"
+    elif [[ $PREFETCH_WRITE_STATUS -eq 3 ]]; then
+        echo "[WARNING] Some startup bundles failed and were skipped; publishing healthy bundles."
+        publish_cvmfs_transaction neurodesk.ardc.edu.au "published healthy CVMFS startup file bundles (some skipped)"
     else
         echo "[ERROR] Startup bundle publication failed. Aborting CVMFS transaction."
         abort_cvmfs_transaction neurodesk.ardc.edu.au
