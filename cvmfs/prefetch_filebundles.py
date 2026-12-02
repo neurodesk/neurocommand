@@ -176,6 +176,22 @@ def stop_process(process: subprocess.Popen, *, grace: int = 5) -> None:
             process.wait(timeout=5)
 
 
+STRACE_TRACE_CANDIDATES = (
+    # strace >= 5.2 supports '?' for optional syscalls, which works across both
+    # x86_64 (has open) and aarch64 (no open) as well as older strace builds
+    # lacking openat2 (e.g. Ubuntu 20.04 strace 5.5).
+    "trace=?open,openat,?openat2,execve",
+    # Fallbacks for strace < 5.2 (no '?' support), e.g. Ubuntu 18.04 / CentOS 7.
+    "trace=open,openat,execve",
+    "trace=openat,execve",
+    "trace=file",
+)
+
+
+def _is_invalid_strace_syscall_error(output_text: str) -> bool:
+    return "invalid system call" in output_text.lower()
+
+
 def record_gui_profiles(
     image: Path, traces: Path, profiles: Sequence[PrefetchProfile]
 ) -> None:
@@ -183,9 +199,106 @@ def record_gui_profiles(
     runtime = container_runtime()
     authority = traces / "Xauthority"
     shutil.copyfile(os.environ["XAUTHORITY"], authority)
+    candidate_index = 0
     for profile in profiles:
         command = profile.command
         title = profile.window_title or command
+        while True:
+            trace_expr = STRACE_TRACE_CANDIDATES[candidate_index]
+            with (traces / (command + ".log")).open("w+", encoding="utf-8") as output:
+                process = subprocess.Popen(
+                    [
+                        runtime,
+                        "exec",
+                        "--cleanenv",
+                        "--containall",
+                        "--bind",
+                        f"{traces}:/neurodesk-prefetch-profile",
+                        "--bind",
+                        "/tmp/.X11-unix:/tmp/.X11-unix:ro",
+                        "--env",
+                        "DISPLAY=" + os.environ["DISPLAY"],
+                        "--env",
+                        "XAUTHORITY=/neurodesk-prefetch-profile/Xauthority",
+                        "--env",
+                        "LIBGL_ALWAYS_SOFTWARE=1",
+                        str(image),
+                        "strace",
+                        "-f",
+                        "-qq",
+                        "-yy",
+                        "-s",
+                        "4096",
+                        "-e",
+                        trace_expr,
+                        "-o",
+                        f"/neurodesk-prefetch-profile/{command}.trace",
+                        command,
+                        *profile.args,
+                    ],
+                    stdout=output,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True,
+                )
+                try:
+                    deadline = time.monotonic() + profile.timeout_seconds
+                    title_pattern = re.compile(
+                        re.escape(title) + r"(?:$|[ :\-])", re.IGNORECASE
+                    )
+                    while time.monotonic() < deadline:
+                        windows = subprocess.run(
+                            ["xwininfo", "-root", "-tree"],
+                            capture_output=True,
+                            text=True,
+                            check=True,
+                            timeout=5,
+                        ).stdout
+                        names = re.findall(
+                            r'^\s+0x[0-9a-f]+\s+"([^\"]*)"',
+                            windows,
+                            re.MULTILINE | re.IGNORECASE,
+                        )
+                        if any(
+                            title_pattern.match(name)
+                            and not re.search(
+                                r"\b(error|warning|failed)\b", name, re.IGNORECASE
+                            )
+                            for name in names
+                        ):
+                            # Allow the initial canvas and widgets to finish loading.
+                            if profile.settle_seconds > 0:
+                                time.sleep(profile.settle_seconds)
+                            if process.poll() is None:
+                                break
+                        if process.poll() is not None:
+                            break
+                        time.sleep(0.25)
+                    else:
+                        output.seek(0)
+                        raise ValueError(
+                            f"Timed out waiting for the {command} window: {output.read()[-4000:]}"
+                        )
+                    if process.poll() is not None:
+                        output.seek(0)
+                        log_tail = output.read()[-4000:]
+                        if _is_invalid_strace_syscall_error(
+                            log_tail
+                        ) and candidate_index + 1 < len(STRACE_TRACE_CANDIDATES):
+                            candidate_index += 1
+                            continue
+                        raise ValueError(
+                            f"{command} exited before GUI startup: {log_tail}"
+                        )
+                    break
+                finally:
+                    stop_process(process)
+
+
+def record_cli_profile(image: Path, traces: Path, profile: PrefetchProfile) -> None:
+    """Run a CLI profile under strace and require a clean exit."""
+    runtime = container_runtime()
+    command = profile.command
+    for candidate_index, trace_expr in enumerate(STRACE_TRACE_CANDIDATES):
         with (traces / (command + ".log")).open("w+", encoding="utf-8") as output:
             process = subprocess.Popen(
                 [
@@ -195,14 +308,6 @@ def record_gui_profiles(
                     "--containall",
                     "--bind",
                     f"{traces}:/neurodesk-prefetch-profile",
-                    "--bind",
-                    "/tmp/.X11-unix:/tmp/.X11-unix:ro",
-                    "--env",
-                    "DISPLAY=" + os.environ["DISPLAY"],
-                    "--env",
-                    "XAUTHORITY=/neurodesk-prefetch-profile/Xauthority",
-                    "--env",
-                    "LIBGL_ALWAYS_SOFTWARE=1",
                     str(image),
                     "strace",
                     "-f",
@@ -211,7 +316,7 @@ def record_gui_profiles(
                     "-s",
                     "4096",
                     "-e",
-                    "trace=open,openat,openat2,execve",
+                    trace_expr,
                     "-o",
                     f"/neurodesk-prefetch-profile/{command}.trace",
                     command,
@@ -222,99 +327,27 @@ def record_gui_profiles(
                 start_new_session=True,
             )
             try:
-                deadline = time.monotonic() + profile.timeout_seconds
-                title_pattern = re.compile(
-                    re.escape(title) + r"(?:$|[ :\-])", re.IGNORECASE
-                )
-                while time.monotonic() < deadline:
-                    windows = subprocess.run(
-                        ["xwininfo", "-root", "-tree"],
-                        capture_output=True,
-                        text=True,
-                        check=True,
-                        timeout=5,
-                    ).stdout
-                    names = re.findall(
-                        r'^\s+0x[0-9a-f]+\s+"([^\"]*)"',
-                        windows,
-                        re.MULTILINE | re.IGNORECASE,
-                    )
-                    if any(
-                        title_pattern.match(name)
-                        and not re.search(
-                            r"\b(error|warning|failed)\b", name, re.IGNORECASE
-                        )
-                        for name in names
-                    ):
-                        # Allow the initial canvas and widgets to finish loading.
-                        if profile.settle_seconds > 0:
-                            time.sleep(profile.settle_seconds)
-                        if process.poll() is None:
-                            break
-                    if process.poll() is not None:
-                        break
-                    time.sleep(0.25)
-                else:
+                try:
+                    returncode = process.wait(timeout=profile.timeout_seconds)
+                except subprocess.TimeoutExpired:
                     output.seek(0)
                     raise ValueError(
-                        f"Timed out waiting for the {command} window: {output.read()[-4000:]}"
-                    )
-                if process.poll() is not None:
+                        f"Timed out waiting for CLI profile {command}: {output.read()[-4000:]}"
+                    ) from None
+                if returncode != 0:
                     output.seek(0)
+                    log_tail = output.read()[-4000:]
+                    if _is_invalid_strace_syscall_error(
+                        log_tail
+                    ) and candidate_index + 1 < len(STRACE_TRACE_CANDIDATES):
+                        continue
                     raise ValueError(
-                        f"{command} exited before GUI startup: {output.read()[-4000:]}"
+                        f"CLI profile {command} failed with exit code {returncode}: "
+                        f"{log_tail}"
                     )
+                return
             finally:
                 stop_process(process)
-
-
-def record_cli_profile(image: Path, traces: Path, profile: PrefetchProfile) -> None:
-    """Run a CLI profile under strace and require a clean exit."""
-    runtime = container_runtime()
-    command = profile.command
-    with (traces / (command + ".log")).open("w+", encoding="utf-8") as output:
-        process = subprocess.Popen(
-            [
-                runtime,
-                "exec",
-                "--cleanenv",
-                "--containall",
-                "--bind",
-                f"{traces}:/neurodesk-prefetch-profile",
-                str(image),
-                "strace",
-                "-f",
-                "-qq",
-                "-yy",
-                "-s",
-                "4096",
-                "-e",
-                "trace=open,openat,openat2,execve",
-                "-o",
-                f"/neurodesk-prefetch-profile/{command}.trace",
-                command,
-                *profile.args,
-            ],
-            stdout=output,
-            stderr=subprocess.STDOUT,
-            start_new_session=True,
-        )
-        try:
-            try:
-                returncode = process.wait(timeout=profile.timeout_seconds)
-            except subprocess.TimeoutExpired:
-                output.seek(0)
-                raise ValueError(
-                    f"Timed out waiting for CLI profile {command}: {output.read()[-4000:]}"
-                ) from None
-            if returncode != 0:
-                output.seek(0)
-                raise ValueError(
-                    f"CLI profile {command} failed with exit code {returncode}: "
-                    f"{output.read()[-4000:]}"
-                )
-        finally:
-            stop_process(process)
 
 
 def _serialize_profiles(profiles: Sequence[PrefetchProfile]) -> str:

@@ -950,3 +950,65 @@ def test_reconciler_adds_startup_hook_for_manifest_declared_module_trigger(tmp_p
     tcl_text = (repo / "containers/modules/fsl/6.0.7.24").read_text()
     assert TRIGGER in lua_text
     assert TRIGGER in tcl_text
+
+
+def test_record_cli_profile_falls_back_on_invalid_strace_syscall(tmp_path, monkeypatch):
+    image = tmp_path / "demo.simg"
+    image.mkdir()
+    traces = tmp_path / "traces"
+    traces.mkdir()
+    seen_log = tmp_path / "seen.txt"
+    runtime = tmp_path / "runtime"
+    runtime.write_text(
+        f"#!{sys.executable}\n"
+        "import pathlib, sys\n"
+        "args = sys.argv[1:]\n"
+        "expr = args[args.index('-e') + 1]\n"
+        f"with open({str(seen_log)!r}, 'a', encoding='utf-8') as fh:\n"
+        "    fh.write(expr + '\\n')\n"
+        "# Simulate strace < 5.2 on aarch64 (no '?' and no 'open').\n"
+        "if '?' in expr or 'open,' in expr:\n"
+        "    sys.stderr.write('/usr/bin/strace: invalid system call\\n')\n"
+        "    sys.exit(1)\n"
+        "bind_host = args[args.index('--bind') + 1].split(':')[0]\n"
+        "out_idx = args.index('-o') + 1\n"
+        "trace_path = pathlib.Path(args[out_idx].replace('/neurodesk-prefetch-profile', bind_host))\n"
+        "trace_path.write_text('1 execve(\"/usr/bin/demo\", [], []) = 0\\n')\n"
+    )
+    runtime.chmod(0o755)
+    monkeypatch.setenv("NEURODESK_CONTAINER_RUNTIME", str(runtime))
+
+    profile = prefetch.PrefetchProfile(command="demo", mode="cli", args=("--version",))
+    prefetch.record_cli_profile(image, traces, profile)
+    assert seen_log.read_text().splitlines() == [
+        "trace=?open,openat,?openat2,execve",
+        "trace=open,openat,execve",
+        "trace=openat,execve",
+    ]
+    assert (traces / "demo.trace").is_file()
+
+
+def test_record_cli_profile_does_not_retry_non_strace_failure(tmp_path, monkeypatch):
+    image = tmp_path / "demo.simg"
+    image.mkdir()
+    traces = tmp_path / "traces"
+    traces.mkdir()
+    seen_log = tmp_path / "seen.txt"
+    runtime = tmp_path / "runtime"
+    runtime.write_text(
+        f"#!{sys.executable}\n"
+        "import sys\n"
+        "args = sys.argv[1:]\n"
+        "expr = args[args.index('-e') + 1]\n"
+        f"with open({str(seen_log)!r}, 'a', encoding='utf-8') as fh:\n"
+        "    fh.write(expr + '\\n')\n"
+        "sys.stderr.write('exec: strace: executable file not found\\n')\n"
+        "sys.exit(127)\n"
+    )
+    runtime.chmod(0o755)
+    monkeypatch.setenv("NEURODESK_CONTAINER_RUNTIME", str(runtime))
+
+    profile = prefetch.PrefetchProfile(command="demo", mode="cli")
+    with pytest.raises(ValueError, match="executable file not found"):
+        prefetch.record_cli_profile(image, traces, profile)
+    assert seen_log.read_text().splitlines() == ["trace=?open,openat,?openat2,execve"]
