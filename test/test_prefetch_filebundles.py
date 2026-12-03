@@ -448,10 +448,15 @@ def test_broken_container_does_not_block_healthy_container_publication(tmp_path)
     assert (good_dir / ".cvmfsbundle-zzz").is_file()
     assert bad_name in pub_res.stderr
 
-    # With B now up to date, --check reports the remaining error on A (exit 2).
+    # With B now up to date, --check reports the remaining isolated error on A (exit 4).
     after_check = cli(repo, log, "--check", use_traces=False)
-    assert after_check.returncode == 2
+    assert after_check.returncode == prefetch.EXIT_SKIPPED_ERRORS
     assert bad_name in after_check.stderr
+
+    # Write mode with no healthy changes and only isolated error on A also exits 4.
+    after_pub = cli(repo, log)
+    assert after_pub.returncode == prefetch.EXIT_SKIPPED_ERRORS
+    assert bad_name in after_pub.stderr
 
     # --only scopes cleanly to the healthy container (exit 0).
     only_check = cli(repo, log, "--check", "--only", "zzz/2.0", use_traces=False)
@@ -784,17 +789,19 @@ os.execvp('strace', ['strace', *trace_args, 'xmessage', '-title', title, '-file'
 
 
 @pytest.mark.parametrize(
-    "status,write_status,expected",
+    "status,write_status,expected,expected_rc",
     [
-        (0, 0, ""),
-        (1, 0, "open\nwrite\npublish\n"),
-        (1, 3, "open\nwrite\npublish\n"),
-        (1, 2, "open\nwrite\nabort\n"),
-        (2, 0, ""),
+        (0, 0, "", 0),
+        (1, 0, "open\nwrite\npublish\n", 0),
+        (1, 3, "open\nwrite\npublish\n", 0),
+        (1, 4, "open\nwrite\nabort\n", 0),
+        (1, 2, "open\nwrite\nabort\n", 2),
+        (4, 0, "", 0),
+        (2, 0, "", 2),
     ],
 )
 def test_sync_publishes_only_successful_startup_bundles(
-    tmp_path, status, write_status, expected
+    tmp_path, status, write_status, expected, expected_rc
 ):
     source = (ROOT / "cvmfs/sync_containers_to_cvmfs.sh").read_text()
     block = source[
@@ -803,12 +810,15 @@ def test_sync_publishes_only_successful_startup_bundles(
         )
     ]
     calls = tmp_path / "calls"
+    argv_log = tmp_path / "argv"
     setup = f"""
+HOME={shlex.quote(str(tmp_path / "home"))}
 NEUROCOMMAND_LOCAL_REPO={shlex.quote(str(ROOT))}
 open_cvmfs_transaction() {{ echo open >> {shlex.quote(str(calls))}; }}
 publish_cvmfs_transaction() {{ echo publish >> {shlex.quote(str(calls))}; }}
 abort_cvmfs_transaction() {{ echo abort >> {shlex.quote(str(calls))}; }}
 python3() {{
+    printf '%s\\n' "$*" >> {shlex.quote(str(argv_log))}
     if [[ ${{@: -1}} == --check ]]; then return {status}; fi
     echo write >> {shlex.quote(str(calls))}
     return {write_status}
@@ -817,10 +827,14 @@ python3() {{
     result = subprocess.run(
         ["bash", "-c", setup + block], capture_output=True, text=True
     )
-    assert result.returncode == (2 if status == 2 or write_status == 2 else 0), (
-        result.stderr
-    )
+    assert result.returncode == expected_rc, result.stderr
     assert (calls.read_text() if calls.exists() else "") == expected
+    invocations = argv_log.read_text().splitlines()
+    assert invocations
+    for line in invocations:
+        assert "--failure-state-dir " in line
+        state_arg = line.split("--failure-state-dir ", 1)[1].split()[0]
+        assert not state_arg.startswith("/cvmfs")
 
 
 @pytest.mark.parametrize("engine", ["modules", "lmod-tcl", "lmod-lua"])
@@ -1069,3 +1083,420 @@ def test_foreign_arch_container_skips_live_capture_without_failing(
     pub_res = prefetch.reconcile_all(repo, log, check=False)
     assert pub_res.changed is False
     assert pub_res.errors == ()
+
+
+def test_failure_backoff_skips_in_check_and_publish_and_invalidates_and_clears(
+    tmp_path, monkeypatch
+):
+    repo = tmp_path / "repo"
+    state_dir = tmp_path / "failure-state"
+    fail_flag = tmp_path / "should_fail"
+    fail_flag.write_text("1")
+    runtime_calls = tmp_path / "runtime_calls"
+
+    def _make_cli_container(image_name: str, cmd: str, timeout: int = 45) -> Path:
+        directory = repo / "containers" / image_name
+        image = directory / f"{image_name}.simg"
+        (image / "usr/bin").mkdir(parents=True)
+        (image / "usr/bin" / cmd).write_text("elf\n")
+        (directory / "commands.txt").write_text(f"{cmd}\n")
+        (directory / "env.txt").write_text("")
+        for name in ("container_runtime.sh", cmd):
+            (directory / name).write_text("#!/bin/bash\n")
+        _write_prefetch_manifest(
+            image,
+            {
+                "schema_version": 1,
+                "enabled": True,
+                "profiles": [
+                    {
+                        "command": cmd,
+                        "mode": "cli",
+                        "args": ["--version"],
+                        "triggers": ["command"],
+                        "timeout_seconds": timeout,
+                    }
+                ],
+            },
+        )
+        return image
+
+    flaky_name = "flaky_1.0_20261202"
+    good_name = "good_1.0_20261202"
+    flaky_img = _make_cli_container(flaky_name, "flaky")
+    good_img = _make_cli_container(good_name, "good")
+    assert good_img.is_dir()
+
+    log = tmp_path / "log.txt"
+    log.write_text(
+        f"{flaky_name} categories:visualization,\n"
+        f"{good_name} categories:visualization,\n"
+    )
+
+    runtime = tmp_path / "runtime"
+    runtime.write_text(
+        f"#!{sys.executable}\n"
+        "import pathlib, sys\n"
+        "args = sys.argv[1:]\n"
+        "bind_host = args[args.index('--bind') + 1].split(':')[0]\n"
+        "out_idx = args.index('-o') + 1\n"
+        "cmd = args[out_idx + 1]\n"
+        f"with open({str(runtime_calls)!r}, 'a', encoding='utf-8') as fh:\n"
+        "    fh.write(cmd + '\\n')\n"
+        f"if cmd == 'flaky' and pathlib.Path({str(fail_flag)!r}).exists():\n"
+        "    sys.stderr.write('simulated capture failure\\n')\n"
+        "    sys.exit(1)\n"
+        "trace_path = pathlib.Path(args[out_idx].replace('/neurodesk-prefetch-profile', bind_host))\n"
+        "trace_path.write_text(f'1 execve(\"/usr/bin/{cmd}\", [], []) = 0\\n')\n"
+    )
+    runtime.chmod(0o755)
+    monkeypatch.setenv("NEURODESK_CONTAINER_RUNTIME", str(runtime))
+
+    # 1. Initial --check sees drift (exit 1).
+    res = cli(
+        repo,
+        log,
+        "--check",
+        "--failure-state-dir",
+        str(state_dir),
+        use_traces=False,
+    )
+    assert res.returncode == 1
+
+    # 2. First publish succeeds on good, fails on flaky -> exit 3 (EXIT_PARTIAL) and records failure.
+    pub = cli(
+        repo,
+        log,
+        "--failure-state-dir",
+        str(state_dir),
+        "--retry-minutes",
+        "360",
+        use_traces=False,
+    )
+    assert pub.returncode == prefetch.EXIT_PARTIAL, pub.stderr
+    assert (repo / "containers" / good_name / ".cvmfsbundle-good").is_file()
+    state_file = state_dir / f"{flaky_name}.json"
+    assert state_file.is_file()
+    assert not (state_dir / f"{good_name}.json").exists()
+    assert runtime_calls.read_text().splitlines() == ["flaky", "good"]
+
+    # 3. Within backoff window: --check skips flaky with [WARN] and exits 0.
+    chk_backed_off = cli(
+        repo,
+        log,
+        "--check",
+        "--failure-state-dir",
+        str(state_dir),
+        "--retry-minutes",
+        "360",
+        use_traces=False,
+    )
+    assert chk_backed_off.returncode == 0, chk_backed_off.stderr
+    assert "[WARN]" in chk_backed_off.stderr
+    assert flaky_name in chk_backed_off.stderr
+
+    # 4. Publish mode also skips flaky without invoking runtime and exits 0.
+    pub_backed_off = cli(
+        repo,
+        log,
+        "--failure-state-dir",
+        str(state_dir),
+        "--retry-minutes",
+        "360",
+        use_traces=False,
+    )
+    assert pub_backed_off.returncode == 0, pub_backed_off.stderr
+    assert "[WARN]" in pub_backed_off.stderr
+    assert runtime_calls.read_text().splitlines() == ["flaky", "good"]
+
+    # 5. Backoff expiry triggers retry (still failing -> exit 4, EXIT_SKIPPED_ERRORS).
+    record = json.loads(state_file.read_text(encoding="utf-8"))
+    record["failed_at"] -= 361 * 60
+    state_file.write_text(json.dumps(record), encoding="utf-8")
+    assert (
+        cli(
+            repo,
+            log,
+            "--check",
+            "--failure-state-dir",
+            str(state_dir),
+            use_traces=False,
+        ).returncode
+        == 1
+    )
+    pub_retry_fail = cli(
+        repo,
+        log,
+        "--failure-state-dir",
+        str(state_dir),
+        use_traces=False,
+    )
+    assert pub_retry_fail.returncode == prefetch.EXIT_SKIPPED_ERRORS, (
+        pub_retry_fail.stderr
+    )
+    assert runtime_calls.read_text().splitlines() == ["flaky", "good", "flaky"]
+
+    # 6. Script change invalidates backoff immediately without waiting 360 min.
+    orig_script_fp = prefetch._script_fingerprint()
+    monkeypatch.setattr(
+        prefetch, "_script_fingerprint", lambda: orig_script_fp + "-updated"
+    )
+    script_changed_res = prefetch.reconcile_all(
+        repo, log, check=True, failure_state_dir=state_dir, retry_minutes=360
+    )
+    assert script_changed_res.changed is True
+    assert script_changed_res.skipped_failed == ()
+    monkeypatch.setattr(prefetch, "_script_fingerprint", lambda: orig_script_fp)
+
+    # Confirm still skipped when script fingerprint is unchanged.
+    still_skipped = prefetch.reconcile_all(
+        repo, log, check=True, failure_state_dir=state_dir, retry_minutes=360
+    )
+    assert still_skipped.changed is False
+    assert still_skipped.skipped_failed == (flaky_name,)
+
+    # 7. Manifest change invalidates backoff immediately without waiting 360 min.
+    _write_prefetch_manifest(
+        flaky_img,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "flaky",
+                    "mode": "cli",
+                    "args": ["--version"],
+                    "triggers": ["command"],
+                    "timeout_seconds": 60,
+                }
+            ],
+        },
+    )
+    assert (
+        cli(
+            repo,
+            log,
+            "--check",
+            "--failure-state-dir",
+            str(state_dir),
+            use_traces=False,
+        ).returncode
+        == 1
+    )
+
+    # 8. Once fixed, publish succeeds (exit 0) and clears the failure record.
+    fail_flag.unlink()
+    pub_fixed = cli(
+        repo,
+        log,
+        "--failure-state-dir",
+        str(state_dir),
+        use_traces=False,
+    )
+    assert pub_fixed.returncode == 0, pub_fixed.stderr
+    assert (repo / "containers" / flaky_name / ".cvmfsbundle-flaky").is_file()
+    assert not state_file.exists()
+
+    post_check = cli(
+        repo,
+        log,
+        "--check",
+        "--failure-state-dir",
+        str(state_dir),
+        use_traces=False,
+    )
+    assert post_check.returncode == 0
+    assert "[WARN]" not in post_check.stderr
+
+
+def test_failure_backoff_records_validation_errors_in_check_and_refresh_bypasses(
+    tmp_path,
+):
+    repo = tmp_path / "repo"
+    state_dir = tmp_path / "failure-state"
+    bad_name = "broken_1.0_20261202"
+    bad_dir = repo / "containers" / bad_name
+    bad_img = bad_dir / f"{bad_name}.simg"
+    bad_img.mkdir(parents=True)
+    (bad_dir / "commands.txt").write_text("broken\n")
+    (bad_dir / "env.txt").write_text("")
+    for name in ("container_runtime.sh", "broken"):
+        (bad_dir / name).write_text("#!/bin/bash\n")
+    _write_prefetch_manifest(bad_img, {"schema_version": 99, "enabled": True})
+
+    log = tmp_path / "log.txt"
+    log.write_text(f"{bad_name} categories:visualization,\n")
+
+    # First --check records the validation failure and exits 4 (isolated error).
+    first = cli(
+        repo,
+        log,
+        "--check",
+        "--failure-state-dir",
+        str(state_dir),
+        use_traces=False,
+    )
+    assert first.returncode == prefetch.EXIT_SKIPPED_ERRORS
+    assert (state_dir / f"{bad_name}.json").is_file()
+
+    # Subsequent --check skips the backed-off image and returns 0.
+    second = cli(
+        repo,
+        log,
+        "--check",
+        "--failure-state-dir",
+        str(state_dir),
+        use_traces=False,
+    )
+    assert second.returncode == 0
+    assert "[WARN]" in second.stderr
+
+    # --refresh bypasses backoff so operators can force an immediate re-check.
+    forced = cli(
+        repo,
+        log,
+        "--check",
+        "--refresh",
+        "--failure-state-dir",
+        str(state_dir),
+        use_traces=False,
+    )
+    assert forced.returncode == prefetch.EXIT_SKIPPED_ERRORS
+
+
+def test_fatal_errors_exit_2_without_recording_backoff(repository, tmp_path):
+    repo, directory, image, fsl, log = repository
+    state_dir = tmp_path / "failure-state"
+
+    # Missing log file -> fatal exit 2.
+    assert (
+        cli(repo, tmp_path / "missing.txt", "--check", use_traces=False).returncode == 2
+    )
+    # Unmatched --only -> fatal exit 2.
+    assert (
+        cli(
+            repo, log, "--check", "--only", "nonexistent/1.0", use_traces=False
+        ).returncode
+        == 2
+    )
+    # Negative --retry-minutes -> fatal exit 2.
+    assert (
+        cli(repo, log, "--check", "--retry-minutes", "-1", use_traces=False).returncode
+        == 2
+    )
+    # Missing host profiling tools -> fatal exit 2 and does NOT poison failure-state-dir.
+    environment = os.environ.copy()
+    environment["PATH"] = str(tmp_path / "empty-bin")
+    environment["NEURODESK_PREFETCH_TOOLS"] = str(tmp_path / "missing-toolkit")
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "cvmfs/prefetch_filebundles.py"),
+            "--repo-root",
+            str(repo),
+            "--log",
+            str(log),
+            "--failure-state-dir",
+            str(state_dir),
+        ],
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert result.returncode == 2
+    assert not state_dir.exists()
+
+
+def test_output_root_stages_bundles_from_readonly_repo(repository, tmp_path):
+    repo, directory, image, fsl, log = repository
+    stage = tmp_path / "staged-output"
+    staged_dir = stage / "containers" / IMAGE
+    containers_dir = repo / "containers"
+
+    # Make source container directory read-only to prove --output-root never writes to --repo-root.
+    directory.chmod(0o555)
+    containers_dir.chmod(0o555)
+    try:
+        assert (
+            cli(
+                repo,
+                log,
+                "--check",
+                "--output-root",
+                str(stage),
+                use_traces=False,
+            ).returncode
+            == 1
+        )
+        pub = cli(repo, log, "--output-root", str(stage))
+        assert pub.returncode == 0, pub.stderr
+
+        # Artifacts exist in --output-root and NOT in read-only --repo-root.
+        for name in (
+            ".cvmfsbundle-fsl",
+            ".cvmfsbundle-fsleyes",
+            TRIGGER,
+            ".cvmfsbundle-" + TRIGGER,
+        ):
+            assert (staged_dir / name).is_file()
+            assert not (directory / name).exists()
+
+        # Dependency paths are still rooted at /containers/<image>/... relative to --repo-root.
+        deps = json.loads((staged_dir / ".cvmfsbundle-fsl").read_text())["dependencies"]
+        assert f"/containers/{IMAGE}/container_runtime.sh" in deps
+        assert f"/containers/{IMAGE}/fsl" in deps
+        assert f"/containers/{IMAGE}/{IMAGE}.simg/opt/fsl-6.0.7.23/bin/fsl" in deps
+
+        # Second --check against the same --output-root reports up to date (exit 0).
+        assert (
+            cli(
+                repo,
+                log,
+                "--check",
+                "--output-root",
+                str(stage),
+                use_traces=False,
+            ).returncode
+            == 0
+        )
+
+        # Obsolete artifacts in --output-root are detected and cleaned up without touching --repo-root.
+        obsolete = staged_dir / ".cvmfsbundle-obsolete"
+        obsolete.write_text("{}\n", encoding="utf-8")
+        assert (
+            cli(
+                repo,
+                log,
+                "--check",
+                "--output-root",
+                str(stage),
+                use_traces=False,
+            ).returncode
+            == 1
+        )
+        assert (
+            cli(
+                repo,
+                log,
+                "--output-root",
+                str(stage),
+                use_traces=False,
+            ).returncode
+            == 0
+        )
+        assert not obsolete.exists()
+        assert (
+            cli(
+                repo,
+                log,
+                "--check",
+                "--output-root",
+                str(stage),
+                use_traces=False,
+            ).returncode
+            == 0
+        )
+    finally:
+        containers_dir.chmod(0o755)
+        directory.chmod(0o755)

@@ -659,8 +659,11 @@ else
 fi
 
 # Reconcile startup bundles even for images installed by an earlier sync.
+PREFETCH_FAILURE_DIR="${PREFETCH_FAILURE_DIR:-$HOME/.cache/neurodesk-sync/failed-prefetch}"
 prefetch_args=(--repo-root /cvmfs/neurodesk.ardc.edu.au
-    --log "$NEUROCOMMAND_LOCAL_REPO/cvmfs/log.txt")
+    --log "$NEUROCOMMAND_LOCAL_REPO/cvmfs/log.txt"
+    --failure-state-dir "$PREFETCH_FAILURE_DIR"
+    --retry-minutes "${INSTALL_RETRY_MINUTES:-360}")
 if python3 "$NEUROCOMMAND_LOCAL_REPO/cvmfs/prefetch_filebundles.py" "${prefetch_args[@]}" --check; then
     PREFETCH_STATUS=0
 else
@@ -678,12 +681,18 @@ if [[ $PREFETCH_STATUS -eq 1 ]]; then
     elif [[ $PREFETCH_WRITE_STATUS -eq 3 ]]; then
         echo "[WARNING] Some startup bundles failed and were skipped; publishing healthy bundles."
         publish_cvmfs_transaction neurodesk.ardc.edu.au "published healthy CVMFS startup file bundles (some skipped)"
+    elif [[ $PREFETCH_WRITE_STATUS -eq 4 ]]; then
+        echo "[WARNING] All pending startup bundle updates failed and were skipped; aborting CVMFS transaction without blocking sync."
+        abort_cvmfs_transaction neurodesk.ardc.edu.au
     else
         echo "[ERROR] Startup bundle publication failed. Aborting CVMFS transaction."
         abort_cvmfs_transaction neurodesk.ardc.edu.au
         exit 2
     fi
+elif [[ $PREFETCH_STATUS -eq 4 ]]; then
+    echo "[WARNING] Startup bundle check encountered isolated container errors and no healthy updates; continuing sync."
 elif [[ $PREFETCH_STATUS -ne 0 ]]; then
+    echo "[ERROR] Startup bundle check failed."
     exit 2
 fi
 

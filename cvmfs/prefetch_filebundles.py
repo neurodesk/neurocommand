@@ -6,7 +6,9 @@ from __future__ import annotations
 import argparse
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+import hashlib
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import platform
@@ -23,10 +25,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(
     0, str(Path(__file__).resolve().parents[1] / "neurodesk/transparent-singularity")
 )
+import artifact_renderer as _artifact_renderer
 from artifact_renderer import (
     CVMFS_STARTUP_MODULE,
     CVMFS_STARTUP_TRIGGER,
     PREFETCH_DEFAULT_QUEUE_BYTES,
+    PREFETCH_MANIFEST_RELPATH,
     PREFETCH_MAX_BUNDLE_BYTES,
     ContainerSpec,
     ModuleId,
@@ -46,10 +50,16 @@ DEFAULT_MAX_QUEUE_BYTES = PREFETCH_DEFAULT_QUEUE_BYTES
 # enum Command + 8-byte size_t length prefix before each UTF-8 path on 64-bit
 # Linux into a shared 64 KiB non-blocking pipe.
 QUEUE_ENTRY_OVERHEAD_BYTES = 12
+DEFAULT_RETRY_MINUTES = 360
 EXIT_PARTIAL = 3
+EXIT_SKIPPED_ERRORS = 4
 BUNDLE_SCHEMA = {"name": "CVMFS_BUNDLE", "version": "1.0.0", "encoding": "UTF-8"}
 
 image_path = resolve_image_path
+
+
+class PublisherEnvironmentError(ValueError):
+    """Fatal publisher-host prerequisite error (not a container defect)."""
 
 
 @dataclass(frozen=True)
@@ -57,6 +67,7 @@ class PublishResult:
     changed: bool
     published_images: tuple[str, ...]
     errors: tuple[tuple[str, str], ...]
+    skipped_failed: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -90,7 +101,7 @@ def profiling_environment() -> dict[str, str]:
         name for name in required if not shutil.which(name, path=environment["PATH"])
     ]
     if missing:
-        raise ValueError(
+        raise PublisherEnvironmentError(
             "Missing GUI profiling tools: "
             + ", ".join(missing)
             + "; run sudo bash cvmfs/install_prefetch_tools.sh on the publisher"
@@ -105,7 +116,7 @@ def container_runtime() -> str:
         or shutil.which("singularity")
     )
     if not runtime:
-        raise ValueError(
+        raise PublisherEnvironmentError(
             "Install Apptainer or Singularity to profile container startup"
         )
     return runtime
@@ -676,8 +687,13 @@ def _target_budgets(
 
 
 def plan_targets(
-    directory: Path, image_basename: str, prefetch_spec: PrefetchSpec
+    directory: Path,
+    image_basename: str,
+    prefetch_spec: PrefetchSpec,
+    *,
+    output_directory: Path | None = None,
 ) -> list[BundleTarget]:
+    out_dir = directory if output_directory is None else output_directory
     targets: list[BundleTarget] = []
     for profile in prefetch_spec.profiles:
         if "command" in profile.triggers:
@@ -686,7 +702,7 @@ def plan_targets(
                 BundleTarget(
                     name=profile.command,
                     trigger=directory / profile.command,
-                    manifest=directory / f".cvmfsbundle-{profile.command}",
+                    manifest=out_dir / f".cvmfsbundle-{profile.command}",
                     trigger_content=None,
                     profiles=(profile,),
                     max_bytes=max_bytes,
@@ -702,8 +718,8 @@ def plan_targets(
         targets.append(
             BundleTarget(
                 name=CVMFS_STARTUP_TRIGGER,
-                trigger=directory / CVMFS_STARTUP_TRIGGER,
-                manifest=directory / (".cvmfsbundle-" + CVMFS_STARTUP_TRIGGER),
+                trigger=out_dir / CVMFS_STARTUP_TRIGGER,
+                manifest=out_dir / (".cvmfsbundle-" + CVMFS_STARTUP_TRIGGER),
                 trigger_content=f"neurodesk-startup-v2\n{image_basename}\n".encode(),
                 profiles=module_profiles,
                 max_bytes=max_bytes,
@@ -764,6 +780,12 @@ def _manifest_is_current(repo: Path, directory: Path, target: BundleTarget) -> b
 
 def _obsolete_artifacts(directory: Path, targets: Sequence[BundleTarget]) -> list[Path]:
     """Find published .cvmfsbundle-* or .neurodesk-startup files no longer declared."""
+    try:
+        st = os.lstat(directory)
+    except FileNotFoundError:
+        return []
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+        raise ValueError(f"Artifact output directory is not a directory: {directory}")
     desired_manifests = {target.manifest.name for target in targets}
     wants_module_trigger = any(
         target.trigger.name == CVMFS_STARTUP_TRIGGER for target in targets
@@ -850,6 +872,137 @@ def _can_live_capture_arch(entry: ContainerEntry) -> bool:
     return _entry_arch(entry) == _normalize_arch(platform.machine())
 
 
+def _script_fingerprint() -> str:
+    digest = hashlib.sha256()
+    for source_path in (
+        Path(__file__).resolve(),
+        Path(_artifact_renderer.__file__).resolve(),
+    ):
+        digest.update(source_path.name.encode("utf-8"))
+        digest.update(b"\x00")
+        digest.update(source_path.read_bytes())
+        digest.update(b"\x00")
+    return digest.hexdigest()
+
+
+def _failure_fingerprint(
+    directory: Path, image_basename: str, *, script_hash: str
+) -> str:
+    digest = hashlib.sha256()
+    digest.update(script_hash.encode("ascii"))
+    digest.update(b"\x00")
+    digest.update(image_basename.encode("utf-8"))
+    digest.update(b"\x00")
+    image = directory / image_basename
+    if image.is_dir() and not image.is_symlink():
+        try:
+            manifest = resolve_image_path(image, PREFETCH_MANIFEST_RELPATH)
+            try:
+                manifest_stat = os.lstat(manifest)
+            except FileNotFoundError:
+                digest.update(b"manifest:absent")
+            else:
+                if not stat.S_ISREG(manifest_stat.st_mode):
+                    digest.update(b"manifest:nonreg")
+                elif not manifest.resolve().is_relative_to(image.resolve()):
+                    digest.update(b"manifest:escape")
+                else:
+                    digest.update(b"manifest:file:")
+                    digest.update(manifest.read_bytes())
+        except (OSError, ValueError) as error:
+            digest.update(f"manifest:error:{type(error).__name__}:{error}".encode())
+    else:
+        digest.update(b"image:not-unpacked")
+    return digest.hexdigest()
+
+
+def _failure_state_path(failure_state_dir: Path, image_name: str) -> Path:
+    if (
+        not image_name
+        or image_name in {".", ".."}
+        or "/" in image_name
+        or "\\" in image_name
+    ):
+        raise ValueError(f"Unsafe image name for failure state: {image_name!r}")
+    return failure_state_dir / f"{image_name}.json"
+
+
+def _is_recently_failed(
+    failure_state_dir: Path,
+    image_name: str,
+    fingerprint: str,
+    retry_minutes: int,
+    *,
+    now: float | None = None,
+) -> tuple[bool, float | None]:
+    if retry_minutes <= 0:
+        return False, None
+    path = _failure_state_path(failure_state_dir, image_name)
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        return False, None
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
+        raise PublisherEnvironmentError(
+            f"Refusing to read non-regular failure state file: {path}"
+        )
+    try:
+        record = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return False, None
+    if not isinstance(record, dict):
+        return False, None
+    if record.get("fingerprint") != fingerprint:
+        return False, None
+    failed_at = record.get("failed_at")
+    if (
+        isinstance(failed_at, bool)
+        or not isinstance(failed_at, (int, float))
+        or not math.isfinite(failed_at)
+    ):
+        return False, None
+    current_time = time.time() if now is None else now
+    age_seconds = current_time - float(failed_at)
+    if age_seconds < retry_minutes * 60:
+        return True, max(0.0, age_seconds / 60.0)
+    return False, None
+
+
+def _record_failure(
+    failure_state_dir: Path,
+    image_name: str,
+    fingerprint: str,
+    error: str,
+    *,
+    now: float | None = None,
+) -> None:
+    path = _failure_state_path(failure_state_dir, image_name)
+    try:
+        _check_artifact_path(path, allow_missing=True)
+    except ValueError as state_error:
+        raise PublisherEnvironmentError(str(state_error)) from state_error
+    payload = {
+        "image": image_name,
+        "fingerprint": fingerprint,
+        "failed_at": time.time() if now is None else now,
+        "error": error[:4000],
+    }
+    write_artifact(path, (json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+
+
+def _clear_failure(failure_state_dir: Path, image_name: str) -> None:
+    path = _failure_state_path(failure_state_dir, image_name)
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        return
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
+        raise PublisherEnvironmentError(
+            f"Refusing to remove non-regular failure state file: {path}"
+        )
+    path.unlink(missing_ok=True)
+
+
 def publish_container(
     repo: Path,
     entry: ContainerEntry,
@@ -858,8 +1011,11 @@ def publish_container(
     refresh: bool = False,
     traces: Path | None = None,
     multi_container: bool = False,
+    output_root: Path | None = None,
 ) -> bool:
     directory = repo / "containers" / entry.image
+    out_root = repo if output_root is None else output_root
+    output_directory = out_root / "containers" / entry.image
     if not (directory / "commands.txt").is_file():
         if (entry.tool, entry.version) == (
             CVMFS_STARTUP_MODULE.name,
@@ -878,11 +1034,16 @@ def publish_container(
     if prefetch_spec is not None and prefetch_spec.enabled:
         spec = read_container_inventory(directory)
         _validate_declared_commands(directory, spec, prefetch_spec)
-        targets = plan_targets(directory, spec.image_basename, prefetch_spec)
+        targets = plan_targets(
+            directory,
+            spec.image_basename,
+            prefetch_spec,
+            output_directory=output_directory,
+        )
 
     # Always validate output paths and obsolete artifacts before any capture or
     # write (including under --refresh) so FIFOs/symlinks fail fast.
-    obsolete = _obsolete_artifacts(directory, targets)
+    obsolete = _obsolete_artifacts(output_directory, targets)
     for target in targets:
         _check_artifact_path(
             target.trigger, allow_missing=(target.trigger_content is not None)
@@ -965,10 +1126,12 @@ def publish_container(
         )
         if target.trigger_content is not None:
             write_artifact(target.trigger, target.trigger_content)
+        queue_bytes = sum(queue_entry_bytes(dep) for dep in dependencies)
         suffix = f" ({dropped} capped by queue/byte budget)" if dropped else ""
         print(
             f"[INFO] Published {entry.image} {target.name} bundle with "
-            f"{len(dependencies)} files{suffix}"
+            f"{len(dependencies)} files "
+            f"({queue_bytes}/{target.max_queue_bytes} queue bytes){suffix}"
         )
 
     for path in obsolete:
@@ -987,7 +1150,23 @@ def reconcile_all(
     refresh: bool = False,
     traces: Path | None = None,
     only: Sequence[str] | None = None,
+    output_root: Path | None = None,
+    failure_state_dir: Path | None = None,
+    retry_minutes: int = DEFAULT_RETRY_MINUTES,
 ) -> PublishResult:
+    if retry_minutes < 0:
+        raise ValueError(f"--retry-minutes must be non-negative: {retry_minutes}")
+    if not repo.is_dir():
+        raise ValueError(f"Repository root is not a directory: {repo}")
+    if output_root is not None and output_root.exists() and not output_root.is_dir():
+        raise ValueError(f"Output root is not a directory: {output_root}")
+    if (
+        failure_state_dir is not None
+        and failure_state_dir.exists()
+        and not failure_state_dir.is_dir()
+    ):
+        raise ValueError(f"Failure state path is not a directory: {failure_state_dir}")
+
     entries = latest_entries(log, only=only)
     multi_container = False
     if traces is not None and not check:
@@ -1008,9 +1187,34 @@ def reconcile_all(
             if prefetch_spec is not None and prefetch_spec.enabled:
                 active_prefetch += 1
         multi_container = active_prefetch > 1
+
+    script_hash = _script_fingerprint() if failure_state_dir is not None else ""
     published: list[str] = []
     errors: list[tuple[str, str]] = []
+    skipped_failed: list[str] = []
     for entry in entries:
+        directory = repo / "containers" / entry.image
+        fingerprint = ""
+        if failure_state_dir is not None and (directory / "commands.txt").is_file():
+            fingerprint = _failure_fingerprint(
+                directory, f"{entry.image}.simg", script_hash=script_hash
+            )
+            if not refresh:
+                recently_failed, age_minutes = _is_recently_failed(
+                    failure_state_dir,
+                    entry.image,
+                    fingerprint,
+                    retry_minutes,
+                )
+                if recently_failed:
+                    print(
+                        f"[WARN] Skipping {entry.image}: prefetch failed "
+                        f"{age_minutes:.1f} minutes ago with the same manifest and "
+                        f"publisher script (retry after {retry_minutes} minutes)",
+                        file=sys.stderr,
+                    )
+                    skipped_failed.append(entry.image)
+                    continue
         try:
             changed = publish_container(
                 repo,
@@ -1019,19 +1223,27 @@ def reconcile_all(
                 refresh=refresh,
                 traces=traces,
                 multi_container=multi_container,
+                output_root=output_root,
             )
             if changed:
                 published.append(entry.image)
+            if failure_state_dir is not None and (not check or not changed):
+                _clear_failure(failure_state_dir, entry.image)
+        except PublisherEnvironmentError:
+            raise
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             print(
                 f"[ERROR] Skipping startup bundle for {entry.image}: {error}",
                 file=sys.stderr,
             )
+            if failure_state_dir is not None and fingerprint:
+                _record_failure(failure_state_dir, entry.image, fingerprint, str(error))
             errors.append((entry.image, str(error)))
     return PublishResult(
         changed=bool(published),
         published_images=tuple(published),
         errors=tuple(errors),
+        skipped_failed=tuple(skipped_failed),
     )
 
 
@@ -1043,6 +1255,9 @@ def publish(
     refresh: bool = False,
     traces: Path | None = None,
     only: Sequence[str] | None = None,
+    output_root: Path | None = None,
+    failure_state_dir: Path | None = None,
+    retry_minutes: int = DEFAULT_RETRY_MINUTES,
 ) -> bool:
     result = reconcile_all(
         repo,
@@ -1051,6 +1266,9 @@ def publish(
         refresh=refresh,
         traces=traces,
         only=only,
+        output_root=output_root,
+        failure_state_dir=failure_state_dir,
+        retry_minutes=retry_minutes,
     )
     if result.errors and not result.changed:
         image, message = result.errors[0]
@@ -1101,7 +1319,27 @@ def main() -> int:
         action="append",
         help="Restrict check/publish/refresh to a specific image name or tool/version (repeatable)",
     )
+    parser.add_argument(
+        "--output-root",
+        type=Path,
+        default=None,
+        help="Write .cvmfsbundle-* and .neurodesk-startup artifacts under this root instead of --repo-root",
+    )
+    parser.add_argument(
+        "--failure-state-dir",
+        type=Path,
+        default=None,
+        help="Directory outside CVMFS to record per-image failure backoff state",
+    )
+    parser.add_argument(
+        "--retry-minutes",
+        type=int,
+        default=DEFAULT_RETRY_MINUTES,
+        help=f"Minutes to back off retrying a failed image with unchanged manifest/script (default: {DEFAULT_RETRY_MINUTES})",
+    )
     args = parser.parse_args()
+    if args.retry_minutes < 0:
+        parser.error("--retry-minutes must be non-negative")
     try:
         result = reconcile_all(
             args.repo_root.resolve(),
@@ -1110,6 +1348,13 @@ def main() -> int:
             refresh=args.refresh,
             traces=args.traces,
             only=args.only,
+            output_root=args.output_root.resolve()
+            if args.output_root is not None
+            else None,
+            failure_state_dir=args.failure_state_dir.resolve()
+            if args.failure_state_dir is not None
+            else None,
+            retry_minutes=args.retry_minutes,
         )
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"[ERROR] Cannot publish startup bundle: {error}", file=sys.stderr)
@@ -1117,9 +1362,9 @@ def main() -> int:
     if args.check:
         if result.changed:
             return 1
-        return 2 if result.errors else 0
+        return EXIT_SKIPPED_ERRORS if result.errors else 0
     if result.errors:
-        return EXIT_PARTIAL if result.changed else 2
+        return EXIT_PARTIAL if result.changed else EXIT_SKIPPED_ERRORS
     return 0
 
 
