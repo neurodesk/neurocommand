@@ -3405,7 +3405,7 @@
                 "apptainer_args": []
             },
             "fmriprep 25.2.7": {
-                "version": "20261016",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -3488,12 +3488,12 @@
                 "apptainer_args": []
             },
             "freesurfer 8.2.0": {
-                "version": "20261019",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             },
             "freeviewGUI-freesurfer 8.2.0": {
-                "version": "20261019",
+                "version": "20261202",
                 "exec": "freeview",
                 "apptainer_args": []
             }
@@ -3633,12 +3633,12 @@
                 "apptainer_args": []
             },
             "fsl 6.0.7.24": {
-                "version": "20261128",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             },
             "fsleyesGUI-fsl 6.0.7.24": {
-                "version": "20261128",
+                "version": "20261202",
                 "exec": "fsleyes",
                 "apptainer_args": []
             },
@@ -3675,12 +3675,12 @@
                 "apptainer_args": []
             },
             "fsl_arm64 6.0.7.24": {
-                "version": "20261128",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             },
             "fsleyesGUI-fsl_arm64 6.0.7.24": {
-                "version": "20261128",
+                "version": "20261202",
                 "exec": "fsleyes",
                 "apptainer_args": []
             }
@@ -4460,12 +4460,12 @@
                 "apptainer_args": []
             },
             "itksnap 4.6.0": {
-                "version": "20261201",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             },
             "itksnapGUI-itksnap 4.6.0": {
-                "version": "20261201",
+                "version": "20261202",
                 "exec": "itksnap",
                 "apptainer_args": []
             }
@@ -5997,12 +5997,12 @@
                 "exec": "MRIcroGL"
             },
             "mricrogl 1.2.20220720": {
-                "version": "20261003",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             },
             "mricroglGUI-mricrogl 1.2.20220720": {
-                "version": "20261003",
+                "version": "20261202",
                 "exec": "MRIcroGL",
                 "apptainer_args": []
             }
@@ -6078,7 +6078,7 @@
                 "apptainer_args": []
             },
             "mriqc 26.1.1": {
-                "version": "20261115",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6295,22 +6295,22 @@
     "napari": {
         "apps": {
             "napari 0.10.0": {
-                "version": "20261101",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             },
             "napari GUI-napari 0.10.0": {
-                "version": "20261101",
+                "version": "20261202",
                 "exec": "napari",
                 "apptainer_args": []
             },
             "VoxTell-napari 0.10.0": {
-                "version": "20261101",
+                "version": "20261202",
                 "exec": "napari-voxtell",
                 "apptainer_args": []
             },
             "nnInteractive-napari 0.10.0": {
-                "version": "20261101",
+                "version": "20261202",
                 "exec": "napari-nninteractive",
                 "apptainer_args": []
             },
@@ -6366,22 +6366,22 @@
     "napari_arm64": {
         "apps": {
             "napari_arm64 0.10.0": {
-                "version": "20261101",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             },
             "napari GUI-napari_arm64 0.10.0": {
-                "version": "20261101",
+                "version": "20261202",
                 "exec": "napari",
                 "apptainer_args": []
             },
             "VoxTell-napari_arm64 0.10.0": {
-                "version": "20261101",
+                "version": "20261202",
                 "exec": "napari-voxtell",
                 "apptainer_args": []
             },
             "nnInteractive-napari_arm64 0.10.0": {
-                "version": "20261101",
+                "version": "20261202",
                 "exec": "napari-nninteractive",
                 "apptainer_args": []
             },
@@ -7951,7 +7951,7 @@
             "workflows"
         ],
         "citation": "Stewart AW, Robinson SD, O\u2019Brien K, Jin J, Widhalm G, Hangel G, Walls A, Goodwin J, Eckstein K, Tourell M, Morgan C, Narayanan A, Barth M, Bollmann S. \u201cQSMxT: Robust masking and artifact reduction for quantitative susceptibility mapping\u201d. Magnetic resonance in medicine 87.3 (2022): 1289-1300. https://doi.org/10.1002/mrm.29048",
-        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 12.2.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
+        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 12.3.1. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
     },
     "qsmxt_arm64": {
         "apps": {
@@ -7969,7 +7969,7 @@
             "workflows"
         ],
         "citation": "Stewart AW, Robinson SD, O\u2019Brien K, Jin J, Widhalm G, Hangel G, Walls A, Goodwin J, Eckstein K, Tourell M, Morgan C, Narayanan A, Barth M, Bollmann S. \u201cQSMxT: Robust masking and artifact reduction for quantitative susceptibility mapping\u201d. Magnetic resonance in medicine 87.3 (2022): 1289-1300. https://doi.org/10.1002/mrm.29048",
-        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 12.2.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
+        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 12.3.1. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
     },
     "quantiphyse": {
         "apps": {
