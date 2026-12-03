@@ -88,10 +88,26 @@ when a build opts out (`enabled: false`) or removes a profile or trigger.
 
 Failures are isolated per container: if one container has an invalid manifest,
 missing `strace`, or failed capture, it is logged and skipped while healthy
-containers still publish. The CLI exits `0` when all healthy containers succeed
-with no errors, `3` when healthy bundles were published and at least one other
-container was skipped (`sync_containers_to_cvmfs.sh` still publishes the
-healthy transaction), and `2` when no healthy bundles could be published.
+containers still publish. With `--failure-state-dir DIRECTORY` (outside CVMFS)
+and `--retry-minutes N` (default `360`), a failed container is recorded with a
+fingerprint of its `/.neurodesk/prefetch.json` and the publisher scripts so
+later sync runs skip all work for that image (including obsolete artifact
+cleanup) until the retry window expires, the manifest or publisher scripts
+change, or `--refresh` / `--retry-minutes 0` is passed. Fatal host, CLI,
+repository, or artifact write/unlink errors are never recorded in per-image
+backoff.
+
+Exit codes in publish mode:
+
+- `0`: all healthy containers succeeded with no errors (including when failed
+  containers were skipped via backoff).
+- `3`: healthy bundles were published and at least one other container failed
+  (`sync_containers_to_cvmfs.sh` publishes the healthy transaction).
+- `4`: isolated per-container failures occurred with no healthy updates written
+  (`sync_containers_to_cvmfs.sh` aborts the empty transaction and continues).
+- `2`: fatal CLI, repository, host prerequisite, or artifact write/unlink error
+  (`sync_containers_to_cvmfs.sh` aborts the transaction, finishes LXDE menus,
+  and exits `2` at the end of the run).
 
 A published profile is reused for its immutable container build. To record
 startup again for a specific build (or all builds without `--only`), run these
@@ -106,17 +122,25 @@ python3 cvmfs/prefetch_filebundles.py \
 cvmfs_server publish neurodesk.ardc.edu.au
 ```
 
-Publish only after the Python command succeeds (exit `0` or `3`). If it fails
-(exit `2`), run `cvmfs_server abort -f neurodesk.ardc.edu.au`.
+Publish only after the Python command succeeds (exit `0` or `3`). If it exits
+`4` or `2`, run `cvmfs_server abort -f neurodesk.ardc.edu.au`.
 
-For diagnosis, `--traces DIRECTORY` imports existing `<command>.trace` files
-for a single container or `<image_dir>/<command>.trace` directories when
-publishing multiple containers, recorded with
-`strace -f -qq -yy -s 4096 -e trace=open,openat,openat2,execve`. `--check`
-performs no writes, launches no containers, and scans every latest log entry.
-Its exit codes are `0` for no pending change, `1` when at least one healthy
-bundle needs publication or cleanup, and `2` for an inspection error with no
-healthy pending work.
+For diagnosis and read-only testing:
+
+- `--output-root DIRECTORY` reads unpacked images from `--repo-root` without
+  mutating it, computes `/containers/<image>/...` dependency paths against
+  `--repo-root`, and stages `.cvmfsbundle-*` / `.neurodesk-startup` under
+  `DIRECTORY/containers/<image>/` (obsolete artifacts already present in
+  `--repo-root` are never modified or removed under `--output-root`).
+- `--traces DIRECTORY` imports existing `<command>.trace` files for a single
+  container or `<image_dir>/<command>.trace` directories when publishing
+  multiple containers, recorded with
+  `strace -f -qq -yy -s 4096 -e trace=?open,openat,?openat2,execve`.
+- `--check` performs no writes to `--repo-root`, launches no containers, and
+  scans every latest log entry. Its exit codes are `0` for no pending change,
+  `1` when at least one healthy bundle needs publication or cleanup, `4` for
+  isolated per-container inspection errors with no healthy pending work, and
+  `2` for a fatal CLI, repository, or host error.
 
 ## Enable the client before mounting
 
