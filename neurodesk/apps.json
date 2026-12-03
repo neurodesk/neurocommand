@@ -1747,6 +1747,38 @@
         ],
         "citation": "Ad-Dab'bagh Y, Einarson D, Lyttelton O, et al. The CIVET image-processing environment: a fully automated comprehensive pipeline for anatomical neuroimaging research. Proceedings of the 12th Annual Meeting of the Organization for Human Brain Mapping. 2006. https://forum.bic.mni.mcgill.ca/t/civet-2-1-0-references/1060"
     },
+    "cleanslide": {
+        "apps": {
+            "cleanslide 0.2.0": {
+                "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "bids apps",
+            "digital pathology",
+            "image segmentation"
+        ],
+        "citation": "Pittayapong S. cleanslide: artifact removal and tissue masking for\nhistology sections. https://github.com/spittayapong/cleanslide",
+        "description": "Artifact removal and tissue masking for histology sections, producing registration-ready images. One pipeline for any dataset and any stain: the processing stages are fixed and every parameter is a physical size in micrometres. Input is a BIDS microscopy dataset; output is a BIDS derivative of cleaned TIFFs with JSON sidecars."
+    },
+    "cleanslide_arm64": {
+        "apps": {
+            "cleanslide_arm64 0.2.0": {
+                "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "bids apps",
+            "digital pathology",
+            "image segmentation"
+        ],
+        "citation": "Pittayapong S. cleanslide: artifact removal and tissue masking for\nhistology sections. https://github.com/spittayapong/cleanslide",
+        "description": "Artifact removal and tissue masking for histology sections, producing registration-ready images. One pipeline for any dataset and any stain: the processing stages are fixed and every parameter is a physical size in micrometres. Input is a BIDS microscopy dataset; output is a BIDS derivative of cleaned TIFFs with JSON sidecars."
+    },
     "clearswi": {
         "apps": {
             "clearswi 1.0.0": {
@@ -4153,6 +4185,38 @@
         ],
         "citation": "Halchenko, Yaroslav O., Mathias Goncalves, Satrajit Ghosh, Pablo Velasco, Matteo Visconti Di Oleggio Castello, Taylor Salo, John T. Wodder Ii, et al. \\u201CHeuDiConv \\u2014 Flexible DICOM Conversion into Structureddirectory Layouts.\\u201D Journal of Open Source Software 9, no. 99 (July 3, 2024): 5839. https://doi.org/10.21105/joss.05839.",
         "description": "heudiconv is a flexible DICOM converter for organizing brain imaging data into structured directory layouts."
+    },
+    "histo2mri": {
+        "apps": {
+            "histo2mri 0.1.0": {
+                "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "bids apps",
+            "digital pathology",
+            "image registration"
+        ],
+        "citation": "Pittayapong S, Bachrat\u00e1 B, Erber I, Endmayr V, Menard C, Bogner W,\nH\u00f6ftberger R, Hametner S, Grabner G. Single-Section Histology-MRI Brain\nRegistration: An Automated 2D-to-3D Approach Without Auxiliary Data.\nhttps://github.com/spittayapong/histo2mri",
+        "description": "Registration of 2D histology sections to a 3D MRI volume. For each section histo2mri estimates the corresponding, potentially curved surface in MRI space and resamples both images onto it, giving bidirectional coordinate mapping. Works on single images or a BIDS dataset. The container also includes cleanslide, so raw histology can be cleaned before registration with --cleanslide. Runs on CPU; on x86_64, CUDA 13.2 PyTorch is included so GPU acceleration is used when started with NVIDIA support and a compatible CUDA 13 driver (falling back to CPU otherwise; aarch64 uses CPU PyTorch)."
+    },
+    "histo2mri_arm64": {
+        "apps": {
+            "histo2mri_arm64 0.1.0": {
+                "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "bids apps",
+            "digital pathology",
+            "image registration"
+        ],
+        "citation": "Pittayapong S, Bachrat\u00e1 B, Erber I, Endmayr V, Menard C, Bogner W,\nH\u00f6ftberger R, Hametner S, Grabner G. Single-Section Histology-MRI Brain\nRegistration: An Automated 2D-to-3D Approach Without Auxiliary Data.\nhttps://github.com/spittayapong/histo2mri",
+        "description": "Registration of 2D histology sections to a 3D MRI volume. For each section histo2mri estimates the corresponding, potentially curved surface in MRI space and resamples both images onto it, giving bidirectional coordinate mapping. Works on single images or a BIDS dataset. The container also includes cleanslide, so raw histology can be cleaned before registration with --cleanslide. Runs on CPU; on x86_64, CUDA 13.2 PyTorch is included so GPU acceleration is used when started with NVIDIA support and a compatible CUDA 13 driver (falling back to CPU otherwise; aarch64 uses CPU PyTorch)."
     },
     "histoqc": {
         "apps": {
@@ -7838,6 +7902,11 @@
                 "exec": "",
                 "apptainer_args": []
             },
+            "qsmxt 12.3.1": {
+                "version": "20261203",
+                "exec": "",
+                "apptainer_args": []
+            },
             "qsmxt 6.3.2": {
                 "version": "20231101",
                 "exec": ""
@@ -7957,6 +8026,11 @@
         "apps": {
             "qsmxt_arm64 12.2.0": {
                 "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qsmxt_arm64 12.3.1": {
+                "version": "20261203",
                 "exec": "",
                 "apptainer_args": []
             }
