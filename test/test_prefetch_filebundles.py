@@ -804,19 +804,22 @@ def test_sync_publishes_only_successful_startup_bundles(
     tmp_path, status, write_status, expected, expected_rc
 ):
     source = (ROOT / "cvmfs/sync_containers_to_cvmfs.sh").read_text()
-    block = source[
-        source.index("# Reconcile startup bundles") : source.index(
-            "# update neurocommand installation for the lxde menus:"
-        )
-    ]
+    block = source[source.index("# Reconcile startup bundles") :]
     calls = tmp_path / "calls"
     argv_log = tmp_path / "argv"
+    home = tmp_path / "home"
+    home.mkdir()
+    (home / "cronjob.log").write_text("", encoding="utf-8")
     setup = f"""
-HOME={shlex.quote(str(tmp_path / "home"))}
+HOME={shlex.quote(str(home))}
 NEUROCOMMAND_LOCAL_REPO={shlex.quote(str(ROOT))}
+INSTALL_FAILED=0
+INSTALL_DEFERRED=0
 open_cvmfs_transaction() {{ echo open >> {shlex.quote(str(calls))}; }}
 publish_cvmfs_transaction() {{ echo publish >> {shlex.quote(str(calls))}; }}
 abort_cvmfs_transaction() {{ echo abort >> {shlex.quote(str(calls))}; }}
+neurocommand_has_upstream_updates() {{ echo menu >> {shlex.quote(str(calls))}; return 1; }}
+cleanup_lockfile() {{ return 0; }}
 python3() {{
     printf '%s\\n' "$*" >> {shlex.quote(str(argv_log))}
     if [[ ${{@: -1}} == --check ]]; then return {status}; fi
@@ -828,7 +831,11 @@ python3() {{
         ["bash", "-c", setup + block], capture_output=True, text=True
     )
     assert result.returncode == expected_rc, result.stderr
-    assert (calls.read_text() if calls.exists() else "") == expected
+    assert (calls.read_text() if calls.exists() else "") == expected + "menu\n"
+    if expected_rc == 2:
+        assert (home / "cronjob_failed_run.log").exists()
+    else:
+        assert (home / "cronjob_previous_run.log").exists()
     invocations = argv_log.read_text().splitlines()
     assert invocations
     for line in invocations:
@@ -1500,3 +1507,143 @@ def test_output_root_stages_bundles_from_readonly_repo(repository, tmp_path):
     finally:
         containers_dir.chmod(0o755)
         directory.chmod(0o755)
+
+
+def test_output_root_rejects_symlink_redirect_to_repo_and_preserves_source(tmp_path):
+    repo = tmp_path / "repo"
+    image_name = "demo_1.0_20261201"
+    directory = repo / "containers" / image_name
+    image = directory / f"{image_name}.simg"
+    (image / "usr/bin").mkdir(parents=True)
+    (directory / "commands.txt").write_text("demo\n")
+    (directory / "env.txt").write_text("")
+    source_obsolete = directory / ".cvmfsbundle-obsolete"
+    source_obsolete.write_text("{}\n", encoding="utf-8")
+    log = tmp_path / "log.txt"
+    log.write_text(f"{image_name} categories:visualization,\n")
+
+    # Symlink stage/containers -> repo/containers must be rejected as fatal exit 2.
+    stage = tmp_path / "stage"
+    stage.mkdir()
+    (stage / "containers").symlink_to(repo / "containers")
+    res = cli(repo, log, "--output-root", str(stage), use_traces=False)
+    assert res.returncode == 2
+    assert source_obsolete.exists()
+
+    # Direct aliasing of --repo-root must also be rejected.
+    alias_res = cli(repo, log, "--output-root", str(repo), use_traces=False)
+    assert alias_res.returncode == 2
+    assert source_obsolete.exists()
+
+    # Failure-state dir inside --repo-root must be rejected.
+    bad_state = repo / "state"
+    bad_state.mkdir()
+    state_res = cli(repo, log, "--failure-state-dir", str(bad_state), use_traces=False)
+    assert state_res.returncode == 2
+
+
+def test_artifact_write_oserror_is_fatal_and_not_recorded_in_backoff(
+    repository, tmp_path, monkeypatch
+):
+    repo, _directory, _image, _fsl, log = repository
+    state_dir = tmp_path / "state"
+
+    def fail_write(*_args, **_kwargs):
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(prefetch, "write_artifact", fail_write)
+    with pytest.raises(prefetch.PublisherEnvironmentError, match="No space left"):
+        prefetch.reconcile_all(
+            repo,
+            log,
+            traces=repo / "traces",
+            failure_state_dir=state_dir,
+        )
+    assert not (state_dir / f"{IMAGE}.json").exists()
+
+
+def test_backoff_edge_cases_timestamps_corrupt_symlink_retry_zero_and_removed_manifest(
+    tmp_path,
+):
+    repo = tmp_path / "repo"
+    image_name = "edge_1.0_20261201"
+    directory = repo / "containers" / image_name
+    image = directory / f"{image_name}.simg"
+    (image / "usr/bin").mkdir(parents=True)
+    (directory / "commands.txt").write_text("edge\n")
+    (directory / "env.txt").write_text("")
+    manifest = _write_prefetch_manifest(
+        image,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "missing_cmd",
+                    "mode": "cli",
+                    "triggers": ["command"],
+                }
+            ],
+        },
+    )
+    log = tmp_path / "log.txt"
+    log.write_text(f"{image_name} categories:visualization,\n")
+    state_dir = tmp_path / "state"
+    state_dir.mkdir()
+    script_hash = prefetch._script_fingerprint()
+    fp = prefetch._failure_fingerprint(
+        directory, f"{image_name}.simg", script_hash=script_hash
+    )
+    state_file = state_dir / f"{image_name}.json"
+
+    # 1. Extreme integer failed_at (10**400 -> OverflowError in float()) retries cleanly.
+    state_file.write_text(
+        '{"fingerprint": ' + json.dumps(fp) + ', "failed_at": 1' + "0" * 400 + "}\n",
+        encoding="utf-8",
+    )
+    assert prefetch._is_recently_failed(state_dir, image_name, fp, 360) == (
+        False,
+        None,
+    )
+
+    # 2. Future failed_at timestamp must not block retries indefinitely.
+    state_file.write_text(
+        json.dumps({"fingerprint": fp, "failed_at": 4_102_444_800.0}),
+        encoding="utf-8",
+    )
+    assert prefetch._is_recently_failed(state_dir, image_name, fp, 360) == (
+        False,
+        None,
+    )
+
+    # 3. Corrupt JSON state file is treated as expired/retryable.
+    state_file.write_text("{not-json", encoding="utf-8")
+    assert prefetch._is_recently_failed(state_dir, image_name, fp, 360) == (
+        False,
+        None,
+    )
+
+    # 4. --retry-minutes 0 disables backoff even with a fresh valid failure record.
+    prefetch._record_failure(state_dir, image_name, fp, "boom")
+    assert prefetch._is_recently_failed(state_dir, image_name, fp, 0) == (False, None)
+    assert prefetch._is_recently_failed(state_dir, image_name, fp, 360)[0] is True
+
+    # 5. Disappearing prefetch.json changes fingerprint and invalidates active backoff.
+    manifest.unlink()
+    fp_after_remove = prefetch._failure_fingerprint(
+        directory, f"{image_name}.simg", script_hash=script_hash
+    )
+    assert fp_after_remove != fp
+    assert prefetch._is_recently_failed(
+        state_dir, image_name, fp_after_remove, 360
+    ) == (False, None)
+
+    # 6. Symlinked failure state file is a fatal exit 2.
+    state_file.unlink()
+    target_file = tmp_path / "other.json"
+    target_file.write_text("{}\n", encoding="utf-8")
+    state_file.symlink_to(target_file)
+    res = cli(
+        repo, log, "--check", "--failure-state-dir", str(state_dir), use_traces=False
+    )
+    assert res.returncode == 2

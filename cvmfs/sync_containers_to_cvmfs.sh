@@ -659,6 +659,7 @@ else
 fi
 
 # Reconcile startup bundles even for images installed by an earlier sync.
+PREFETCH_FAILED=0
 PREFETCH_FAILURE_DIR="${PREFETCH_FAILURE_DIR:-$HOME/.cache/neurodesk-sync/failed-prefetch}"
 prefetch_args=(--repo-root /cvmfs/neurodesk.ardc.edu.au
     --log "$NEUROCOMMAND_LOCAL_REPO/cvmfs/log.txt"
@@ -685,15 +686,15 @@ if [[ $PREFETCH_STATUS -eq 1 ]]; then
         echo "[WARNING] All pending startup bundle updates failed and were skipped; aborting CVMFS transaction without blocking sync."
         abort_cvmfs_transaction neurodesk.ardc.edu.au
     else
-        echo "[ERROR] Startup bundle publication failed. Aborting CVMFS transaction."
+        echo "[ERROR] Startup bundle publication failed with status $PREFETCH_WRITE_STATUS; aborting CVMFS transaction and continuing to LXDE menu step."
         abort_cvmfs_transaction neurodesk.ardc.edu.au
-        exit 2
+        PREFETCH_FAILED=1
     fi
 elif [[ $PREFETCH_STATUS -eq 4 ]]; then
     echo "[WARNING] Startup bundle check encountered isolated container errors and no healthy updates; continuing sync."
 elif [[ $PREFETCH_STATUS -ne 0 ]]; then
-    echo "[ERROR] Startup bundle check failed."
-    exit 2
+    echo "[ERROR] Startup bundle check failed with status $PREFETCH_STATUS; continuing to LXDE menu step."
+    PREFETCH_FAILED=1
 fi
 
 # update neurocommand installation for the lxde menus:
@@ -729,8 +730,13 @@ if ! cleanup_lockfile; then
 fi
 trap - EXIT
 # Runs that only skip backed-off installs keep the failed attempt's log.
-if [[ $INSTALL_FAILED -ne 0 ]]; then
-    echo "[ERROR] At least one container failed to install; see the errors above."
+if [[ $INSTALL_FAILED -ne 0 || $PREFETCH_FAILED -ne 0 ]]; then
+    if [[ $INSTALL_FAILED -ne 0 ]]; then
+        echo "[ERROR] At least one container failed to install; see the errors above."
+    fi
+    if [[ $PREFETCH_FAILED -ne 0 ]]; then
+        echo "[ERROR] Fatal CVMFS startup bundle publisher error occurred; see the errors above."
+    fi
     mv ~/cronjob.log ~/cronjob_failed_run.log
     exit 2
 fi

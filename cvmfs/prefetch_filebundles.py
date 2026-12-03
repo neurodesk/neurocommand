@@ -927,6 +927,65 @@ def _failure_state_path(failure_state_dir: Path, image_name: str) -> Path:
     return failure_state_dir / f"{image_name}.json"
 
 
+def _paths_overlap(left: Path, right: Path) -> bool:
+    return left.is_relative_to(right) or right.is_relative_to(left)
+
+
+def _validate_host_directory(
+    root: Path,
+    relative_parts: Sequence[str] = (),
+    *,
+    forbidden_root: Path | None = None,
+    label: str = "Output",
+) -> Path:
+    """Reject symlinks/non-directories along a writable root and prevent repo aliasing."""
+    try:
+        root_stat = os.lstat(root)
+    except FileNotFoundError:
+        root_stat = None
+    if root_stat is not None and (
+        stat.S_ISLNK(root_stat.st_mode) or not stat.S_ISDIR(root_stat.st_mode)
+    ):
+        raise PublisherEnvironmentError(f"{label} root is not a real directory: {root}")
+
+    resolved_root = root.resolve()
+    resolved_forbidden = (
+        forbidden_root.resolve() if forbidden_root is not None else None
+    )
+    if resolved_forbidden is not None and _paths_overlap(
+        resolved_root, resolved_forbidden
+    ):
+        raise PublisherEnvironmentError(
+            f"{label} root must not alias or overlap --repo-root: {root}"
+        )
+
+    current = root
+    for part in relative_parts:
+        current = current / part
+        try:
+            st = os.lstat(current)
+        except FileNotFoundError:
+            st = None
+        if st is not None and (
+            stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode)
+        ):
+            raise PublisherEnvironmentError(
+                f"{label} directory component is not a real directory: {current}"
+            )
+        resolved_current = current.resolve()
+        if not resolved_current.is_relative_to(resolved_root):
+            raise PublisherEnvironmentError(
+                f"{label} directory escapes {label.lower()} root: {current}"
+            )
+        if resolved_forbidden is not None and _paths_overlap(
+            resolved_current, resolved_forbidden
+        ):
+            raise PublisherEnvironmentError(
+                f"{label} directory overlaps --repo-root: {current}"
+            )
+    return current
+
+
 def _is_recently_failed(
     failure_state_dir: Path,
     image_name: str,
@@ -955,16 +1014,21 @@ def _is_recently_failed(
     if record.get("fingerprint") != fingerprint:
         return False, None
     failed_at = record.get("failed_at")
-    if (
-        isinstance(failed_at, bool)
-        or not isinstance(failed_at, (int, float))
-        or not math.isfinite(failed_at)
-    ):
+    if isinstance(failed_at, bool) or not isinstance(failed_at, (int, float)):
+        return False, None
+    try:
+        failed_at_float = float(failed_at)
+    except OverflowError:
+        return False, None
+    if not math.isfinite(failed_at_float):
         return False, None
     current_time = time.time() if now is None else now
-    age_seconds = current_time - float(failed_at)
+    age_seconds = current_time - failed_at_float
+    if age_seconds < 0:
+        # Future timestamps (clock jump or hand-edited record) must not block retries indefinitely.
+        return False, None
     if age_seconds < retry_minutes * 60:
-        return True, max(0.0, age_seconds / 60.0)
+        return True, age_seconds / 60.0
     return False, None
 
 
@@ -987,7 +1051,12 @@ def _record_failure(
         "failed_at": time.time() if now is None else now,
         "error": error[:4000],
     }
-    write_artifact(path, (json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+    try:
+        write_artifact(path, (json.dumps(payload, indent=2) + "\n").encode("utf-8"))
+    except OSError as state_error:
+        raise PublisherEnvironmentError(
+            f"Failed writing failure state file {path}: {state_error}"
+        ) from state_error
 
 
 def _clear_failure(failure_state_dir: Path, image_name: str) -> None:
@@ -1000,7 +1069,12 @@ def _clear_failure(failure_state_dir: Path, image_name: str) -> None:
         raise PublisherEnvironmentError(
             f"Refusing to remove non-regular failure state file: {path}"
         )
-    path.unlink(missing_ok=True)
+    try:
+        path.unlink(missing_ok=True)
+    except OSError as state_error:
+        raise PublisherEnvironmentError(
+            f"Failed removing failure state file {path}: {state_error}"
+        ) from state_error
 
 
 def publish_container(
@@ -1014,8 +1088,15 @@ def publish_container(
     output_root: Path | None = None,
 ) -> bool:
     directory = repo / "containers" / entry.image
-    out_root = repo if output_root is None else output_root
-    output_directory = out_root / "containers" / entry.image
+    if output_root is not None:
+        output_directory = _validate_host_directory(
+            output_root,
+            ("containers", entry.image),
+            forbidden_root=repo,
+            label="Output",
+        )
+    else:
+        output_directory = directory
     if not (directory / "commands.txt").is_file():
         if (entry.tool, entry.version) == (
             CVMFS_STARTUP_MODULE.name,
@@ -1117,15 +1198,22 @@ def publish_container(
             planned_writes.append((target, dependencies, dropped))
 
     for target, dependencies, dropped in planned_writes:
-        write_artifact(
-            target.manifest,
-            (
-                json.dumps({**BUNDLE_SCHEMA, "dependencies": dependencies}, indent=2)
-                + "\n"
-            ).encode(),
-        )
-        if target.trigger_content is not None:
-            write_artifact(target.trigger, target.trigger_content)
+        try:
+            write_artifact(
+                target.manifest,
+                (
+                    json.dumps(
+                        {**BUNDLE_SCHEMA, "dependencies": dependencies}, indent=2
+                    )
+                    + "\n"
+                ).encode(),
+            )
+            if target.trigger_content is not None:
+                write_artifact(target.trigger, target.trigger_content)
+        except OSError as error:
+            raise PublisherEnvironmentError(
+                f"Failed writing prefetch artifact for {entry.image}: {error}"
+            ) from error
         queue_bytes = sum(queue_entry_bytes(dep) for dep in dependencies)
         suffix = f" ({dropped} capped by queue/byte budget)" if dropped else ""
         print(
@@ -1135,7 +1223,12 @@ def publish_container(
         )
 
     for path in obsolete:
-        path.unlink()
+        try:
+            path.unlink()
+        except OSError as error:
+            raise PublisherEnvironmentError(
+                f"Failed removing obsolete prefetch artifact {path}: {error}"
+            ) from error
         print(
             f"[INFO] Removed obsolete prefetch artifact {path.name} from {entry.image}"
         )
@@ -1158,14 +1251,17 @@ def reconcile_all(
         raise ValueError(f"--retry-minutes must be non-negative: {retry_minutes}")
     if not repo.is_dir():
         raise ValueError(f"Repository root is not a directory: {repo}")
-    if output_root is not None and output_root.exists() and not output_root.is_dir():
-        raise ValueError(f"Output root is not a directory: {output_root}")
-    if (
-        failure_state_dir is not None
-        and failure_state_dir.exists()
-        and not failure_state_dir.is_dir()
-    ):
-        raise ValueError(f"Failure state path is not a directory: {failure_state_dir}")
+    if output_root is not None:
+        _validate_host_directory(
+            output_root, ("containers",), forbidden_root=repo, label="Output"
+        )
+    if failure_state_dir is not None:
+        _validate_host_directory(
+            failure_state_dir,
+            (),
+            forbidden_root=repo,
+            label="Failure state",
+        )
 
     entries = latest_entries(log, only=only)
     multi_container = False
@@ -1348,12 +1444,8 @@ def main() -> int:
             refresh=args.refresh,
             traces=args.traces,
             only=args.only,
-            output_root=args.output_root.resolve()
-            if args.output_root is not None
-            else None,
-            failure_state_dir=args.failure_state_dir.resolve()
-            if args.failure_state_dir is not None
-            else None,
+            output_root=args.output_root,
+            failure_state_dir=args.failure_state_dir,
             retry_minutes=args.retry_minutes,
         )
     except (OSError, ValueError, subprocess.SubprocessError) as error:
