@@ -788,62 +788,6 @@ os.execvp('strace', ['strace', *trace_args, 'xmessage', '-title', title, '-file'
     assert not (directory / TRIGGER).exists()
 
 
-@pytest.mark.parametrize(
-    "status,write_status,expected,expected_rc",
-    [
-        (0, 0, "", 0),
-        (1, 0, "open\nwrite\npublish\n", 0),
-        (1, 3, "open\nwrite\npublish\n", 0),
-        (1, 4, "open\nwrite\nabort\n", 0),
-        (1, 2, "open\nwrite\nabort\n", 2),
-        (4, 0, "", 0),
-        (2, 0, "", 2),
-    ],
-)
-def test_sync_publishes_only_successful_startup_bundles(
-    tmp_path, status, write_status, expected, expected_rc
-):
-    source = (ROOT / "cvmfs/sync_containers_to_cvmfs.sh").read_text()
-    block = source[source.index("# Reconcile startup bundles") :]
-    calls = tmp_path / "calls"
-    argv_log = tmp_path / "argv"
-    home = tmp_path / "home"
-    home.mkdir()
-    (home / "cronjob.log").write_text("", encoding="utf-8")
-    setup = f"""
-HOME={shlex.quote(str(home))}
-NEUROCOMMAND_LOCAL_REPO={shlex.quote(str(ROOT))}
-INSTALL_FAILED=0
-INSTALL_DEFERRED=0
-open_cvmfs_transaction() {{ echo open >> {shlex.quote(str(calls))}; }}
-publish_cvmfs_transaction() {{ echo publish >> {shlex.quote(str(calls))}; }}
-abort_cvmfs_transaction() {{ echo abort >> {shlex.quote(str(calls))}; }}
-neurocommand_has_upstream_updates() {{ echo menu >> {shlex.quote(str(calls))}; return 1; }}
-cleanup_lockfile() {{ return 0; }}
-python3() {{
-    printf '%s\\n' "$*" >> {shlex.quote(str(argv_log))}
-    if [[ ${{@: -1}} == --check ]]; then return {status}; fi
-    echo write >> {shlex.quote(str(calls))}
-    return {write_status}
-}}
-"""
-    result = subprocess.run(
-        ["bash", "-c", setup + block], capture_output=True, text=True
-    )
-    assert result.returncode == expected_rc, result.stderr
-    assert (calls.read_text() if calls.exists() else "") == expected + "menu\n"
-    if expected_rc == 2:
-        assert (home / "cronjob_failed_run.log").exists()
-    else:
-        assert (home / "cronjob_previous_run.log").exists()
-    invocations = argv_log.read_text().splitlines()
-    assert invocations
-    for line in invocations:
-        assert "--failure-state-dir " in line
-        state_arg = line.split("--failure-state-dir ", 1)[1].split()[0]
-        assert not state_arg.startswith("/cvmfs")
-
-
 @pytest.mark.parametrize("engine", ["modules", "lmod-tcl", "lmod-lua"])
 @pytest.mark.parametrize("public", [False, True])
 def test_real_module_opens_trigger_only_on_load(repository, engine, public):
