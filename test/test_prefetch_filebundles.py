@@ -1012,3 +1012,60 @@ def test_record_cli_profile_does_not_retry_non_strace_failure(tmp_path, monkeypa
     with pytest.raises(ValueError, match="executable file not found"):
         prefetch.record_cli_profile(image, traces, profile)
     assert seen_log.read_text().splitlines() == ["trace=?open,openat,?openat2,execve"]
+
+
+def test_historical_container_without_env_txt_or_manifest_is_not_an_error(tmp_path):
+    repo = tmp_path / "repo"
+    image_name = "afni_22.3.07_20221206"
+    directory = repo / "containers" / image_name
+    image = directory / f"{image_name}.simg"
+    image.mkdir(parents=True)
+    # Historical pre-2024 containers have commands.txt but no env.txt or prefetch.json.
+    (directory / "commands.txt").write_text("afni\n")
+    log = tmp_path / "log.txt"
+    log.write_text(f"{image_name} categories:functional imaging,\n")
+
+    result = prefetch.reconcile_all(repo, log, check=True)
+    assert result.changed is False
+    assert result.errors == ()
+    assert cli(repo, log, "--check", use_traces=False).returncode == 0
+
+
+def test_foreign_arch_container_skips_live_capture_without_failing(
+    tmp_path, monkeypatch
+):
+    repo = tmp_path / "repo"
+    image_name = "fsl_arm64_6.0.7.24_20261202"
+    directory = repo / "containers" / image_name
+    image = directory / f"{image_name}.simg"
+    (image / "opt/fsl/bin").mkdir(parents=True)
+    (directory / "commands.txt").write_text("fsl\n")
+    (directory / "env.txt").write_text("")
+    (directory / "container_runtime.sh").write_text("#!/bin/bash\n")
+    (directory / "fsl").write_text("#!/bin/bash\n")
+    _write_prefetch_manifest(
+        image,
+        {
+            "schema_version": 1,
+            "enabled": True,
+            "profiles": [
+                {
+                    "command": "fsl",
+                    "mode": "gui",
+                    "window_title": "FSL",
+                    "triggers": ["command", "module"],
+                }
+            ],
+        },
+    )
+    log = tmp_path / "log.txt"
+    log.write_text(f"{image_name} categories:structural imaging,\n")
+    monkeypatch.setattr(prefetch.platform, "machine", lambda: "x86_64")
+
+    check_res = prefetch.reconcile_all(repo, log, check=True)
+    assert check_res.changed is False
+    assert check_res.errors == ()
+
+    pub_res = prefetch.reconcile_all(repo, log, check=False)
+    assert pub_res.changed is False
+    assert pub_res.errors == ()

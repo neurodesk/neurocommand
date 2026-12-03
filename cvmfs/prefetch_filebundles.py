@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import json
 import os
 from pathlib import Path, PurePosixPath
+import platform
 import re
 import shutil
 import signal
@@ -28,6 +29,7 @@ from artifact_renderer import (
     PREFETCH_DEFAULT_QUEUE_BYTES,
     PREFETCH_MAX_BUNDLE_BYTES,
     ContainerSpec,
+    ModuleId,
     PrefetchProfile,
     PrefetchSpec,
     read_container_inventory,
@@ -831,6 +833,23 @@ def latest_entries(
     return entries
 
 
+def _normalize_arch(machine: str) -> str:
+    lowered = machine.strip().lower()
+    if lowered in ("x86_64", "amd64"):
+        return "x86_64"
+    if lowered in ("aarch64", "arm64"):
+        return "aarch64"
+    return lowered
+
+
+def _entry_arch(entry: ContainerEntry) -> str:
+    return "aarch64" if entry.tool.endswith("_arm64") else "x86_64"
+
+
+def _can_live_capture_arch(entry: ContainerEntry) -> bool:
+    return _entry_arch(entry) == _normalize_arch(platform.machine())
+
+
 def publish_container(
     repo: Path,
     entry: ContainerEntry,
@@ -852,12 +871,12 @@ def publish_container(
             )
         return False
 
-    spec = read_container_inventory(directory)
-    prefetch_spec = read_prefetch_spec(
-        directory, spec.image_basename, spec.module, strict=True
-    )
+    image_basename = f"{entry.image}.simg"
+    module = ModuleId(entry.tool, entry.version)
+    prefetch_spec = read_prefetch_spec(directory, image_basename, module, strict=True)
     targets: list[BundleTarget] = []
     if prefetch_spec is not None and prefetch_spec.enabled:
+        spec = read_container_inventory(directory)
         _validate_declared_commands(directory, spec, prefetch_spec)
         targets = plan_targets(directory, spec.image_basename, prefetch_spec)
 
@@ -875,6 +894,14 @@ def publish_container(
         for target in targets
         if refresh or not _manifest_is_current(repo, directory, target)
     ]
+    if stale and traces is None and not _can_live_capture_arch(entry):
+        if not check:
+            print(
+                f"[INFO] Skipping live prefetch capture for {entry.image}: "
+                f"{_entry_arch(entry)} image on {_normalize_arch(platform.machine())} host",
+                file=sys.stderr,
+            )
+        stale = []
     if not stale and not obsolete:
         return False
     if check:
@@ -970,9 +997,11 @@ def reconcile_all(
             if not (directory / "commands.txt").is_file():
                 continue
             try:
-                spec = read_container_inventory(directory)
                 prefetch_spec = read_prefetch_spec(
-                    directory, spec.image_basename, spec.module, strict=False
+                    directory,
+                    f"{entry.image}.simg",
+                    ModuleId(entry.tool, entry.version),
+                    strict=False,
                 )
             except (OSError, ValueError):
                 continue
