@@ -109,6 +109,12 @@
             ]
         },
         {
+            "application": "afni_26.3.14_20261202",
+            "categories": [
+                "functional imaging"
+            ]
+        },
+        {
             "application": "aidamri_1.1_20210708",
             "categories": [
                 "diffusion imaging",
@@ -1234,6 +1240,22 @@
             ]
         },
         {
+            "application": "cleanslide_0.2.0_20261201",
+            "categories": [
+                "bids apps",
+                "digital pathology",
+                "image segmentation"
+            ]
+        },
+        {
+            "application": "cleanslide_arm64_0.2.0_20261201",
+            "categories": [
+                "bids apps",
+                "digital pathology",
+                "image segmentation"
+            ]
+        },
+        {
             "application": "clearswi_1.0.0_20211018",
             "categories": [
                 "phase processing",
@@ -2313,7 +2335,7 @@
             ]
         },
         {
-            "application": "fmriprep_25.2.7_20261016",
+            "application": "fmriprep_25.2.7_20261202",
             "categories": [
                 "functional imaging",
                 "workflows"
@@ -2384,7 +2406,7 @@
             ]
         },
         {
-            "application": "freesurfer_8.2.0_20261019",
+            "application": "freesurfer_8.2.0_20261202",
             "categories": [
                 "image segmentation",
                 "molecular imaging",
@@ -2526,7 +2548,7 @@
             ]
         },
         {
-            "application": "fsl_6.0.7.24_20261128",
+            "application": "fsl_6.0.7.24_20261202",
             "categories": [
                 "arterial spin labelling",
                 "diffusion imaging",
@@ -2559,7 +2581,7 @@
             ]
         },
         {
-            "application": "fsl_arm64_6.0.7.24_20261128",
+            "application": "fsl_arm64_6.0.7.24_20261202",
             "categories": [
                 "arterial spin labelling",
                 "diffusion imaging",
@@ -2735,6 +2757,18 @@
             ]
         },
         {
+            "application": "gouhfi_2.0.1_20261201",
+            "categories": [
+                "image segmentation"
+            ]
+        },
+        {
+            "application": "gouhfi_arm64_2.0.1_20261201",
+            "categories": [
+                "image segmentation"
+            ]
+        },
+        {
             "application": "halfpipe_1.2.3_20250623",
             "categories": [
                 "functional imaging",
@@ -2802,6 +2836,22 @@
             "application": "heudiconv_arm64_1.6.0_20261112",
             "categories": [
                 "data organisation"
+            ]
+        },
+        {
+            "application": "histo2mri_0.1.0_20261201",
+            "categories": [
+                "bids apps",
+                "digital pathology",
+                "image registration"
+            ]
+        },
+        {
+            "application": "histo2mri_arm64_0.1.0_20261201",
+            "categories": [
+                "bids apps",
+                "digital pathology",
+                "image registration"
             ]
         },
         {
@@ -2974,6 +3024,12 @@
         },
         {
             "application": "itksnap_4.4.0_20260117",
+            "categories": [
+                "visualization"
+            ]
+        },
+        {
+            "application": "itksnap_4.6.0_20261202",
             "categories": [
                 "visualization"
             ]
@@ -3623,13 +3679,13 @@
             ]
         },
         {
-            "application": "mne_1.13.2_20261126",
+            "application": "mne_1.13.2_20261129",
             "categories": [
                 "electrophysiology"
             ]
         },
         {
-            "application": "mne_arm64_1.13.2_20261126",
+            "application": "mne_arm64_1.13.2_20261129",
             "categories": [
                 "electrophysiology"
             ]
@@ -3712,7 +3768,7 @@
             ]
         },
         {
-            "application": "mricrogl_1.2.20220720_20261003",
+            "application": "mricrogl_1.2.20220720_20261202",
             "categories": [
                 "visualization"
             ]
@@ -3787,7 +3843,7 @@
             ]
         },
         {
-            "application": "mriqc_26.1.1_20261115",
+            "application": "mriqc_26.1.1_20261202",
             "categories": [
                 "data organisation",
                 "functional imaging",
@@ -3901,7 +3957,7 @@
             ]
         },
         {
-            "application": "mrtrix3src_latest_20261127",
+            "application": "mrtrix3src_latest_20261201",
             "categories": [
                 "diffusion imaging"
             ]
@@ -3931,7 +3987,7 @@
             ]
         },
         {
-            "application": "napari_0.10.0_20261101",
+            "application": "napari_0.10.0_20261202",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -3955,7 +4011,7 @@
             ]
         },
         {
-            "application": "napari_arm64_0.10.0_20261101",
+            "application": "napari_arm64_0.10.0_20261202",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -4547,13 +4603,25 @@
             ]
         },
         {
-            "application": "protoqc_0.1.0_20261129",
+            "application": "protoqc_0.1.0_20261201",
             "categories": [
                 "quality control"
             ]
         },
         {
-            "application": "protoqc_arm64_0.1.0_20261129",
+            "application": "protoqc_0.2.0_20261202",
+            "categories": [
+                "quality control"
+            ]
+        },
+        {
+            "application": "protoqc_arm64_0.1.0_20261201",
+            "categories": [
+                "quality control"
+            ]
+        },
+        {
+            "application": "protoqc_arm64_0.2.0_20261202",
             "categories": [
                 "quality control"
             ]
@@ -4774,7 +4842,17 @@
             ]
         },
         {
-            "application": "qsmxt_12.2.0_20261122",
+            "application": "qsmxt_12.2.0_20261201",
+            "categories": [
+                "image reconstruction",
+                "phase processing",
+                "quantitative imaging",
+                "structural imaging",
+                "workflows"
+            ]
+        },
+        {
+            "application": "qsmxt_12.3.1_20261203",
             "categories": [
                 "image reconstruction",
                 "phase processing",
@@ -4995,6 +5073,26 @@
         },
         {
             "application": "qsmxt_9.8.0_20260721",
+            "categories": [
+                "image reconstruction",
+                "phase processing",
+                "quantitative imaging",
+                "structural imaging",
+                "workflows"
+            ]
+        },
+        {
+            "application": "qsmxt_arm64_12.2.0_20261201",
+            "categories": [
+                "image reconstruction",
+                "phase processing",
+                "quantitative imaging",
+                "structural imaging",
+                "workflows"
+            ]
+        },
+        {
+            "application": "qsmxt_arm64_12.3.1_20261203",
             "categories": [
                 "image reconstruction",
                 "phase processing",
@@ -5425,7 +5523,7 @@
             ]
         },
         {
-            "application": "slicer_5.12.4_20261010",
+            "application": "slicer_5.12.4_20261202",
             "categories": [
                 "image segmentation",
                 "visualization"
@@ -5642,7 +5740,25 @@
             ]
         },
         {
+            "application": "spmpython_26.10.1_20261201",
+            "categories": [
+                "functional imaging",
+                "image registration",
+                "image segmentation",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "spmpython_arm64_25.1.2.post2_20261010",
+            "categories": [
+                "functional imaging",
+                "image registration",
+                "image segmentation",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "spmpython_arm64_26.10.1_20261201",
             "categories": [
                 "functional imaging",
                 "image registration",
@@ -5909,6 +6025,14 @@
             ]
         },
         {
+            "application": "topofit_0.9.0_20261201",
+            "categories": [
+                "machine learning",
+                "shape analysis",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "totalsegmentator_2.18.0_20261012",
             "categories": [
                 "image segmentation"
@@ -6148,6 +6272,13 @@
         },
         {
             "application": "webknossos_5.1.0_20261127",
+            "categories": [
+                "data organisation",
+                "visualization"
+            ]
+        },
+        {
+            "application": "webknossos_5.2.0_20261201",
             "categories": [
                 "data organisation",
                 "visualization"
