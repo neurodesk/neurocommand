@@ -1334,7 +1334,7 @@
     "brainqcnet": {
         "apps": {
             "brainqcnet 1.0.1": {
-                "version": "20261031",
+                "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -1711,6 +1711,16 @@
                 "version": "20261123",
                 "exec": "cellprofiler",
                 "apptainer_args": []
+            },
+            "cellprofiler 4.2.9": {
+                "version": "20261203",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "CellProfiler-cellprofiler 4.2.9": {
+                "version": "20261203",
+                "exec": "cellprofiler",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1806,7 +1816,7 @@
             "structural imaging"
         ],
         "citation": "Eckstein, K., Bachrata, B., Hangel, G., Widhalm, G., Enzinger, C., Barth, M., Trattnig, S., Robinson, S.D., 2021. Improved susceptibility weighted imaging at ultra-high field using bipolar multi-echo acquisition and optimized image processing: CLEAR-SWI. NeuroImage 237, 118175. https://doi.org/10.1016/j.neuroimage.2021.118175",
-        "description": "Published as CLEAR-SWI. It provides magnetic resonance images with improved vein and iron contrast by weighting a combined magnitude image with a preprocessed phase image.\n\nThe container exposes both the `clearswi` command line program and the `julia` interpreter with the CLEARSWI package preinstalled."
+        "description": "Published as CLEAR-SWI. It provides magnetic resonance images with improved vein and iron contrast by weighting a combined magnitude image with a preprocessed phase image.\n\nThe container exposes both the `clearswi` command line program and the `julia` interpreter with the CLEARSWI package preinstalled.\n\nNote: CLEARSWI 1.8.0 changed the default SWI output (`phase_mask=:voxelquality` with quality-weighted phase scaling). Use the same version across a study; pass `phase_mask=:robustmask` in Julia to keep the magnitude-based mask."
     },
     "clearswi_arm64": {
         "apps": {
@@ -1826,7 +1836,7 @@
             "structural imaging"
         ],
         "citation": "Eckstein, K., Bachrata, B., Hangel, G., Widhalm, G., Enzinger, C., Barth, M., Trattnig, S., Robinson, S.D., 2021. Improved susceptibility weighted imaging at ultra-high field using bipolar multi-echo acquisition and optimized image processing: CLEAR-SWI. NeuroImage 237, 118175. https://doi.org/10.1016/j.neuroimage.2021.118175",
-        "description": "Published as CLEAR-SWI. It provides magnetic resonance images with improved vein and iron contrast by weighting a combined magnitude image with a preprocessed phase image.\n\nThe container exposes both the `clearswi` command line program and the `julia` interpreter with the CLEARSWI package preinstalled."
+        "description": "Published as CLEAR-SWI. It provides magnetic resonance images with improved vein and iron contrast by weighting a combined magnitude image with a preprocessed phase image.\n\nThe container exposes both the `clearswi` command line program and the `julia` interpreter with the CLEARSWI package preinstalled.\n\nNote: CLEARSWI 1.8.0 changed the default SWI output (`phase_mask=:voxelquality` with quality-weighted phase scaling). Use the same version across a study; pass `phase_mask=:robustmask` in Julia to keep the magnitude-based mask."
     },
     "clinica": {
         "apps": {
@@ -1943,7 +1953,7 @@
                 "exec": ""
             },
             "code 240320": {
-                "version": "20261126",
+                "version": "20261203",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -1956,7 +1966,7 @@
     "code_arm64": {
         "apps": {
             "code_arm64 240320": {
-                "version": "20261126",
+                "version": "20261203",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2177,7 +2187,7 @@
     "cryosparc": {
         "apps": {
             "cryosparc 1.0.0": {
-                "version": "20261124",
+                "version": "20261203",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -3438,6 +3448,11 @@
             },
             "fmriprep 25.2.7": {
                 "version": "20261202",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "fmriprep 25.2.8": {
+                "version": "20261203",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -5876,7 +5891,7 @@
                 "apptainer_args": []
             },
             "mne 1.13.2": {
-                "version": "20261129",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -5890,7 +5905,7 @@
     "mne_arm64": {
         "apps": {
             "mne_arm64 1.13.2": {
-                "version": "20261129",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -5909,7 +5924,7 @@
                 "apptainer_args": []
             },
             "mneextended 1.2.0": {
-                "version": "20261128",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -5924,7 +5939,7 @@
     "mneextended_arm64": {
         "apps": {
             "mneextended_arm64 1.2.0": {
-                "version": "20261128",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6162,6 +6177,11 @@
                 "version": "20220224",
                 "exec": ""
             },
+            "mritools 4.10.0": {
+                "version": "20261202",
+                "exec": "",
+                "apptainer_args": []
+            },
             "mritools 4.9.0": {
                 "version": "20261013",
                 "exec": "",
@@ -6186,6 +6206,11 @@
     },
     "mritools_arm64": {
         "apps": {
+            "mritools_arm64 4.10.0": {
+                "version": "20261202",
+                "exec": "",
+                "apptainer_args": []
+            },
             "mritools_arm64 4.9.0": {
                 "version": "20261013",
                 "exec": "",
