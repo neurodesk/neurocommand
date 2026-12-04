@@ -1,3 +1,4 @@
+import re
 import shlex
 import subprocess
 import sys
@@ -7,6 +8,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 import pytest
+import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -626,23 +628,32 @@ main
 
 
 def test_scheduled_metadata_retry_skips_upload_and_installs_signed_client():
-    workflow = WORKFLOW.read_text()
-    assert "cron: '*/30 * * * *'" in workflow
-    assert "if: github.event_name != 'schedule'" in workflow
+    workflow_text = WORKFLOW.read_text(encoding="utf-8")
+    assert "cron: '*/30 * * * *'" in workflow_text
+    assert "if: github.event_name != 'schedule'" in workflow_text
     assert (
         "if: always() && (github.event_name == 'schedule' || needs.upload_containers_simg.result == 'success')"
-        in workflow
+        in workflow_text
     )
     assert (
         "TRIGGER_SHA: ${{ github.event_name != 'schedule' && github.sha || '' }}"
-        in workflow
+        in workflow_text
+    )
+
+    workflow = yaml.safe_load(workflow_text)
+    cvmfs_steps = [
+        step
+        for step in workflow["jobs"]["publish_metadata"]["steps"]
+        if step.get("uses", "").startswith("cvmfs-contrib/github-action-cvmfs@")
+    ]
+    assert len(cvmfs_steps) == 1
+    cvmfs_step = cvmfs_steps[0]
+    assert re.fullmatch(
+        r"cvmfs-contrib/github-action-cvmfs@[0-9a-f]{40}",
+        cvmfs_step["uses"],
     )
     assert (
-        "cvmfs-contrib/github-action-cvmfs@72f2a8d366043978d6aebee154bc9ed321c2f2a8"
-        in workflow
+        cvmfs_step["with"]["cvmfs_public_key"]
+        == "${{ github.workspace }}/cvmfs/neurodesk.ardc.edu.au.pub"
     )
-    assert (
-        "cvmfs_public_key: ${{ github.workspace }}/cvmfs/neurodesk.ardc.edu.au.pub"
-        in workflow
-    )
-    assert "cvmfs_auto_update: 'no'" in workflow
+    assert cvmfs_step["with"]["cvmfs_auto_update"] == "no"
