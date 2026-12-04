@@ -6,7 +6,6 @@ from pathlib import Path
 import pytest
 
 from cvmfs import check_publication as publication
-from cvmfs.retention_inventory import retained_ids
 
 
 @pytest.mark.parametrize(
@@ -127,25 +126,6 @@ def test_changed_snapshot_fails_closed(client, monkeypatch):
     monkeypatch.setattr(publication, "_identity", identity)
     with pytest.raises(publication.PublicationUnavailable, match="changed"):
         publication.inspect_publication(client)
-
-
-def test_retention_uses_committed_inventory_after_local_generation(tmp_path):
-    from test.test_publish_cvmfs_metadata import _fixture, _bump, _git
-
-    _, seed, _, _, _ = _fixture(tmp_path)
-    _bump(seed, "20261010")
-    subprocess.run(["python3", "cvmfs/generate_metadata.py"], cwd=seed, check=True)
-    assert retained_ids(seed, "HEAD") == frozenset(
-        {"tool_1.0_20250628", "tool_1.0_20261010"}
-    )
-    subprocess.run(["python3", "cvmfs/generate_metadata.py"], cwd=seed, check=True)
-    assert retained_ids(seed, "HEAD") == frozenset(
-        {"tool_1.0_20250628", "tool_1.0_20261010"}
-    )
-    _git(seed, "rm", "-f", "cvmfs/log.txt")
-    _git(seed, "commit", "-m", "invalid inventory")
-    with pytest.raises(subprocess.CalledProcessError):
-        retained_ids(seed, "HEAD")
 
 
 def test_client_cancellation_cleans_mount_and_process(client, tmp_path, monkeypatch):

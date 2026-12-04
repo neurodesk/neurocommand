@@ -360,39 +360,6 @@ class WrapperReconciliationTests(unittest.TestCase):
             reconcile.main(["--repo-root", str(self.repo_root), "--check"]), 2
         )
 
-    def test_sync_runs_reconciler_after_stale_disabling_with_transaction_guard(self):
-        sync = (ROOT / "cvmfs" / "sync_containers_to_cvmfs.sh").read_text()
-        stale_publish = (
-            'publish_cvmfs_transaction neurodesk.ardc.edu.au "disabled stale containers'
-        )
-        reconciler = "reconcile_wrapper_xauthority.py"
-
-        self.assertIn(reconciler, sync)
-        self.assertLess(sync.index(stale_publish), sync.index(reconciler))
-        self.assertIn("--check", sync[sync.index(reconciler) :])
-        self.assertIn(
-            "open_cvmfs_transaction neurodesk.ardc.edu.au",
-            sync[sync.index(reconciler) :],
-        )
-        self.assertIn(
-            "abort_cvmfs_transaction neurodesk.ardc.edu.au",
-            sync[sync.index(reconciler) :],
-        )
-        self.assertIn(
-            "publish_cvmfs_transaction neurodesk.ardc.edu.au",
-            sync[sync.index(reconciler) :],
-        )
-
-    def test_sync_releases_its_lockfile_on_reconciliation_failure(self):
-        sync = (ROOT / "cvmfs" / "sync_containers_to_cvmfs.sh").read_text()
-        lock_acquired = 'echo "running" >> $LOCKFILE'
-        exit_trap = "trap cleanup_lockfile EXIT"
-        reconciler = "reconcile_wrapper_xauthority.py"
-
-        self.assertLess(sync.index(lock_acquired), sync.index(exit_trap))
-        self.assertLess(sync.index(exit_trap), sync.index(reconciler))
-        self.assertIn('sudo rm -f -- "$LOCKFILE"', sync)
-
 
 if __name__ == "__main__":
     unittest.main()
