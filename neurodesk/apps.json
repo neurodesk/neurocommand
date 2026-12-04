@@ -1809,6 +1809,11 @@
                 "version": "20261121",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "clearswi 1.8.0": {
+                "version": "20261204",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1827,6 +1832,11 @@
             },
             "clearswi_arm64 1.7.1": {
                 "version": "20261121",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "clearswi_arm64 1.8.0": {
+                "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6201,7 +6211,7 @@
         "categories": [
             "phase processing"
         ],
-        "citation": "romeo: Dymerska, B., Eckstein, K., Bachrata, B., Siow, B., Trattnig, S., Shmueli, K., Robinson, S.D., 2020. Phase Unwrapping with a Rapid Opensource Minimum Spanning TreE AlgOrithm (mritools). Magnetic Resonance in Medicine. https://doi.org/10.1002/mrm.28563\n\nMCPC-3D-S Coil Combination: Eckstein, K., Dymerska, B., Bachrata, B., Bogner, W., Poljanc, K., Trattnig, S., Robinson, S.D., 2018. Computationally Efficient Combination of Multi-channel Phase Data From Multi-echo Acquisitions (ASPIRE). Magnetic Resonance in Medicine 79, 2996\\u20133006. https://doi.org/10.1002/mrm.26963\n\nclearswi: Korbinian Eckstein, Beata Bachrata, Gilbert Hangel, Georg Widhalm, Christian Enzinger, Markus Barth, Siegfried Trattnig, Simon Daniel Robinson,\nImproved susceptibility weighted imaging at ultra-high field using bipolar multi-echo acquisition and optimized image processing: CLEAR-SWI,\nNeuroImage, Volume 237, 2021, https://doi.org/10.1016/j.neuroimage.2021.118175.https://doi.org/10.1016/j.neuroimage.2021.118175",
+        "citation": "romeo: Dymerska, B., Eckstein, K., Bachrata, B., Siow, B., Trattnig, S., Shmueli, K., Robinson, S.D., 2020. Phase Unwrapping with a Rapid Opensource Minimum Spanning TreE AlgOrithm (mritools). Magnetic Resonance in Medicine. https://doi.org/10.1002/mrm.28563\n\nMCPC-3D-S Coil Combination: Eckstein, K., Dymerska, B., Bachrata, B., Bogner, W., Poljanc, K., Trattnig, S., Robinson, S.D., 2018. Computationally Efficient Combination of Multi-channel Phase Data From Multi-echo Acquisitions (ASPIRE). Magnetic Resonance in Medicine 79, 2996\u20133006. https://doi.org/10.1002/mrm.26963\n\nclearswi: Korbinian Eckstein, Beata Bachrata, Gilbert Hangel, Georg Widhalm, Christian Enzinger, Markus Barth, Siegfried Trattnig, Simon Daniel Robinson,\nImproved susceptibility weighted imaging at ultra-high field using bipolar multi-echo acquisition and optimized image processing: CLEAR-SWI,\nNeuroImage, Volume 237, 2021, https://doi.org/10.1016/j.neuroimage.2021.118175",
         "description": "Unwrapping of 3D and 4D datasets. Coil combination of 5D datasets. And Susceptibility weighted imaging mritools contains ROMEO, CLEARSWI and MCPC3DS"
     },
     "mritools_arm64": {
@@ -6230,7 +6240,7 @@
         "categories": [
             "phase processing"
         ],
-        "citation": "romeo: Dymerska, B., Eckstein, K., Bachrata, B., Siow, B., Trattnig, S., Shmueli, K., Robinson, S.D., 2020. Phase Unwrapping with a Rapid Opensource Minimum Spanning TreE AlgOrithm (mritools). Magnetic Resonance in Medicine. https://doi.org/10.1002/mrm.28563\n\nMCPC-3D-S Coil Combination: Eckstein, K., Dymerska, B., Bachrata, B., Bogner, W., Poljanc, K., Trattnig, S., Robinson, S.D., 2018. Computationally Efficient Combination of Multi-channel Phase Data From Multi-echo Acquisitions (ASPIRE). Magnetic Resonance in Medicine 79, 2996\\u20133006. https://doi.org/10.1002/mrm.26963\n\nclearswi: Korbinian Eckstein, Beata Bachrata, Gilbert Hangel, Georg Widhalm, Christian Enzinger, Markus Barth, Siegfried Trattnig, Simon Daniel Robinson,\nImproved susceptibility weighted imaging at ultra-high field using bipolar multi-echo acquisition and optimized image processing: CLEAR-SWI,\nNeuroImage, Volume 237, 2021, https://doi.org/10.1016/j.neuroimage.2021.118175.https://doi.org/10.1016/j.neuroimage.2021.118175",
+        "citation": "romeo: Dymerska, B., Eckstein, K., Bachrata, B., Siow, B., Trattnig, S., Shmueli, K., Robinson, S.D., 2020. Phase Unwrapping with a Rapid Opensource Minimum Spanning TreE AlgOrithm (mritools). Magnetic Resonance in Medicine. https://doi.org/10.1002/mrm.28563\n\nMCPC-3D-S Coil Combination: Eckstein, K., Dymerska, B., Bachrata, B., Bogner, W., Poljanc, K., Trattnig, S., Robinson, S.D., 2018. Computationally Efficient Combination of Multi-channel Phase Data From Multi-echo Acquisitions (ASPIRE). Magnetic Resonance in Medicine 79, 2996\u20133006. https://doi.org/10.1002/mrm.26963\n\nclearswi: Korbinian Eckstein, Beata Bachrata, Gilbert Hangel, Georg Widhalm, Christian Enzinger, Markus Barth, Siegfried Trattnig, Simon Daniel Robinson,\nImproved susceptibility weighted imaging at ultra-high field using bipolar multi-echo acquisition and optimized image processing: CLEAR-SWI,\nNeuroImage, Volume 237, 2021, https://doi.org/10.1016/j.neuroimage.2021.118175",
         "description": "Unwrapping of 3D and 4D datasets. Coil combination of 5D datasets. And Susceptibility weighted imaging mritools contains ROMEO, CLEARSWI and MCPC3DS"
     },
     "mrsimetabolicconnectome": {
@@ -6333,7 +6343,7 @@
     "mrtrix3src": {
         "apps": {
             "mrtrix3src latest": {
-                "version": "20261201",
+                "version": "20261202",
                 "exec": "",
                 "apptainer_args": []
             }
