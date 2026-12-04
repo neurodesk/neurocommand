@@ -996,7 +996,7 @@
             ]
         },
         {
-            "application": "brainqcnet_1.0.1_20261031",
+            "application": "brainqcnet_1.0.1_20261204",
             "categories": [
                 "bids apps",
                 "machine learning",
@@ -1227,6 +1227,14 @@
             ]
         },
         {
+            "application": "cellprofiler_4.2.9_20261203",
+            "categories": [
+                "image segmentation",
+                "visualization",
+                "workflows"
+            ]
+        },
+        {
             "application": "chimera-brainparcellation_0.4.1_20261004",
             "categories": [
                 "image segmentation",
@@ -1284,6 +1292,13 @@
             ]
         },
         {
+            "application": "clearswi_1.8.0_20261204",
+            "categories": [
+                "phase processing",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "clearswi_arm64_1.7.0_20261012",
             "categories": [
                 "phase processing",
@@ -1292,6 +1307,13 @@
         },
         {
             "application": "clearswi_arm64_1.7.1_20261121",
+            "categories": [
+                "phase processing",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "clearswi_arm64_1.8.0_20261204",
             "categories": [
                 "phase processing",
                 "structural imaging"
@@ -1368,13 +1390,13 @@
             ]
         },
         {
-            "application": "code_240320_20261126",
+            "application": "code_240320_20261203",
             "categories": [
                 "programming"
             ]
         },
         {
-            "application": "code_arm64_240320_20261126",
+            "application": "code_arm64_240320_20261203",
             "categories": [
                 "programming"
             ]
@@ -1492,7 +1514,7 @@
             ]
         },
         {
-            "application": "cryosparc_1.0.0_20261124",
+            "application": "cryosparc_1.0.0_20261203",
             "categories": [
                 "cryo EM"
             ]
@@ -2336,6 +2358,13 @@
         },
         {
             "application": "fmriprep_25.2.7_20261202",
+            "categories": [
+                "functional imaging",
+                "workflows"
+            ]
+        },
+        {
+            "application": "fmriprep_25.2.8_20261203",
             "categories": [
                 "functional imaging",
                 "workflows"
@@ -3679,13 +3708,13 @@
             ]
         },
         {
-            "application": "mne_1.13.2_20261129",
+            "application": "mne_1.13.2_20261202",
             "categories": [
                 "electrophysiology"
             ]
         },
         {
-            "application": "mne_arm64_1.13.2_20261129",
+            "application": "mne_arm64_1.13.2_20261202",
             "categories": [
                 "electrophysiology"
             ]
@@ -3698,14 +3727,14 @@
             ]
         },
         {
-            "application": "mneextended_1.2.0_20261128",
+            "application": "mneextended_1.2.0_20261202",
             "categories": [
                 "electrophysiology",
                 "programming"
             ]
         },
         {
-            "application": "mneextended_arm64_1.2.0_20261128",
+            "application": "mneextended_arm64_1.2.0_20261202",
             "categories": [
                 "electrophysiology",
                 "programming"
@@ -3858,6 +3887,12 @@
             ]
         },
         {
+            "application": "mritools_4.10.0_20261202",
+            "categories": [
+                "phase processing"
+            ]
+        },
+        {
             "application": "mritools_4.9.0_20261013",
             "categories": [
                 "phase processing"
@@ -3871,6 +3906,12 @@
         },
         {
             "application": "mritools_4.9.2_20261122",
+            "categories": [
+                "phase processing"
+            ]
+        },
+        {
+            "application": "mritools_arm64_4.10.0_20261202",
             "categories": [
                 "phase processing"
             ]
@@ -3957,7 +3998,7 @@
             ]
         },
         {
-            "application": "mrtrix3src_latest_20261201",
+            "application": "mrtrix3src_latest_20261202",
             "categories": [
                 "diffusion imaging"
             ]
