@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 import argparse
+from collections import deque
 from dataclasses import dataclass, replace
 import json
 import hashlib
-from pathlib import Path
+import math
+from pathlib import Path, PurePosixPath
 import re
 import shlex
+import stat
 import tempfile
 import os
 import platform
@@ -24,6 +27,322 @@ class ModuleId:
 
 CVMFS_STARTUP_MODULE = ModuleId("fsl", "6.0.7.23")
 CVMFS_STARTUP_TRIGGER = ".neurodesk-startup"
+PREFETCH_MANIFEST_RELPATH = ".neurodesk/prefetch.json"
+PREFETCH_SCHEMA_VERSION = 1
+PREFETCH_MODES = ("gui", "cli")
+PREFETCH_TRIGGERS = ("command", "module")
+PREFETCH_DEFAULT_TIMEOUT_SECONDS = 45
+PREFETCH_DEFAULT_GUI_SETTLE_SECONDS = 2.0
+PREFETCH_DEFAULT_CLI_SETTLE_SECONDS = 0.0
+PREFETCH_MAX_BUNDLE_BYTES = 1024 * 1024 * 1024
+PREFETCH_MIN_QUEUE_BYTES = 1024
+# Keep headroom below Linux's 64 KiB pipe capacity used by CVMFS 2.14.2's
+# non-blocking bundle queue (12-byte Command + size_t header + path bytes).
+PREFETCH_MAX_QUEUE_BYTES = 60 * 1024
+PREFETCH_DEFAULT_QUEUE_BYTES = 48 * 1024
+PREFETCH_MAX_FILES = 4096
+_PREFETCH_COMMAND_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.+-]*$")
+
+
+@dataclass(frozen=True)
+class PrefetchProfile:
+    command: str
+    mode: str = "gui"
+    window_title: str | None = None
+    args: tuple[str, ...] = ()
+    triggers: tuple[str, ...] = ("command",)
+    timeout_seconds: int = PREFETCH_DEFAULT_TIMEOUT_SECONDS
+    settle_seconds: float = PREFETCH_DEFAULT_GUI_SETTLE_SECONDS
+    max_files: int | None = None
+    max_bytes: int | None = None
+    max_queue_bytes: int | None = None
+
+
+@dataclass(frozen=True)
+class PrefetchSpec:
+    enabled: bool
+    profiles: tuple[PrefetchProfile, ...]
+    source: str = "manifest"
+
+    @property
+    def has_module_trigger(self) -> bool:
+        return self.enabled and any(
+            "module" in profile.triggers for profile in self.profiles
+        )
+
+
+def resolve_image_path(image: Path, path: str | Path) -> Path:
+    """Resolve container symlinks without following absolute links onto the host."""
+    pending = deque(PurePosixPath(path).parts)
+    resolved: list[str] = []
+    links = 0
+    while pending:
+        part = pending.popleft()
+        if part in {"/", "."}:
+            continue
+        if part == "..":
+            if not resolved:
+                raise ValueError(f"Path escapes image: {path}")
+            resolved.pop()
+            continue
+        candidate = image.joinpath(*resolved, part)
+        if candidate.is_symlink():
+            links += 1
+            if links > 40:
+                raise ValueError(f"Symlink loop in image: {path}")
+            target = candidate.readlink()
+            if target.is_absolute():
+                resolved.clear()
+            pending.extendleft(reversed(target.parts))
+        else:
+            resolved.append(part)
+    return image.joinpath(*resolved)
+
+
+def _require_int_in_range(
+    value: object, *, name: str, minimum: int, maximum: int
+) -> int:
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, int)
+        or not (minimum <= value <= maximum)
+    ):
+        raise ValueError(f"{name} must be an integer between {minimum} and {maximum}")
+    return value
+
+
+def parse_prefetch_manifest(payload: object) -> PrefetchSpec:
+    if not isinstance(payload, dict):
+        raise ValueError("Prefetch manifest must be a JSON object")
+    schema_version = payload.get("schema_version")
+    if isinstance(schema_version, bool) or schema_version != PREFETCH_SCHEMA_VERSION:
+        raise ValueError(
+            f"Unsupported prefetch manifest schema_version: {schema_version!r}"
+        )
+    allowed_top = {"schema_version", "enabled", "profiles"}
+    unknown_top = set(payload) - allowed_top
+    if unknown_top:
+        raise ValueError(
+            f"Unknown keys in prefetch manifest: {', '.join(sorted(unknown_top))}"
+        )
+    enabled = payload.get("enabled", True)
+    if not isinstance(enabled, bool):
+        raise ValueError("Prefetch manifest 'enabled' must be a boolean")
+    raw_profiles = payload.get("profiles", [])
+    if not isinstance(raw_profiles, list):
+        raise ValueError("Prefetch manifest 'profiles' must be a list")
+    if enabled and not raw_profiles:
+        raise ValueError("Enabled prefetch manifest must declare at least one profile")
+    allowed_profile = {
+        "command",
+        "mode",
+        "window_title",
+        "args",
+        "triggers",
+        "timeout_seconds",
+        "settle_seconds",
+        "max_files",
+        "max_bytes",
+        "max_queue_bytes",
+    }
+    profiles: list[PrefetchProfile] = []
+    seen_commands: set[str] = set()
+    for item in raw_profiles:
+        if not isinstance(item, dict):
+            raise ValueError("Each prefetch profile must be a JSON object")
+        unknown_keys = set(item) - allowed_profile
+        if unknown_keys:
+            raise ValueError(
+                f"Unknown keys in prefetch profile: {', '.join(sorted(unknown_keys))}"
+            )
+        command = item.get("command")
+        if (
+            not isinstance(command, str)
+            or not _PREFETCH_COMMAND_RE.fullmatch(command)
+            or not safe_command(command)
+            or command.endswith(".cvmfsbundle")
+        ):
+            raise ValueError(f"Unsafe prefetch command: {command!r}")
+        if command in seen_commands:
+            raise ValueError(f"Duplicate prefetch profile command: {command}")
+        seen_commands.add(command)
+        mode = item.get("mode", "gui")
+        if not isinstance(mode, str) or mode not in PREFETCH_MODES:
+            raise ValueError(f"Invalid prefetch mode for {command}: {mode!r}")
+        window_title = item.get("window_title")
+        if mode == "gui":
+            if (
+                not isinstance(window_title, str)
+                or not window_title.strip()
+                or any(ch in window_title for ch in ("\x00", "\n", "\r"))
+            ):
+                raise ValueError(
+                    f"GUI prefetch profile '{command}' requires a single-line window_title"
+                )
+        elif window_title is not None:
+            raise ValueError(
+                f"CLI prefetch profile '{command}' must not set window_title"
+            )
+        raw_args = item.get("args", [])
+        if not isinstance(raw_args, list) or any(
+            not isinstance(arg, str) or "\x00" in arg for arg in raw_args
+        ):
+            raise ValueError(f"Prefetch args for '{command}' must be a list of strings")
+        raw_triggers = item.get("triggers", ["command"])
+        if (
+            not isinstance(raw_triggers, list)
+            or not raw_triggers
+            or any(
+                not isinstance(trigger, str) or trigger not in PREFETCH_TRIGGERS
+                for trigger in raw_triggers
+            )
+        ):
+            raise ValueError(
+                f"Prefetch triggers for '{command}' must be non-empty subset of {PREFETCH_TRIGGERS}"
+            )
+        if len(set(raw_triggers)) != len(raw_triggers):
+            raise ValueError(
+                f"Prefetch triggers for '{command}' must not contain duplicates"
+            )
+        timeout_seconds = _require_int_in_range(
+            item.get("timeout_seconds", PREFETCH_DEFAULT_TIMEOUT_SECONDS),
+            name=f"timeout_seconds for '{command}'",
+            minimum=1,
+            maximum=300,
+        )
+        raw_settle = item.get(
+            "settle_seconds",
+            PREFETCH_DEFAULT_GUI_SETTLE_SECONDS
+            if mode == "gui"
+            else PREFETCH_DEFAULT_CLI_SETTLE_SECONDS,
+        )
+        if (
+            isinstance(raw_settle, bool)
+            or not isinstance(raw_settle, (int, float))
+            or not math.isfinite(raw_settle)
+            or not (0 <= raw_settle <= 30)
+        ):
+            raise ValueError(
+                f"settle_seconds for '{command}' must be a finite number between 0 and 30"
+            )
+        if mode == "cli" and float(raw_settle) != 0.0:
+            raise ValueError(
+                f"CLI prefetch profile '{command}' must not set nonzero settle_seconds"
+            )
+        max_files = (
+            _require_int_in_range(
+                item["max_files"],
+                name=f"max_files for '{command}'",
+                minimum=1,
+                maximum=PREFETCH_MAX_FILES,
+            )
+            if item.get("max_files") is not None
+            else None
+        )
+        max_bytes = (
+            _require_int_in_range(
+                item["max_bytes"],
+                name=f"max_bytes for '{command}'",
+                minimum=1,
+                maximum=PREFETCH_MAX_BUNDLE_BYTES,
+            )
+            if item.get("max_bytes") is not None
+            else None
+        )
+        max_queue_bytes = (
+            _require_int_in_range(
+                item["max_queue_bytes"],
+                name=f"max_queue_bytes for '{command}'",
+                minimum=PREFETCH_MIN_QUEUE_BYTES,
+                maximum=PREFETCH_MAX_QUEUE_BYTES,
+            )
+            if item.get("max_queue_bytes") is not None
+            else None
+        )
+        profiles.append(
+            PrefetchProfile(
+                command=command,
+                mode=mode,
+                window_title=window_title,
+                args=tuple(raw_args),
+                triggers=tuple(raw_triggers),
+                timeout_seconds=timeout_seconds,
+                settle_seconds=float(raw_settle),
+                max_files=max_files,
+                max_bytes=max_bytes,
+                max_queue_bytes=max_queue_bytes,
+            )
+        )
+    return PrefetchSpec(enabled=enabled, profiles=tuple(profiles), source="manifest")
+
+
+def legacy_prefetch_spec(module: ModuleId) -> PrefetchSpec | None:
+    if module != CVMFS_STARTUP_MODULE:
+        return None
+    return PrefetchSpec(
+        enabled=True,
+        profiles=(
+            PrefetchProfile(
+                command="fsl",
+                mode="gui",
+                window_title="FSL",
+                triggers=("command", "module"),
+                settle_seconds=PREFETCH_DEFAULT_GUI_SETTLE_SECONDS,
+            ),
+            PrefetchProfile(
+                command="fsleyes",
+                mode="gui",
+                window_title="FSLeyes",
+                triggers=("command", "module"),
+                settle_seconds=PREFETCH_DEFAULT_GUI_SETTLE_SECONDS,
+            ),
+        ),
+        source="legacy",
+    )
+
+
+def read_prefetch_spec(
+    directory: Path,
+    image_basename: str,
+    module: ModuleId,
+    *,
+    strict: bool = True,
+) -> PrefetchSpec | None:
+    image = directory / image_basename
+    if image.is_dir() and not image.is_symlink():
+        try:
+            manifest = resolve_image_path(image, PREFETCH_MANIFEST_RELPATH)
+            try:
+                manifest_stat = os.lstat(manifest)
+            except FileNotFoundError:
+                manifest_stat = None
+            if manifest_stat is not None:
+                if not stat.S_ISREG(manifest_stat.st_mode):
+                    raise ValueError(
+                        f"Prefetch manifest is not a regular file: {manifest}"
+                    )
+                image_root = image.resolve()
+                manifest_resolved = manifest.resolve()
+                if not manifest_resolved.is_relative_to(image_root):
+                    raise ValueError(
+                        f"Prefetch manifest escapes image root: {manifest}"
+                    )
+                try:
+                    payload = json.loads(manifest.read_text(encoding="utf-8"))
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+                    raise ValueError(
+                        f"Invalid prefetch manifest {manifest}: {error}"
+                    ) from error
+                return parse_prefetch_manifest(payload)
+        except (OSError, ValueError) as error:
+            if strict:
+                raise
+            print(
+                f"[WARN] Ignoring unusable prefetch manifest for {image_basename}: {error}",
+                file=sys.stderr,
+            )
+            return None
+    return legacy_prefetch_spec(module)
 
 
 _REVIEWED_LEGACY_MODULE_SHA256: dict[tuple[ModuleId, str], str] = {
@@ -47,6 +366,7 @@ class ContainerSpec:
     help_text: str
     manual_lua: str = ""
     manual_tcl: str = ""
+    cvmfs_startup_trigger: bool = False
 
 
 @dataclass(frozen=True)
@@ -124,14 +444,17 @@ def read_container_inventory(
         with path.open(errors="replace", newline="") as source:
             return source.read().rstrip("\n")
 
+    module = ModuleId(name, version)
+    prefetch_spec = read_prefetch_spec(directory, image_basename, module, strict=False)
     return ContainerSpec(
-        ModuleId(name, version),
+        module,
         image_basename,
         commands,
         tuple(environment),
         read(directory / "README.md"),
         read(directory / "manual_module_files" / name),
         read(directory / "manual_module_files/tcl" / name),
+        cvmfs_startup_trigger=bool(prefetch_spec and prefetch_spec.has_module_trigger),
     )
 
 
@@ -264,7 +587,7 @@ def render_module(spec: ContainerSpec | BundleSpec, *, format: str) -> bytes:
                 f"setenv {tcl(key)} [string map [list BASEPATH $image] {tcl(value)}]"
             )
         snippet, marker = spec.manual_tcl, "#"
-    if spec.module == CVMFS_STARTUP_MODULE:
+    if spec.cvmfs_startup_trigger:
         if format == "lua":
             lines += [
                 'if mode() == "load" then',
