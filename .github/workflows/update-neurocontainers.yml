@@ -91,7 +91,7 @@ jobs:
       with:
         python-version: "3.12"
     - name: Install the CVMFS client
-      uses: cvmfs-contrib/github-action-cvmfs@72f2a8d366043978d6aebee154bc9ed321c2f2a8
+      uses: cvmfs-contrib/github-action-cvmfs@d705955b32075b4b0178f3a0160b6fe527483cf8
       with:
         cvmfs_repositories: ''
         cvmfs_public_key: ${{ github.workspace }}/cvmfs/neurodesk.ardc.edu.au.pub
