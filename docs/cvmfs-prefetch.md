@@ -68,11 +68,13 @@ installation is missing.
 
 ## Publish bundles
 
-Run the usual `cvmfs/sync_containers_to_cvmfs.sh` on the publisher. After
-installing containers and reconciling modules and wrappers, it checks all
-declared startup bundles across `cvmfs/log.txt`. If any bundle is missing or
-stale, it opens a transaction, records the needed profiles, and publishes the
-manifests and any module triggers.
+Stratum 0 runs `cvmfs/sync_containers_to_cvmfs.sh` from
+`NeuroDesk/neurocontainers`, which invokes this repository's authoritative
+`cvmfs/prefetch_filebundles.py`. After installing containers and reconciling
+modules and wrappers, it checks all declared startup bundles across the merged
+domain catalog. If any bundle is missing or stale, it opens a transaction,
+records the needed profiles, and publishes the manifests and any module
+triggers.
 
 - **GUI profiles** run on a private virtual display with software OpenGL, wait
   up to `timeout_seconds` (default `45`) for `window_title` to appear, settle

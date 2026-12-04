@@ -323,9 +323,9 @@ publisher elsewhere requires `cvmfs2`, `fusermount`, and working FUSE access.
 There is no production verification bypass.
 
 #### CVMFS Stratum 0
-- `cvmfs/sync_containers_to_cvmfs.sh` resets its `~/neurocommand` checkout to `origin/main` on every run and never commits or pushes
-- It regenerates `cvmfs/log.txt` locally from `apps.json` and installs from that, as before. It does not wait for the published inventory, because syncing from an older inventory would disable newer installations
-- Retirement protects the union of committed public inventory, this run's desired inventory, and freshly fetched public and desired inventories just before cleanup. It also preserves existing module references. The committed inventory is read with `git show`, so a previous run's regenerated worktree log cannot erase protection
+- Stratum 0 synchronization is managed by `NeuroDesk/neurocontainers`'s `cvmfs/sync_containers_to_cvmfs.sh` (which syncs all configured domains from `scigetorg/apps-catalog` and invokes this repository's `cvmfs/prefetch_filebundles.py` and `neurodesk/transparent-singularity/`); `neurocommand`'s legacy single-domain `cvmfs/sync_containers_to_cvmfs.sh` and `cvmfs/retention_inventory.py` have been retired
+- `NeuroDesk/neurocontainers`'s sync script resets its `~/neurocommand` checkout to `origin/main` on every run and never commits or pushes
+- Retirement protects the union of committed catalog inventories (`scigetorg/apps-catalog`), this run's desired inventory, and existing module references
 - A failed fetch or invalid protection inventory stops retirement. Abort and publication failures stop the run before retirement
 - A failed container install does not stop the run. Module reconciliation, bundles, retirement, wrapper reconciliation, and the menu rebuild still run, and the script exits 2 at the end with the log in `~/cronjob_failed_run.log`. Retirement keeps every build of a recipe, including its named variants, whose new build failed, so the tool keeps a working version
 - A failed install is recorded in `~/.cache/neurodesk-sync/failed-installs/<image>` and retried after six hours, or on the next run once `neurodesk/transparent-singularity` changes on `main`. Runs that only skip a backed-off install keep `~/cronjob_failed_run.log` from the failed attempt and still exit 2. Delete the marker to retry sooner
@@ -371,7 +371,7 @@ The `build_menu.py` script creates:
 
 ### 4. CVMFS Distribution
 - Containers distributed via CVMFS for global access
-- `cvmfs/sync_containers_to_cvmfs.sh` manages synchronization
+- `NeuroDesk/neurocontainers`'s `cvmfs/sync_containers_to_cvmfs.sh` manages synchronization
 - Provides low-latency access worldwide
 
 ## Adding New Containers
