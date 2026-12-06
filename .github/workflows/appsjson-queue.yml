@@ -11,16 +11,6 @@ on:
   push:
     branches:
       - update-apps-json
-  pull_request_target:
-    branches:
-      - main
-    types:
-      - opened
-      - reopened
-      - synchronize
-      - ready_for_review
-    paths:
-      - 'neurodesk/apps.json'
 
 concurrency:
   group: appsjson-queue
@@ -32,10 +22,6 @@ permissions:
 
 jobs:
   consolidate_appsjson:
-    if: >-
-      github.event_name != 'pull_request_target' ||
-      github.event.pull_request.head.repo.full_name != github.repository ||
-      github.event.pull_request.head.ref != 'bot/appsjson-consolidated'
     # Match test-neurocommand's unit test job: this job runs that suite
     # before merging the consolidated PR.
     runs-on: ubuntu-24.04
@@ -65,9 +51,10 @@ jobs:
         MERGE_TOKEN: ${{ secrets.ACCESS_TOKEN }}
       run: |
         MERGE_ARGS=""
-        # Scheduled and manual runs merge the consolidated PR; PR/push events
-        # only fold new updates into it, so bursts of releases collapse into
-        # one merge per schedule tick.
+        # Scheduled and manual runs merge the consolidated PR (and pick up any
+        # open apps.json PRs); push and dispatch events only fold new updates
+        # into it, so bursts of releases collapse into one merge per schedule
+        # tick.
         if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
           MERGE_ARGS="--merge-consolidated"
         fi
