@@ -115,6 +115,12 @@
             ]
         },
         {
+            "application": "afni_26.3.16_20261204",
+            "categories": [
+                "functional imaging"
+            ]
+        },
+        {
             "application": "aidamri_1.1_20210708",
             "categories": [
                 "diffusion imaging",
@@ -792,7 +798,7 @@
             ]
         },
         {
-            "application": "bidstools_1.3.0_20261111",
+            "application": "bidstools_1.3.0_20261204",
             "categories": [
                 "data organisation",
                 "molecular imaging",
@@ -808,7 +814,7 @@
             ]
         },
         {
-            "application": "bidstools_arm64_1.3.0_20261111",
+            "application": "bidstools_arm64_1.3.0_20261204",
             "categories": [
                 "data organisation",
                 "molecular imaging",
@@ -1299,6 +1305,13 @@
             ]
         },
         {
+            "application": "clearswi_1.8.1_20261205",
+            "categories": [
+                "phase processing",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "clearswi_arm64_1.7.0_20261012",
             "categories": [
                 "phase processing",
@@ -1314,6 +1327,13 @@
         },
         {
             "application": "clearswi_arm64_1.8.0_20261204",
+            "categories": [
+                "phase processing",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "clearswi_arm64_1.8.1_20261205",
             "categories": [
                 "phase processing",
                 "structural imaging"
@@ -1514,7 +1534,7 @@
             ]
         },
         {
-            "application": "cryosparc_1.0.0_20261203",
+            "application": "cryosparc_1.0.0_20261204",
             "categories": [
                 "cryo EM"
             ]
@@ -1898,7 +1918,23 @@
             ]
         },
         {
+            "application": "dicom-validator_0.9.1_20261206",
+            "categories": [
+                "data organisation",
+                "optical imaging",
+                "quality control"
+            ]
+        },
+        {
             "application": "dicom-validator_arm64_0.9.0_20261125",
+            "categories": [
+                "data organisation",
+                "optical imaging",
+                "quality control"
+            ]
+        },
+        {
+            "application": "dicom-validator_arm64_0.9.1_20261206",
             "categories": [
                 "data organisation",
                 "optical imaging",
@@ -1948,6 +1984,13 @@
             ]
         },
         {
+            "application": "dicompare_0.15.8_20261205",
+            "categories": [
+                "data organisation",
+                "quality control"
+            ]
+        },
+        {
             "application": "dicompare_0.5.4_20260506",
             "categories": [
                 "data organisation",
@@ -1984,6 +2027,13 @@
         },
         {
             "application": "dicompare_arm64_0.15.7_20261126",
+            "categories": [
+                "data organisation",
+                "quality control"
+            ]
+        },
+        {
+            "application": "dicompare_arm64_0.15.8_20261205",
             "categories": [
                 "data organisation",
                 "quality control"
@@ -2856,6 +2906,12 @@
             ]
         },
         {
+            "application": "heudiconv_1.7.0_20261204",
+            "categories": [
+                "data organisation"
+            ]
+        },
+        {
             "application": "heudiconv_arm64_1.5.1_20260927",
             "categories": [
                 "data organisation"
@@ -2863,6 +2919,12 @@
         },
         {
             "application": "heudiconv_arm64_1.6.0_20261112",
+            "categories": [
+                "data organisation"
+            ]
+        },
+        {
+            "application": "heudiconv_arm64_1.7.0_20261204",
             "categories": [
                 "data organisation"
             ]
@@ -2884,7 +2946,7 @@
             ]
         },
         {
-            "application": "histoqc_2.0.0_20261125",
+            "application": "histoqc_2.0.0_20261204",
             "categories": [
                 "digital pathology",
                 "optical imaging",
@@ -2892,7 +2954,7 @@
             ]
         },
         {
-            "application": "histoqc_arm64_2.0.0_20261125",
+            "application": "histoqc_arm64_2.0.0_20261204",
             "categories": [
                 "digital pathology",
                 "optical imaging",
@@ -3263,7 +3325,25 @@
             ]
         },
         {
+            "application": "lazyslide_0.14.0_20261206",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning",
+                "optical imaging"
+            ]
+        },
+        {
             "application": "lazyslide_arm64_0.13.0_20261125",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning",
+                "optical imaging"
+            ]
+        },
+        {
+            "application": "lazyslide_arm64_0.14.0_20261206",
             "categories": [
                 "digital pathology",
                 "image segmentation",
@@ -3714,13 +3794,13 @@
             ]
         },
         {
-            "application": "mne_1.13.2_20261202",
+            "application": "mne_1.13.2_20261205",
             "categories": [
                 "electrophysiology"
             ]
         },
         {
-            "application": "mne_arm64_1.13.2_20261202",
+            "application": "mne_arm64_1.13.2_20261205",
             "categories": [
                 "electrophysiology"
             ]
@@ -3899,6 +3979,12 @@
             ]
         },
         {
+            "application": "mritools_4.11.0_20261205",
+            "categories": [
+                "phase processing"
+            ]
+        },
+        {
             "application": "mritools_4.9.0_20261013",
             "categories": [
                 "phase processing"
@@ -3918,6 +4004,12 @@
         },
         {
             "application": "mritools_arm64_4.10.0_20261202",
+            "categories": [
+                "phase processing"
+            ]
+        },
+        {
+            "application": "mritools_arm64_4.11.0_20261205",
             "categories": [
                 "phase processing"
             ]
@@ -4004,7 +4096,7 @@
             ]
         },
         {
-            "application": "mrtrix3src_latest_20261202",
+            "application": "mrtrix3src_latest_20261205",
             "categories": [
                 "diffusion imaging"
             ]
@@ -4338,6 +4430,13 @@
             ]
         },
         {
+            "application": "omero_5.9.0_20261206",
+            "categories": [
+                "data organisation",
+                "visualization"
+            ]
+        },
+        {
             "application": "open3d_0.20.0_20261125",
             "categories": [
                 "body",
@@ -4643,7 +4742,7 @@
             ]
         },
         {
-            "application": "prostatefiducialseg_8.0.4_20261127",
+            "application": "prostatefiducialseg_8.0.4_20261206",
             "categories": [
                 "body",
                 "image segmentation"
@@ -4831,6 +4930,12 @@
             ]
         },
         {
+            "application": "qsmbly_0.30.0_20261206",
+            "categories": [
+                "structural imaging"
+            ]
+        },
+        {
             "application": "qsmbly_0.4.0_20260211",
             "categories": [
                 "structural imaging"
@@ -4844,6 +4949,12 @@
         },
         {
             "application": "qsmbly_arm64_0.29.0_20261014",
+            "categories": [
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "qsmbly_arm64_0.30.0_20261206",
             "categories": [
                 "structural imaging"
             ]
