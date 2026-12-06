@@ -176,6 +176,16 @@
                 "version": "20261202",
                 "exec": "suma",
                 "apptainer_args": []
+            },
+            "afni 26.3.16": {
+                "version": "20261204",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "sumaGUI-afni 26.3.16": {
+                "version": "20261204",
+                "exec": "suma",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -965,7 +975,7 @@
                 "apptainer_args": []
             },
             "bidstools 1.3.0": {
-                "version": "20261111",
+                "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -986,7 +996,7 @@
                 "apptainer_args": []
             },
             "bidstools_arm64 1.3.0": {
-                "version": "20261111",
+                "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -1814,6 +1824,11 @@
                 "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "clearswi 1.8.1": {
+                "version": "20261205",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1837,6 +1852,11 @@
             },
             "clearswi_arm64 1.8.0": {
                 "version": "20261204",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "clearswi_arm64 1.8.1": {
+                "version": "20261205",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2197,7 +2217,7 @@
     "cryosparc": {
         "apps": {
             "cryosparc 1.0.0": {
-                "version": "20261203",
+                "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2756,19 +2776,9 @@
                 "version": "20261125",
                 "exec": "",
                 "apptainer_args": []
-            }
-        },
-        "categories": [
-            "data organisation",
-            "optical imaging",
-            "quality control"
-        ],
-        "description": "`dicom-validator` (0.9.0) validates DICOM files against DICOM PS3.3/PS3.4/PS3.6 standard IOD definitions \u2014 including Supplement 221 Dermoscopic Photography (`1.2.840.10008.5.1.4.1.1.77.1.7`) and Supplement 145 VL Whole Slide Microscopy (`1.2.840.10008.5.1.4.1.1.77.1.6`). This container also includes `highdicom` (0.29.0) for DICOM segmentation, structured reporting (SR), and microscopy/clinical annotation workflows (note: `highdicom` does not provide dedicated image constructors for the Dermoscopic Photography or WSI image IODs). ### Included CLI Tools"
-    },
-    "dicom-validator_arm64": {
-        "apps": {
-            "dicom-validator_arm64 0.9.0": {
-                "version": "20261125",
+            },
+            "dicom-validator 0.9.1": {
+                "version": "20261206",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2778,7 +2788,27 @@
             "optical imaging",
             "quality control"
         ],
-        "description": "`dicom-validator` (0.9.0) validates DICOM files against DICOM PS3.3/PS3.4/PS3.6 standard IOD definitions \u2014 including Supplement 221 Dermoscopic Photography (`1.2.840.10008.5.1.4.1.1.77.1.7`) and Supplement 145 VL Whole Slide Microscopy (`1.2.840.10008.5.1.4.1.1.77.1.6`). This container also includes `highdicom` (0.29.0) for DICOM segmentation, structured reporting (SR), and microscopy/clinical annotation workflows (note: `highdicom` does not provide dedicated image constructors for the Dermoscopic Photography or WSI image IODs). ### Included CLI Tools"
+        "description": "`dicom-validator` (0.9.1) validates DICOM files against DICOM PS3.3/PS3.4/PS3.6 standard IOD definitions \u2014 including Supplement 221 Dermoscopic Photography (`1.2.840.10008.5.1.4.1.1.77.1.7`) and Supplement 145 VL Whole Slide Microscopy (`1.2.840.10008.5.1.4.1.1.77.1.6`). This container also includes `highdicom` (0.29.1) for DICOM segmentation, structured reporting (SR), and microscopy/clinical annotation workflows (note: `highdicom` does not provide dedicated image constructors for the Dermoscopic Photography or WSI image IODs). ### Included CLI Tools"
+    },
+    "dicom-validator_arm64": {
+        "apps": {
+            "dicom-validator_arm64 0.9.0": {
+                "version": "20261125",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "dicom-validator_arm64 0.9.1": {
+                "version": "20261206",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "data organisation",
+            "optical imaging",
+            "quality control"
+        ],
+        "description": "`dicom-validator` (0.9.1) validates DICOM files against DICOM PS3.3/PS3.4/PS3.6 standard IOD definitions \u2014 including Supplement 221 Dermoscopic Photography (`1.2.840.10008.5.1.4.1.1.77.1.7`) and Supplement 145 VL Whole Slide Microscopy (`1.2.840.10008.5.1.4.1.1.77.1.6`). This container also includes `highdicom` (0.29.1) for DICOM segmentation, structured reporting (SR), and microscopy/clinical annotation workflows (note: `highdicom` does not provide dedicated image constructors for the Dermoscopic Photography or WSI image IODs). ### Included CLI Tools"
     },
     "dicompare": {
         "apps": {
@@ -2809,6 +2839,11 @@
             },
             "dicompare 0.15.7": {
                 "version": "20261126",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "dicompare 0.15.8": {
+                "version": "20261205",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -2848,6 +2883,11 @@
             },
             "dicompare_arm64 0.15.7": {
                 "version": "20261126",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "dicompare_arm64 0.15.8": {
+                "version": "20261205",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4184,6 +4224,11 @@
                 "version": "20261112",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "heudiconv 1.7.0": {
+                "version": "20261204",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -4201,6 +4246,11 @@
             },
             "heudiconv_arm64 1.6.0": {
                 "version": "20261112",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "heudiconv_arm64 1.7.0": {
+                "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4246,7 +4296,7 @@
     "histoqc": {
         "apps": {
             "histoqc 2.0.0": {
-                "version": "20261125",
+                "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4256,12 +4306,12 @@
             "optical imaging",
             "quality control"
         ],
-        "description": "HistoQC (commit `376f49a53a8d3891b3f2cf2bd16aa62f6c71f5f5`) is an open-source quality control pipeline for digital pathology whole-slide images (WSIs), detecting tissue area, pen markings, out-of-focus blur, air bubbles, and staining outliers. ### Included CLI Tools"
+        "description": "HistoQC (commit `37c3afa3cdffda1e182e99a234e740016034897c`) is an open-source quality control pipeline for digital pathology whole-slide images (WSIs), detecting tissue area, pen markings, out-of-focus blur, air bubbles, and staining outliers. ### Included CLI Tools"
     },
     "histoqc_arm64": {
         "apps": {
             "histoqc_arm64 2.0.0": {
-                "version": "20261125",
+                "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4271,7 +4321,7 @@
             "optical imaging",
             "quality control"
         ],
-        "description": "HistoQC (commit `376f49a53a8d3891b3f2cf2bd16aa62f6c71f5f5`) is an open-source quality control pipeline for digital pathology whole-slide images (WSIs), detecting tissue area, pen markings, out-of-focus blur, air bubbles, and staining outliers. ### Included CLI Tools"
+        "description": "HistoQC (commit `37c3afa3cdffda1e182e99a234e740016034897c`) is an open-source quality control pipeline for digital pathology whole-slide images (WSIs), detecting tissue area, pen markings, out-of-focus blur, air bubbles, and staining outliers. ### Included CLI Tools"
     },
     "hmri": {
         "apps": {
@@ -4949,6 +4999,11 @@
                 "version": "20261125",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "lazyslide 0.14.0": {
+                "version": "20261206",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -4963,6 +5018,11 @@
         "apps": {
             "lazyslide_arm64 0.13.0": {
                 "version": "20261125",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "lazyslide_arm64 0.14.0": {
+                "version": "20261206",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -5906,7 +5966,7 @@
                 "apptainer_args": []
             },
             "mne 1.13.2": {
-                "version": "20261202",
+                "version": "20261205",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -5920,7 +5980,7 @@
     "mne_arm64": {
         "apps": {
             "mne_arm64 1.13.2": {
-                "version": "20261202",
+                "version": "20261205",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6197,6 +6257,11 @@
                 "exec": "",
                 "apptainer_args": []
             },
+            "mritools 4.11.0": {
+                "version": "20261205",
+                "exec": "",
+                "apptainer_args": []
+            },
             "mritools 4.9.0": {
                 "version": "20261013",
                 "exec": "",
@@ -6223,6 +6288,11 @@
         "apps": {
             "mritools_arm64 4.10.0": {
                 "version": "20261202",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "mritools_arm64 4.11.0": {
+                "version": "20261205",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -6348,7 +6418,7 @@
     "mrtrix3src": {
         "apps": {
             "mrtrix3src latest": {
-                "version": "20261202",
+                "version": "20261205",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7022,6 +7092,16 @@
                 "version": "20261124",
                 "exec": "omero-insight",
                 "apptainer_args": []
+            },
+            "omero 5.9.0": {
+                "version": "20261206",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "OMERO.insight-omero 5.9.0": {
+                "version": "20261206",
+                "exec": "omero-insight",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -7583,7 +7663,7 @@
                 "apptainer_args": []
             },
             "prostatefiducialseg 8.0.4": {
-                "version": "20261127",
+                "version": "20261206",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7886,6 +7966,11 @@
                 "exec": "",
                 "apptainer_args": []
             },
+            "qsmbly 0.30.0": {
+                "version": "20261206",
+                "exec": "",
+                "apptainer_args": []
+            },
             "qsmbly 0.4.0": {
                 "version": "20260211",
                 "exec": "",
@@ -7906,6 +7991,11 @@
         "apps": {
             "qsmbly_arm64 0.29.0": {
                 "version": "20261014",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qsmbly_arm64 0.30.0": {
+                "version": "20261206",
                 "exec": "",
                 "apptainer_args": []
             }
