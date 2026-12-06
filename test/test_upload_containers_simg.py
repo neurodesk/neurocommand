@@ -122,6 +122,13 @@ def test_appsjson_queue_does_not_run_on_pr_close_events():
     assert "- closed" not in workflow
 
 
+def test_appsjson_queue_does_not_use_pull_request_target():
+    workflow = yaml.safe_load(APPSJSON_QUEUE_WORKFLOW.read_text())
+    triggers = workflow.get(True) or workflow.get("on") or {}
+
+    assert "pull_request_target" not in triggers
+
+
 def test_neurocommand_image_test_asserts_configured_container_root():
     workflow = TEST_WORKFLOW.read_text()
     assert (
