@@ -5659,6 +5659,11 @@
                 "version": "20261101",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "metabody 1.0.6": {
+                "version": "20261206",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
