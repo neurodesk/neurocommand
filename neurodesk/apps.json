@@ -5515,6 +5515,36 @@
         ],
         "description": "Standalone MATLAB Runtime environment for running applications compiled with MATLAB Compiler or MATLAB Compiler SDK."
     },
+    "md-dmri": {
+        "apps": {
+            "md-dmri 1.0.0": {
+                "version": "20261207",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "diffusion imaging",
+            "quantitative imaging"
+        ],
+        "citation": "Markus Nilsson, Filip Szczepankiewicz, Bj\u00f6rn Lampinen, Andr\u00e9 Ahlgren,\nJo\u00e3o P. de Almeida Martins, Samo Lasi\u010d, Carl-Fredrik Westin, and Daniel Topgaard.\nAn open-source framework for analysis of multidimensional diffusion MRI data\nimplemented in MATLAB. Proc. Intl. Soc. Mag. Reson. Med. (26), Paris, France, 2018.\n\nD. Topgaard. Multidimensional diffusion MRI. J. Magn. Reson. 275, 98-113 (2017).",
+        "description": "Multidimensional diffusion MRI (MD-dMRI) is a source-available framework (free for non-commercial research, educational, and clinical medical care use) developed by Markus Nilsson, Daniel Topgaard, Filip Szczepankiewicz, and collaborators for analyzing free-waveform / tensor-valued diffusion MRI data (diffusion tensor distributions, Q-space trajectory imaging, DIVIDE/CODIVIDE, diffusional exchange / FEXI, and flow-compensated IVIM). This container runs the MATLAB codebase on open-source GNU Octave (with Octave Forge packages `optim`, `statistics`, `image`, `signal`, `io`, `struct`, plus `elastix` for motion/eddy-current correction on `x86_64`) with no MATLAB"
+    },
+    "md-dmri_arm64": {
+        "apps": {
+            "md-dmri_arm64 1.0.0": {
+                "version": "20261207",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "diffusion imaging",
+            "quantitative imaging"
+        ],
+        "citation": "Markus Nilsson, Filip Szczepankiewicz, Bj\u00f6rn Lampinen, Andr\u00e9 Ahlgren,\nJo\u00e3o P. de Almeida Martins, Samo Lasi\u010d, Carl-Fredrik Westin, and Daniel Topgaard.\nAn open-source framework for analysis of multidimensional diffusion MRI data\nimplemented in MATLAB. Proc. Intl. Soc. Mag. Reson. Med. (26), Paris, France, 2018.\n\nD. Topgaard. Multidimensional diffusion MRI. J. Magn. Reson. 275, 98-113 (2017).",
+        "description": "Multidimensional diffusion MRI (MD-dMRI) is a source-available framework (free for non-commercial research, educational, and clinical medical care use) developed by Markus Nilsson, Daniel Topgaard, Filip Szczepankiewicz, and collaborators for analyzing free-waveform / tensor-valued diffusion MRI data (diffusion tensor distributions, Q-space trajectory imaging, DIVIDE/CODIVIDE, diffusional exchange / FEXI, and flow-compensated IVIM). This container runs the MATLAB codebase on open-source GNU Octave (with Octave Forge packages `optim`, `statistics`, `image`, `signal`, `io`, `struct`, plus `elastix` for motion/eddy-current correction on `x86_64`) with no MATLAB"
+    },
     "mede": {
         "apps": {
             "mede 0.0.12": {
