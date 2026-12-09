@@ -1142,6 +1142,16 @@
                 "version": "20261111",
                 "exec": "blender",
                 "apptainer_args": []
+            },
+            "blender 5.3.1": {
+                "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "blenderGUI-blender 5.3.1": {
+                "version": "20261209",
+                "exec": "blender",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1516,6 +1526,11 @@
                 "version": "20261012",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "brkraw 0.6.1": {
+                "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1529,6 +1544,11 @@
         "apps": {
             "brkraw_arm64 0.5.7": {
                 "version": "20261012",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "brkraw_arm64 0.6.1": {
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6029,7 +6049,7 @@
                 "apptainer_args": []
             },
             "mneextended 1.2.0": {
-                "version": "20261202",
+                "version": "20261208",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6044,7 +6064,7 @@
     "mneextended_arm64": {
         "apps": {
             "mneextended_arm64 1.2.0": {
-                "version": "20261202",
+                "version": "20261208",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6448,7 +6468,7 @@
     "mrtrix3src": {
         "apps": {
             "mrtrix3src latest": {
-                "version": "20261205",
+                "version": "20261207",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7196,7 +7216,7 @@
     "openadscpu": {
         "apps": {
             "openadscpu 1.0.0": {
-                "version": "20261014",
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7210,7 +7230,7 @@
     "openadscpu_arm64": {
         "apps": {
             "openadscpu_arm64 1.0.0": {
-                "version": "20261014",
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8001,6 +8021,11 @@
                 "exec": "",
                 "apptainer_args": []
             },
+            "qsmbly 0.32.0": {
+                "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
+            },
             "qsmbly 0.4.0": {
                 "version": "20260211",
                 "exec": "",
@@ -8026,6 +8051,11 @@
             },
             "qsmbly_arm64 0.30.0": {
                 "version": "20261206",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qsmbly_arm64 0.32.0": {
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8064,6 +8094,11 @@
             },
             "qsmxt 12.3.1": {
                 "version": "20261203",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qsmxt 13.1.0": {
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -8180,7 +8215,7 @@
             "workflows"
         ],
         "citation": "Stewart AW, Robinson SD, O\u2019Brien K, Jin J, Widhalm G, Hangel G, Walls A, Goodwin J, Eckstein K, Tourell M, Morgan C, Narayanan A, Barth M, Bollmann S. \u201cQSMxT: Robust masking and artifact reduction for quantitative susceptibility mapping\u201d. Magnetic resonance in medicine 87.3 (2022): 1289-1300. https://doi.org/10.1002/mrm.29048",
-        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 12.3.1. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
+        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 13.1.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
     },
     "qsmxt_arm64": {
         "apps": {
@@ -8193,6 +8228,11 @@
                 "version": "20261203",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "qsmxt_arm64 13.1.0": {
+                "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -8203,7 +8243,7 @@
             "workflows"
         ],
         "citation": "Stewart AW, Robinson SD, O\u2019Brien K, Jin J, Widhalm G, Hangel G, Walls A, Goodwin J, Eckstein K, Tourell M, Morgan C, Narayanan A, Barth M, Bollmann S. \u201cQSMxT: Robust masking and artifact reduction for quantitative susceptibility mapping\u201d. Magnetic resonance in medicine 87.3 (2022): 1289-1300. https://doi.org/10.1002/mrm.29048",
-        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 12.3.1. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
+        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 13.1.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
     },
     "quantiphyse": {
         "apps": {
@@ -8468,6 +8508,11 @@
                 "version": "20220224",
                 "exec": ""
             },
+            "romeo 4.11.0": {
+                "version": "20261207",
+                "exec": "",
+                "apptainer_args": []
+            },
             "romeo 4.9.0": {
                 "version": "20261013",
                 "exec": "",
@@ -8492,6 +8537,11 @@
     },
     "romeo_arm64": {
         "apps": {
+            "romeo_arm64 4.11.0": {
+                "version": "20261207",
+                "exec": "",
+                "apptainer_args": []
+            },
             "romeo_arm64 4.9.0": {
                 "version": "20261013",
                 "exec": "",
@@ -10116,7 +10166,7 @@
             "machine learning"
         ],
         "citation": "Dereskewicz E, La Rosa F, dos Santos Silva J, et al. FLAMeS: a robust deep\nlearning model for automated multiple sclerosis lesion segmentation. medRxiv.\n2025. doi:10.1101/2025.05.19.25327707\nHoopes A, Mora JS, Dalca AV, Fischl B, Hoffmann M. SynthStrip: skull-stripping\nfor any brain image. NeuroImage 260 (2022): 119474.",
-        "description": "FLAMeS white matter lesion segmentation from one FLAIR image, as the Neurodesk White matter lesions web app runs it. SynthStrip finds the brain, then FLAMeS (nnU-Net, converted to ONNX) segments the lesions on the CPU. It needs no GPU and no network connection. Segment a FLAIR:"
+        "description": "FLAMeS white matter lesion segmentation from one FLAIR image, as the Neurodesk White matter lesions web app runs it. SynthStrip finds the brain, then FLAMeS (nnU-Net, converted to ONNX) segments the lesions on CPU (`flames`) or optionally on an NVIDIA GPU via CUDA 11.8 (`flames-gpu`). It needs no network connection. Segment a FLAIR:"
     },
     "workshopdemo": {
         "show_in_menu": false,
