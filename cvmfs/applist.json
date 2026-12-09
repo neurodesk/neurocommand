@@ -888,6 +888,12 @@
             ]
         },
         {
+            "application": "blender_5.3.1_20261209",
+            "categories": [
+                "visualization"
+            ]
+        },
+        {
             "application": "blochsiegertb1mapping_1.1.0_20261025",
             "categories": [
                 "image reconstruction"
@@ -1118,7 +1124,21 @@
             ]
         },
         {
+            "application": "brkraw_0.6.1_20261209",
+            "categories": [
+                "data organisation",
+                "preclinical imaging"
+            ]
+        },
+        {
             "application": "brkraw_arm64_0.5.7_20261012",
+            "categories": [
+                "data organisation",
+                "preclinical imaging"
+            ]
+        },
+        {
+            "application": "brkraw_arm64_0.6.1_20261209",
             "categories": [
                 "data organisation",
                 "preclinical imaging"
@@ -1410,13 +1430,13 @@
             ]
         },
         {
-            "application": "code_240320_20261203",
+            "application": "code_240320_20261209",
             "categories": [
                 "programming"
             ]
         },
         {
-            "application": "code_arm64_240320_20261203",
+            "application": "code_arm64_240320_20261209",
             "categories": [
                 "programming"
             ]
@@ -3808,13 +3828,13 @@
             ]
         },
         {
-            "application": "mne_1.13.2_20261205",
+            "application": "mne_1.13.2_20261208",
             "categories": [
                 "electrophysiology"
             ]
         },
         {
-            "application": "mne_arm64_1.13.2_20261205",
+            "application": "mne_arm64_1.13.2_20261208",
             "categories": [
                 "electrophysiology"
             ]
@@ -3827,14 +3847,14 @@
             ]
         },
         {
-            "application": "mneextended_1.2.0_20261202",
+            "application": "mneextended_1.2.0_20261208",
             "categories": [
                 "electrophysiology",
                 "programming"
             ]
         },
         {
-            "application": "mneextended_arm64_1.2.0_20261202",
+            "application": "mneextended_arm64_1.2.0_20261208",
             "categories": [
                 "electrophysiology",
                 "programming"
@@ -4110,7 +4130,7 @@
             ]
         },
         {
-            "application": "mrtrix3src_latest_20261205",
+            "application": "mrtrix3src_latest_20261207",
             "categories": [
                 "diffusion imaging"
             ]
@@ -4481,13 +4501,13 @@
             ]
         },
         {
-            "application": "openadscpu_1.0.0_20261014",
+            "application": "openadscpu_1.0.0_20261209",
             "categories": [
                 "image segmentation"
             ]
         },
         {
-            "application": "openadscpu_arm64_1.0.0_20261014",
+            "application": "openadscpu_arm64_1.0.0_20261209",
             "categories": [
                 "image segmentation"
             ]
@@ -4950,6 +4970,12 @@
             ]
         },
         {
+            "application": "qsmbly_0.32.0_20261209",
+            "categories": [
+                "structural imaging"
+            ]
+        },
+        {
             "application": "qsmbly_0.4.0_20260211",
             "categories": [
                 "structural imaging"
@@ -4969,6 +4995,12 @@
         },
         {
             "application": "qsmbly_arm64_0.30.0_20261206",
+            "categories": [
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "qsmbly_arm64_0.32.0_20261209",
             "categories": [
                 "structural imaging"
             ]
@@ -5025,6 +5057,16 @@
         },
         {
             "application": "qsmxt_12.3.1_20261203",
+            "categories": [
+                "image reconstruction",
+                "phase processing",
+                "quantitative imaging",
+                "structural imaging",
+                "workflows"
+            ]
+        },
+        {
+            "application": "qsmxt_13.1.0_20261209",
             "categories": [
                 "image reconstruction",
                 "phase processing",
@@ -5274,6 +5316,16 @@
             ]
         },
         {
+            "application": "qsmxt_arm64_13.1.0_20261209",
+            "categories": [
+                "image reconstruction",
+                "phase processing",
+                "quantitative imaging",
+                "structural imaging",
+                "workflows"
+            ]
+        },
+        {
             "application": "quantiphyse_0.9.10_20261004",
             "categories": [
                 "arterial spin labelling",
@@ -5422,7 +5474,7 @@
             ]
         },
         {
-            "application": "relion_5.1.1_20261125",
+            "application": "relion_5.1.1_20261207",
             "categories": [
                 "cryo EM"
             ]
@@ -5435,6 +5487,12 @@
         },
         {
             "application": "romeo_3.2.8_20220224",
+            "categories": [
+                "phase processing"
+            ]
+        },
+        {
+            "application": "romeo_4.11.0_20261207",
             "categories": [
                 "phase processing"
             ]
@@ -5453,6 +5511,12 @@
         },
         {
             "application": "romeo_4.9.2_20261122",
+            "categories": [
+                "phase processing"
+            ]
+        },
+        {
+            "application": "romeo_arm64_4.11.0_20261207",
             "categories": [
                 "phase processing"
             ]
@@ -5974,7 +6038,7 @@
             ]
         },
         {
-            "application": "svrtk_20260626_20261101",
+            "application": "svrtk_20260626_20261208",
             "categories": [
                 "body",
                 "fetal imaging",
@@ -6513,7 +6577,7 @@
             ]
         },
         {
-            "application": "whitematterlesions_0.5.20261119_20261120",
+            "application": "whitematterlesions_0.5.20261119_20261209",
             "categories": [
                 "image segmentation",
                 "machine learning"
