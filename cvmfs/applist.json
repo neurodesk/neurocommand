@@ -1819,6 +1819,13 @@
             ]
         },
         {
+            "application": "deepcor_0.1.0_20261210",
+            "categories": [
+                "functional imaging",
+                "machine learning"
+            ]
+        },
+        {
             "application": "deepdisco_20251008_20261013",
             "categories": [
                 "diffusion imaging",
@@ -4542,6 +4549,13 @@
             "application": "openrefine_3.10.1_20260601",
             "categories": [
                 "data organisation"
+            ]
+        },
+        {
+            "application": "opensim_4.6.0_20261209",
+            "categories": [
+                "body",
+                "workflows"
             ]
         },
         {
