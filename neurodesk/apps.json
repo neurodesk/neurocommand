@@ -2595,6 +2595,21 @@
         "citation": "Hu, F., Lucas, A., Chen, A.A., Coleman, K., Horng, H., Ng, R.W., Tustison, N.J., Davis, K.A., Shou, H., Li, M., Shinohara, R.T., The Alzheimer's Disease Neuroimaging Initiative. (2023). DeepComBat: A Statistically Motivated, Hyperparameter-Robust, Deep Learning Approach to Harmonization of Neuroimaging Data. bioRxiv. https://doi.org/10.1101/2023.04.24.537396",
         "description": "DeepComBat harmonizes multi-batch neuroimaging features. It trains a conditional variational autoencoder and applies ComBat in its latent space and to its residuals, removing multivariate scanner and site effects while preserving the effects of biological covariates."
     },
+    "deepcor": {
+        "apps": {
+            "deepcor 0.1.0": {
+                "version": "20261210",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "functional imaging",
+            "machine learning"
+        ],
+        "citation": "Zhu Y, Aglinskas A, Anzellotti S. DeepCor: denoising fMRI data with\ncontrastive autoencoders. Nature Methods. 2026;23(2):334-337.\nhttps://doi.org/10.1038/s41592-025-02967-x",
+        "description": "DeepCor denoises task-based and resting-state 4D fMRI data using Contrastive Variational Autoencoders (CVAEs). It trains an ensemble of subject-specific CVAEs to disentangle neural BOLD signals in gray matter (ROI) from shared physiological, motion, and scanner noise in non-gray-matter voxels (RONI), without requiring external pretrained weights. The container provides a `deepcor` CLI wrapper around `DeepCorDenoiser` as well as `deepcor-python` for running custom Python scripts against the high-level and low-level `deepcor` APIs. CUDA 13.2 PyTorch is included for NVIDIA GPU acceleration (requiring a compute capability sm_75+ / Turing or newer GPU and an NVIDIA driver from the 580 series or newer when run with `--nv`; CPU-only hosts automatically use CPU, and older GPUs such as P100/V100 should pass `--device cpu`). For faster non-interactive batch runs, pass `--dashboard none`."
+    },
     "deepdisco": {
         "apps": {
             "deepdisco 20251008": {
@@ -7298,6 +7313,21 @@
             "data organisation"
         ],
         "description": "OpenRefine is a tool for working with messy data: cleaning it, transforming it from one format into another, and extending it with web services and external data."
+    },
+    "opensim": {
+        "apps": {
+            "opensim 4.6.0": {
+                "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "body",
+            "workflows"
+        ],
+        "citation": "Seth A, Hicks JL, Uchida TK, Habib A, Dembia CL, Dunne JJ, et al. (2018).\nOpenSim: Simulating musculoskeletal dynamics and neuromuscular control to\nstudy human and animal movement. PLOS Computational Biology, 14(7), e1006223.\nhttps://doi.org/10.1371/journal.pcbi.1006223\n\nDelp SL, Anderson FC, Arnold AS, Loan P, Habib A, John CT, Guendelman E,\nThelen DG (2007). OpenSim: Open-Source Software to Create and Analyze\nDynamic Simulations of Movement. IEEE Transactions on Biomedical Engineering,\n54(11), 1940-1950. https://doi.org/10.1109/TBME.2007.901024",
+        "description": "OpenSim is an open-source software framework for building musculoskeletal models and creating dynamic simulations of human and animal movement. This container packages the OpenSim Core command-line tools (opensim-cmd and opensense), Python bindings with OpenSim Moco optimal control (CasADi and Ipopt) and Simbody, C++ SDK headers and libraries, and example scripts."
     },
     "oshyx": {
         "apps": {
