@@ -1430,13 +1430,13 @@
             ]
         },
         {
-            "application": "code_240320_20261209",
+            "application": "code_240320_20261210",
             "categories": [
                 "programming"
             ]
         },
         {
-            "application": "code_arm64_240320_20261209",
+            "application": "code_arm64_240320_20261210",
             "categories": [
                 "programming"
             ]
@@ -3211,6 +3211,12 @@
             ]
         },
         {
+            "application": "julia_1.13.5_20261211",
+            "categories": [
+                "programming"
+            ]
+        },
+        {
             "application": "julia_1.4.1_20210105",
             "categories": [
                 "programming"
@@ -3242,6 +3248,12 @@
         },
         {
             "application": "julia_arm64_1.13.4_20261114",
+            "categories": [
+                "programming"
+            ]
+        },
+        {
+            "application": "julia_arm64_1.13.5_20261211",
             "categories": [
                 "programming"
             ]
@@ -3510,7 +3522,7 @@
             ]
         },
         {
-            "application": "maestro_20260803_20260928",
+            "application": "maestro_20260803_20261211",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -3835,13 +3847,13 @@
             ]
         },
         {
-            "application": "mne_1.13.2_20261208",
+            "application": "mne_1.13.2_20261210",
             "categories": [
                 "electrophysiology"
             ]
         },
         {
-            "application": "mne_arm64_1.13.2_20261208",
+            "application": "mne_arm64_1.13.2_20261210",
             "categories": [
                 "electrophysiology"
             ]
@@ -3854,14 +3866,14 @@
             ]
         },
         {
-            "application": "mneextended_1.2.0_20261208",
+            "application": "mneextended_1.2.0_20261211",
             "categories": [
                 "electrophysiology",
                 "programming"
             ]
         },
         {
-            "application": "mneextended_arm64_1.2.0_20261208",
+            "application": "mneextended_arm64_1.2.0_20261211",
             "categories": [
                 "electrophysiology",
                 "programming"
@@ -4137,7 +4149,7 @@
             ]
         },
         {
-            "application": "mrtrix3src_latest_20261207",
+            "application": "mrtrix3src_latest_20261210",
             "categories": [
                 "diffusion imaging"
             ]
@@ -4746,7 +4758,7 @@
             ]
         },
         {
-            "application": "postgresanalytics_18.7.0_20261128",
+            "application": "postgresanalytics_18.7.0_20261210",
             "categories": [
                 "data organisation",
                 "programming",
@@ -4754,7 +4766,7 @@
             ]
         },
         {
-            "application": "postgresanalytics_arm64_18.7.0_20261128",
+            "application": "postgresanalytics_arm64_18.7.0_20261210",
             "categories": [
                 "data organisation",
                 "programming",
@@ -5090,6 +5102,16 @@
             ]
         },
         {
+            "application": "qsmxt_13.2.0_20261211",
+            "categories": [
+                "image reconstruction",
+                "phase processing",
+                "quantitative imaging",
+                "structural imaging",
+                "workflows"
+            ]
+        },
+        {
             "application": "qsmxt_6.3.2_20231101",
             "categories": [
                 "image reconstruction",
@@ -5340,6 +5362,16 @@
             ]
         },
         {
+            "application": "qsmxt_arm64_13.2.0_20261211",
+            "categories": [
+                "image reconstruction",
+                "phase processing",
+                "quantitative imaging",
+                "structural imaging",
+                "workflows"
+            ]
+        },
+        {
             "application": "quantiphyse_0.9.10_20261004",
             "categories": [
                 "arterial spin labelling",
@@ -5383,7 +5415,23 @@
             ]
         },
         {
+            "application": "qupath_0.7.1_20261211",
+            "categories": [
+                "data organisation",
+                "image segmentation",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "qupath_arm64_0.7.0_20261013",
+            "categories": [
+                "data organisation",
+                "image segmentation",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "qupath_arm64_0.7.1_20261211",
             "categories": [
                 "data organisation",
                 "image segmentation",
