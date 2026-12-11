@@ -184,14 +184,17 @@ def test_nectar_upload_publishes_only_complete_objects(
             OS_IDENTITY_API_VERSION="3",
             OS_PROJECT_ID="test-project",
             OS_PROJECT_NAME="",
-            OS_USERNAME="test-user",
-            OS_PASSWORD="test-password",
-            OS_USER_DOMAIN_NAME="Default",
         )
         if auth_mode == "application":
             env.update(
                 OS_APPLICATION_CREDENTIAL_ID="test-id",
                 OS_APPLICATION_CREDENTIAL_SECRET="test-secret",
+            )
+        else:
+            env.update(
+                OS_USERNAME="test-user",
+                OS_PASSWORD="test-password",
+                OS_USER_DOMAIN_NAME="Default",
             )
     script = f"""
 source {shlex.quote(str(SCRIPT))}
