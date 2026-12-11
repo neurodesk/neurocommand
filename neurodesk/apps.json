@@ -1142,6 +1142,16 @@
                 "version": "20261111",
                 "exec": "blender",
                 "apptainer_args": []
+            },
+            "blender 5.3.1": {
+                "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "blenderGUI-blender 5.3.1": {
+                "version": "20261209",
+                "exec": "blender",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1516,6 +1526,11 @@
                 "version": "20261012",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "brkraw 0.6.1": {
+                "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1529,6 +1544,11 @@
         "apps": {
             "brkraw_arm64 0.5.7": {
                 "version": "20261012",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "brkraw_arm64 0.6.1": {
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -1983,7 +2003,7 @@
                 "exec": ""
             },
             "code 240320": {
-                "version": "20261203",
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -1996,7 +2016,7 @@
     "code_arm64": {
         "apps": {
             "code_arm64 240320": {
-                "version": "20261203",
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2574,6 +2594,21 @@
         ],
         "citation": "Hu, F., Lucas, A., Chen, A.A., Coleman, K., Horng, H., Ng, R.W., Tustison, N.J., Davis, K.A., Shou, H., Li, M., Shinohara, R.T., The Alzheimer's Disease Neuroimaging Initiative. (2023). DeepComBat: A Statistically Motivated, Hyperparameter-Robust, Deep Learning Approach to Harmonization of Neuroimaging Data. bioRxiv. https://doi.org/10.1101/2023.04.24.537396",
         "description": "DeepComBat harmonizes multi-batch neuroimaging features. It trains a conditional variational autoencoder and applies ComBat in its latent space and to its residuals, removing multivariate scanner and site effects while preserving the effects of biological covariates."
+    },
+    "deepcor": {
+        "apps": {
+            "deepcor 0.1.0": {
+                "version": "20261210",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "functional imaging",
+            "machine learning"
+        ],
+        "citation": "Zhu Y, Aglinskas A, Anzellotti S. DeepCor: denoising fMRI data with\ncontrastive autoencoders. Nature Methods. 2026;23(2):334-337.\nhttps://doi.org/10.1038/s41592-025-02967-x",
+        "description": "DeepCor denoises task-based and resting-state 4D fMRI data using Contrastive Variational Autoencoders (CVAEs). It trains an ensemble of subject-specific CVAEs to disentangle neural BOLD signals in gray matter (ROI) from shared physiological, motion, and scanner noise in non-gray-matter voxels (RONI), without requiring external pretrained weights. The container provides a `deepcor` CLI wrapper around `DeepCorDenoiser` as well as `deepcor-python` for running custom Python scripts against the high-level and low-level `deepcor` APIs. CUDA 13.2 PyTorch is included for NVIDIA GPU acceleration (requiring a compute capability sm_75+ / Turing or newer GPU and an NVIDIA driver from the 580 series or newer when run with `--nv`; CPU-only hosts automatically use CPU, and older GPUs such as P100/V100 should pass `--device cpu`). For faster non-interactive batch runs, pass `--dashboard none`."
     },
     "deepdisco": {
         "apps": {
@@ -5996,7 +6031,7 @@
                 "apptainer_args": []
             },
             "mne 1.13.2": {
-                "version": "20261205",
+                "version": "20261208",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6010,7 +6045,7 @@
     "mne_arm64": {
         "apps": {
             "mne_arm64 1.13.2": {
-                "version": "20261205",
+                "version": "20261208",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6029,7 +6064,7 @@
                 "apptainer_args": []
             },
             "mneextended 1.2.0": {
-                "version": "20261202",
+                "version": "20261208",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6044,7 +6079,7 @@
     "mneextended_arm64": {
         "apps": {
             "mneextended_arm64 1.2.0": {
-                "version": "20261202",
+                "version": "20261208",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6448,7 +6483,7 @@
     "mrtrix3src": {
         "apps": {
             "mrtrix3src latest": {
-                "version": "20261205",
+                "version": "20261207",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7196,7 +7231,7 @@
     "openadscpu": {
         "apps": {
             "openadscpu 1.0.0": {
-                "version": "20261014",
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7210,7 +7245,7 @@
     "openadscpu_arm64": {
         "apps": {
             "openadscpu_arm64 1.0.0": {
-                "version": "20261014",
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7278,6 +7313,21 @@
             "data organisation"
         ],
         "description": "OpenRefine is a tool for working with messy data: cleaning it, transforming it from one format into another, and extending it with web services and external data."
+    },
+    "opensim": {
+        "apps": {
+            "opensim 4.6.0": {
+                "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "body",
+            "workflows"
+        ],
+        "citation": "Seth A, Hicks JL, Uchida TK, Habib A, Dembia CL, Dunne JJ, et al. (2018).\nOpenSim: Simulating musculoskeletal dynamics and neuromuscular control to\nstudy human and animal movement. PLOS Computational Biology, 14(7), e1006223.\nhttps://doi.org/10.1371/journal.pcbi.1006223\n\nDelp SL, Anderson FC, Arnold AS, Loan P, Habib A, John CT, Guendelman E,\nThelen DG (2007). OpenSim: Open-Source Software to Create and Analyze\nDynamic Simulations of Movement. IEEE Transactions on Biomedical Engineering,\n54(11), 1940-1950. https://doi.org/10.1109/TBME.2007.901024",
+        "description": "OpenSim is an open-source software framework for building musculoskeletal models and creating dynamic simulations of human and animal movement. This container packages the OpenSim Core command-line tools (opensim-cmd and opensense), Python bindings with OpenSim Moco optimal control (CasADi and Ipopt) and Simbody, C++ SDK headers and libraries, and example scripts."
     },
     "oshyx": {
         "apps": {
@@ -8001,6 +8051,11 @@
                 "exec": "",
                 "apptainer_args": []
             },
+            "qsmbly 0.32.0": {
+                "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
+            },
             "qsmbly 0.4.0": {
                 "version": "20260211",
                 "exec": "",
@@ -8026,6 +8081,11 @@
             },
             "qsmbly_arm64 0.30.0": {
                 "version": "20261206",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qsmbly_arm64 0.32.0": {
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8064,6 +8124,11 @@
             },
             "qsmxt 12.3.1": {
                 "version": "20261203",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qsmxt 13.1.0": {
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -8180,7 +8245,7 @@
             "workflows"
         ],
         "citation": "Stewart AW, Robinson SD, O\u2019Brien K, Jin J, Widhalm G, Hangel G, Walls A, Goodwin J, Eckstein K, Tourell M, Morgan C, Narayanan A, Barth M, Bollmann S. \u201cQSMxT: Robust masking and artifact reduction for quantitative susceptibility mapping\u201d. Magnetic resonance in medicine 87.3 (2022): 1289-1300. https://doi.org/10.1002/mrm.29048",
-        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 12.3.1. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
+        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 13.1.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
     },
     "qsmxt_arm64": {
         "apps": {
@@ -8193,6 +8258,11 @@
                 "version": "20261203",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "qsmxt_arm64 13.1.0": {
+                "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -8203,7 +8273,7 @@
             "workflows"
         ],
         "citation": "Stewart AW, Robinson SD, O\u2019Brien K, Jin J, Widhalm G, Hangel G, Walls A, Goodwin J, Eckstein K, Tourell M, Morgan C, Narayanan A, Barth M, Bollmann S. \u201cQSMxT: Robust masking and artifact reduction for quantitative susceptibility mapping\u201d. Magnetic resonance in medicine 87.3 (2022): 1289-1300. https://doi.org/10.1002/mrm.29048",
-        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 12.3.1. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
+        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 13.1.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
     },
     "quantiphyse": {
         "apps": {
@@ -8447,7 +8517,7 @@
                 "apptainer_args": []
             },
             "relion 5.1.1": {
-                "version": "20261125",
+                "version": "20261207",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8467,6 +8537,11 @@
             "romeo 3.2.8": {
                 "version": "20220224",
                 "exec": ""
+            },
+            "romeo 4.11.0": {
+                "version": "20261207",
+                "exec": "",
+                "apptainer_args": []
             },
             "romeo 4.9.0": {
                 "version": "20261013",
@@ -8492,6 +8567,11 @@
     },
     "romeo_arm64": {
         "apps": {
+            "romeo_arm64 4.11.0": {
+                "version": "20261207",
+                "exec": "",
+                "apptainer_args": []
+            },
             "romeo_arm64 4.9.0": {
                 "version": "20261013",
                 "exec": "",
@@ -9338,7 +9418,7 @@
     "svrtk": {
         "apps": {
             "svrtk 20260626": {
-                "version": "20261101",
+                "version": "20261208",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -10106,7 +10186,7 @@
                 "apptainer_args": []
             },
             "whitematterlesions 0.5.20261119": {
-                "version": "20261120",
+                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -10116,7 +10196,7 @@
             "machine learning"
         ],
         "citation": "Dereskewicz E, La Rosa F, dos Santos Silva J, et al. FLAMeS: a robust deep\nlearning model for automated multiple sclerosis lesion segmentation. medRxiv.\n2025. doi:10.1101/2025.05.19.25327707\nHoopes A, Mora JS, Dalca AV, Fischl B, Hoffmann M. SynthStrip: skull-stripping\nfor any brain image. NeuroImage 260 (2022): 119474.",
-        "description": "FLAMeS white matter lesion segmentation from one FLAIR image, as the Neurodesk White matter lesions web app runs it. SynthStrip finds the brain, then FLAMeS (nnU-Net, converted to ONNX) segments the lesions on the CPU. It needs no GPU and no network connection. Segment a FLAIR:"
+        "description": "FLAMeS white matter lesion segmentation from one FLAIR image, as the Neurodesk White matter lesions web app runs it. SynthStrip finds the brain, then FLAMeS (nnU-Net, converted to ONNX) segments the lesions on CPU (`flames`) or optionally on an NVIDIA GPU via CUDA 11.8 (`flames-gpu`). It needs no network connection. Segment a FLAIR:"
     },
     "workshopdemo": {
         "show_in_menu": false,
