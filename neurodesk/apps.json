@@ -2003,7 +2003,7 @@
                 "exec": ""
             },
             "code 240320": {
-                "version": "20261209",
+                "version": "20261210",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2016,7 +2016,7 @@
     "code_arm64": {
         "apps": {
             "code_arm64 240320": {
-                "version": "20261209",
+                "version": "20261210",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4779,6 +4779,21 @@
                 "exec": "julia",
                 "apptainer_args": []
             },
+            "julia 1.13.5": {
+                "version": "20261211",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "vscodeGUI-julia 1.13.5": {
+                "version": "20261211",
+                "exec": "code",
+                "apptainer_args": []
+            },
+            "REPLGUI-julia 1.13.5": {
+                "version": "20261211",
+                "exec": "julia",
+                "apptainer_args": []
+            },
             "julia 1.4.1": {
                 "version": "20210105",
                 "exec": ""
@@ -4860,6 +4875,21 @@
             },
             "REPLGUI-julia_arm64 1.13.4": {
                 "version": "20261114",
+                "exec": "julia",
+                "apptainer_args": []
+            },
+            "julia_arm64 1.13.5": {
+                "version": "20261211",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "vscodeGUI-julia_arm64 1.13.5": {
+                "version": "20261211",
+                "exec": "code",
+                "apptainer_args": []
+            },
+            "REPLGUI-julia_arm64 1.13.5": {
+                "version": "20261211",
                 "exec": "julia",
                 "apptainer_args": []
             }
@@ -5464,7 +5494,7 @@
     "maestro": {
         "apps": {
             "maestro 20260803": {
-                "version": "20260928",
+                "version": "20261211",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6031,7 +6061,7 @@
                 "apptainer_args": []
             },
             "mne 1.13.2": {
-                "version": "20261208",
+                "version": "20261210",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6045,7 +6075,7 @@
     "mne_arm64": {
         "apps": {
             "mne_arm64 1.13.2": {
-                "version": "20261208",
+                "version": "20261210",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6064,7 +6094,7 @@
                 "apptainer_args": []
             },
             "mneextended 1.2.0": {
-                "version": "20261208",
+                "version": "20261211",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6079,7 +6109,7 @@
     "mneextended_arm64": {
         "apps": {
             "mneextended_arm64 1.2.0": {
-                "version": "20261208",
+                "version": "20261211",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6483,7 +6513,7 @@
     "mrtrix3src": {
         "apps": {
             "mrtrix3src latest": {
-                "version": "20261207",
+                "version": "20261210",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7683,7 +7713,7 @@
     "postgresanalytics": {
         "apps": {
             "postgresanalytics 18.7.0": {
-                "version": "20261128",
+                "version": "20261210",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7698,7 +7728,7 @@
     "postgresanalytics_arm64": {
         "apps": {
             "postgresanalytics_arm64 18.7.0": {
-                "version": "20261128",
+                "version": "20261210",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8132,6 +8162,11 @@
                 "exec": "",
                 "apptainer_args": []
             },
+            "qsmxt 13.2.0": {
+                "version": "20261211",
+                "exec": "",
+                "apptainer_args": []
+            },
             "qsmxt 6.3.2": {
                 "version": "20231101",
                 "exec": ""
@@ -8245,7 +8280,7 @@
             "workflows"
         ],
         "citation": "Stewart AW, Robinson SD, O\u2019Brien K, Jin J, Widhalm G, Hangel G, Walls A, Goodwin J, Eckstein K, Tourell M, Morgan C, Narayanan A, Barth M, Bollmann S. \u201cQSMxT: Robust masking and artifact reduction for quantitative susceptibility mapping\u201d. Magnetic resonance in medicine 87.3 (2022): 1289-1300. https://doi.org/10.1002/mrm.29048",
-        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 13.1.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
+        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 13.2.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
     },
     "qsmxt_arm64": {
         "apps": {
@@ -8263,6 +8298,11 @@
                 "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "qsmxt_arm64 13.2.0": {
+                "version": "20261211",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -8273,7 +8313,7 @@
             "workflows"
         ],
         "citation": "Stewart AW, Robinson SD, O\u2019Brien K, Jin J, Widhalm G, Hangel G, Walls A, Goodwin J, Eckstein K, Tourell M, Morgan C, Narayanan A, Barth M, Bollmann S. \u201cQSMxT: Robust masking and artifact reduction for quantitative susceptibility mapping\u201d. Magnetic resonance in medicine 87.3 (2022): 1289-1300. https://doi.org/10.1002/mrm.29048",
-        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 13.1.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
+        "description": "QSMxT is an end-to-end software toolbox for Quantitative Susceptibility Mapping (QSM), rebuilt in Rust as a single self-contained binary. This container packages upstream QSMxT 13.2.0. It reconstructs QSM from BIDS datasets, converts DICOMs to BIDS, and provides an interactive TUI."
     },
     "quantiphyse": {
         "apps": {
@@ -8346,6 +8386,16 @@
                 "version": "20261013",
                 "exec": "QuPath",
                 "apptainer_args": []
+            },
+            "qupath 0.7.1": {
+                "version": "20261211",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qupathGUI-qupath 0.7.1": {
+                "version": "20261211",
+                "exec": "QuPath",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -8365,6 +8415,16 @@
             },
             "qupathGUI-qupath_arm64 0.7.0": {
                 "version": "20261013",
+                "exec": "QuPath",
+                "apptainer_args": []
+            },
+            "qupath_arm64 0.7.1": {
+                "version": "20261211",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qupathGUI-qupath_arm64 0.7.1": {
+                "version": "20261211",
                 "exec": "QuPath",
                 "apptainer_args": []
             }
