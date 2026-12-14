@@ -4261,7 +4261,7 @@
                 "apptainer_args": []
             },
             "heudiconv 1.7.0": {
-                "version": "20261204",
+                "version": "20261214",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4270,7 +4270,7 @@
             "data organisation"
         ],
         "citation": "Halchenko, Yaroslav O., Mathias Goncalves, Satrajit Ghosh, Pablo Velasco, Matteo Visconti Di Oleggio Castello, Taylor Salo, John T. Wodder Ii, et al. \\u201CHeuDiConv \\u2014 Flexible DICOM Conversion into Structureddirectory Layouts.\\u201D Journal of Open Source Software 9, no. 99 (July 3, 2024): 5839. https://doi.org/10.21105/joss.05839.",
-        "description": "heudiconv is a flexible DICOM converter for organizing brain imaging data into structured directory layouts."
+        "description": "heudiconv is a flexible DICOM converter for organizing brain imaging data into structured directory layouts. This container bundles `dcm2niix` (v1.0.20261029) with OpenJPEG and JPEG-LS support."
     },
     "heudiconv_arm64": {
         "apps": {
@@ -4285,7 +4285,7 @@
                 "apptainer_args": []
             },
             "heudiconv_arm64 1.7.0": {
-                "version": "20261204",
+                "version": "20261214",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4294,7 +4294,7 @@
             "data organisation"
         ],
         "citation": "Halchenko, Yaroslav O., Mathias Goncalves, Satrajit Ghosh, Pablo Velasco, Matteo Visconti Di Oleggio Castello, Taylor Salo, John T. Wodder Ii, et al. \\u201CHeuDiConv \\u2014 Flexible DICOM Conversion into Structureddirectory Layouts.\\u201D Journal of Open Source Software 9, no. 99 (July 3, 2024): 5839. https://doi.org/10.21105/joss.05839.",
-        "description": "heudiconv is a flexible DICOM converter for organizing brain imaging data into structured directory layouts."
+        "description": "heudiconv is a flexible DICOM converter for organizing brain imaging data into structured directory layouts. This container bundles `dcm2niix` (v1.0.20261029) with OpenJPEG and JPEG-LS support."
     },
     "histo2mri": {
         "apps": {
