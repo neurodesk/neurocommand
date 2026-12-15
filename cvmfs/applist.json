@@ -1878,6 +1878,15 @@
             ]
         },
         {
+            "application": "deepprep_25.1.1_20261214",
+            "categories": [
+                "bids apps",
+                "functional imaging",
+                "structural imaging",
+                "workflows"
+            ]
+        },
+        {
             "application": "deepretinotopy_1.0.11_20250714",
             "categories": [
                 "functional imaging",
