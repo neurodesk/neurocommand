@@ -3080,6 +3080,11 @@
                 "version": "20261214",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "dwipreproc 0.2.0": {
+                "version": "20261215",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
