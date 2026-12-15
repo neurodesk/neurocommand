@@ -3074,6 +3074,21 @@
         "citation": "Smith RE. dwidenoise2: Updated implementation of MP-PCA denoising using the MRtrix3 API. https://github.com/Lestropie/dwidenoise2",
         "description": "dwidenoise2 is a reworked implementation of Marchenko-Pastur Principal Components Analysis denoising of greater-than-3D MRI data, building on the MRtrix3 dwidenoise command."
     },
+    "dwipreproc": {
+        "apps": {
+            "dwipreproc 0.1.0": {
+                "version": "20261214",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "diffusion imaging",
+            "image reconstruction",
+            "image registration"
+        ],
+        "description": "OpenRecon image-to-image DWI preprocessing application and standalone NIfTI CLI. Dynamically detects magnitude-only vs magnitude+phase incoming DWI data: runs magnitude MP-PCA denoising (`dwidenoise`) when only magnitude series arrive, and automatically switches to complex MP-PCA denoising (`mrcalc -polar` -> `dwidenoise` -> `mrcalc -abs`) when complete matching phase series arrive. Subsequent stages run Gibbs unringing (`mrdegibbs`), susceptibility correction (`topup` with `b02b0_1.cnf`), eddy-current and motion correction (`eddy_cpu` + `eddy_quad`), ANTs N4 bias-field correction (`dwibiascorrect ants`), brain masking, DTI fitting (`fa`, `md`, `dec`, `meanb0`), and SSST-CSD estimation (`dwi2response tax`, `dwi2fod csd`). OpenRecon configuration: `dwipreproc` (port 9002, image-to-image, CPU-only, research use only). Workflow credited to Sjoerd Vos. See `recipes/dwipreproc/OpenReconREADME.md` for scanner options, output series contracts, minimal FSL lock maintenance, and licensing notices."
+    },
     "eeglab": {
         "apps": {
             "eeglab 2020.0": {
