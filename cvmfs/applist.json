@@ -2157,6 +2157,14 @@
             ]
         },
         {
+            "application": "dwipreproc_0.2.0_20261215",
+            "categories": [
+                "diffusion imaging",
+                "image reconstruction",
+                "image registration"
+            ]
+        },
+        {
             "application": "eeglab_2020.0_20211026",
             "categories": [
                 "electrophysiology"
