@@ -5582,7 +5582,7 @@
                 "apptainer_args": []
             },
             "matlab 2026b": {
-                "version": "20260929",
+                "version": "20261215",
                 "exec": "",
                 "apptainer_args": []
             }
