@@ -5780,6 +5780,22 @@
             ]
         },
         {
+            "application": "siam_0.4.0_20261216",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "siam_arm64_0.4.0_20261216",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "sigviewer_0.6.4_20261024",
             "categories": [
                 "electrophysiology"
