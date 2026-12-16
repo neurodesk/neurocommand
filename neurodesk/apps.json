@@ -8941,6 +8941,38 @@
         ],
         "citation": "D'Astous A, Cereza G, Papp D, Gilbert KM, Stockmann JP, Alonso-Ortiz E, et al. Shimming toolbox: An open-source software toolbox for B0 and B1 shimming in MRI. Magn Reson Med. 2023;89(4):1401-1417. doi:10.1002/mrm.29528"
     },
+    "siam": {
+        "apps": {
+            "siam 0.4.0": {
+                "version": "20261216",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image segmentation",
+            "machine learning",
+            "structural imaging"
+        ],
+        "citation": "Valabregue R, Khemir I, Bardinet E, Rousseau F, Auzias G, Dorent R (2026).\nSIAM: Head and Brain MRI Segmentation from Few High-Quality Templates via\nSynthetic Training. https://arxiv.org/abs/2605.02737",
+        "description": "SIAM (Segment It All Model) segments tissues and regions in 3D head MRI\nand CT scans. Supply a NIfTI file or a directory of .nii.gz files.\nThe x86_64 image supports CUDA 12.6 and CPU inference. ARM64 uses the CPU.\n\nSIAM downloads the selected weights on first use. Allow about 15 GB for\nthe default model 4 with all regions. Set SIAM_MODEL_DIR to a persistent\ndirectory visible inside the container to reuse weights across sessions.\nOtherwise they are cached in a per-user temporary directory."
+    },
+    "siam_arm64": {
+        "apps": {
+            "siam_arm64 0.4.0": {
+                "version": "20261216",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image segmentation",
+            "machine learning",
+            "structural imaging"
+        ],
+        "citation": "Valabregue R, Khemir I, Bardinet E, Rousseau F, Auzias G, Dorent R (2026).\nSIAM: Head and Brain MRI Segmentation from Few High-Quality Templates via\nSynthetic Training. https://arxiv.org/abs/2605.02737",
+        "description": "SIAM (Segment It All Model) segments tissues and regions in 3D head MRI\nand CT scans. Supply a NIfTI file or a directory of .nii.gz files.\nThe x86_64 image supports CUDA 12.6 and CPU inference. ARM64 uses the CPU.\n\nSIAM downloads the selected weights on first use. Allow about 15 GB for\nthe default model 4 with all regions. Set SIAM_MODEL_DIR to a persistent\ndirectory visible inside the container to reuse weights across sessions.\nOtherwise they are cached in a per-user temporary directory."
+    },
     "sigviewer": {
         "apps": {
             "sigviewer 0.6.4": {
