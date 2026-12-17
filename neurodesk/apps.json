@@ -468,7 +468,7 @@
         "categories": [
             "image reconstruction"
         ],
-        "description": "OpenRecon Bloch-Siegert B1 mapping from reconstructed magnitude and phase image messages. The runtime implements the workflow from `Read_7T_all_rev_openRecon.m`: detects 1Tx versus 8Tx from the frame count, uses the revised four-echo calculation, dedicated transmit-phase frames, and pre/post reference frames, builds an optional QC magnitude mask, converts phase counts to radians, corrects the scanner DICOM BSp polarity, computes BSp, measured B1, phase, and B0, then sends selected maps as explicit MRD volume images. Default outputs are B1, BSp, Tx phase, and B0 maps. Enable `sendmask` to also return the computed QC mask. The default phase scaling is the MATLAB DICOM conversion `phase * 2*pi/4096 - pi`. Every complete, nonconstant 3D output volume is mapped to scanner pixels spanning `0..4095`; DICOM rescaling and image comments record the inverse mapping back to physical units. B1 is reported in uT, BSp and Tx phase in degrees, B0 in Hz, and the mask as binary. Small negative BSp values are retained in the phase output and clamped only in the separate nonnegative copy used for the B1 square-root calculation. OpenRecon runtime notes: `recipes/blochsiegertb1mapping/OpenReconREADME.md`. Build and validate:"
+        "description": "OpenRecon Bloch-Siegert B1 mapping from reconstructed magnitude and phase image messages. The runtime implements the workflow from `Read_7T_all_rev_openRecon.m`: detects 1Tx versus 8Tx from the frame count, uses the revised four-echo calculation, dedicated transmit-phase frames, and pre/post reference frames, builds an optional QC magnitude mask, converts phase counts to radians, corrects the scanner DICOM BSp polarity, computes BSp, measured B1, phase, and B0, then sends selected maps as explicit MRD volume images."
     },
     "arfirecon": {
         "apps": {
@@ -481,7 +481,7 @@
         "categories": [
             "image reconstruction"
         ],
-        "description": "OpenRecon ARFI magnitude and phase reconstruction. Every magnitude and phase frame is returned as a multi-slice 2D series with source geometry and slice positions preserved. Single Freq divides one-based frames into sequential groups of `ARFI Block Length`. Odd groups form the noFUS set and even groups form the withFUS set. Multiple Freq uses `myTemp = floor((sqrt(floor((frame_number-1)/2)*8+1)+1)/2)` and assigns a frame to withFUS when `frame_number > myTemp * myTemp`. The runtime forms complex data as `magnitude * exp(i * phase)`, averages the withFUS and noFUS sets independently, and outputs `angle(withFUS_average * conj(noFUS_average))` as `<source> ARFI phase`. Magnitude and wrapped phase frames are also returned in `<source> Magnitude` and `<source> Phase` series. When `Send Phase Standard Deviation` is enabled, every complex frame is multiplied by the conjugate of its set's complex mean. The sample standard deviation of the residual phase is output separately as `<source> withFUS phase standard deviation` and `<source> noFUS phase standard deviation`. A one-frame set produces zero. Phase outputs are converted to degrees. Nonconstant volumes use DICOM pixels `0..4095`, with `RescaleSlope` and `RescaleIntercept` recording the mapping back to physical values. Outputs use `Keep_image_geometry = 1` and are sent as one 2D image per slice with the matching source position. `ARFI Schemes` defaults to Single Freq, `ARFI Block Length` defaults to 25, and `Send Phase Standard Deviation` defaults to disabled. The runtime does not calculate B1, Bloch-Siegert phase, B0, or a mask. OpenRecon runtime notes: `recipes/arfirecon/OpenReconREADME.md`. Build and validate:"
+        "description": "OpenRecon ARFI magnitude and phase reconstruction. Every magnitude and phase frame is returned as a multi-slice 2D series with source geometry and slice positions preserved."
     },
     "ashs": {
         "apps": {
@@ -549,7 +549,7 @@
             "workflows"
         ],
         "citation": "Adebimpe A, Bertolero M, Dolui S, et al. ASLPrep: a platform for processing of arterial spin labeled MRI and quantification of regional brain perfusion. Nat Methods. 2022;19(6):683-686. doi:10.1038/s41592-022-01458-7\n\nSalo T, Adebimpe A, Bertolero M, et al. ASLPrep: A Robust Preprocessing Pipeline for ASL Data (Zenodo). 2026. doi:10.5281/zenodo.3759082",
-        "description": "This pipeline is developed by the Satterthwaite lab at the University of Pennysilvania for use at the The Lifespan Informatics and Neuroimaging Center at the University of Pennylvannia, as well as for open-source software distribution. ASLPrep is a Arterial Spin Labeling (ASL) data preprocessing and Cerebral Blood FLow (CBF) computation pipeline that is designed to provide an easily accessible, state-of-the-art interface that is robust to variations in scan acquisition protocols and that requires minimal user input, while providing easily interpretable and comprehensive error and output reporting. It performs basic processing steps (coregistration, normalization, unwarping, noise component extraction, segmentation, skullstripping etc.), CBF computation, denoising CBF, CBF partial volume correction and providing outputs that can be easily submitted to a variety of group level analyses, including task-based or resting-state CBF, graph theory measures, surface or volume-based statistics, etc. The input dataset is required to be in valid BIDS format, and it must include at least one T1w structural image."
+        "description": "ASLPrep is an Arterial Spin Labeling (ASL) MRI preprocessing and Cerebral Blood Flow (CBF) computation pipeline for BIDS datasets (with at least one T1w structural image), performing coregistration, normalization, distortion correction, CBF quantification, denoising, and partial volume correction."
     },
     "b0mapromeo": {
         "apps": {
@@ -1075,7 +1075,7 @@
             "digital pathology",
             "optical imaging"
         ],
-        "description": "`bioformats2raw` (Glencoe Software) converts proprietary whole-slide microscopy, reflectance confocal microscopy (RCM), and multiphoton acquisitions supported by Bio-Formats into cloud-native OME-Zarr (OME-NGFF) pyramids for downstream viewing and analysis in `napari`, `qupath`, and `webknossos`. ### Included CLI Tool"
+        "description": "`bioformats2raw` (Glencoe Software) converts proprietary whole-slide microscopy, reflectance confocal microscopy (RCM), and multiphoton acquisitions supported by Bio-Formats into cloud-native OME-Zarr (OME-NGFF) pyramids for downstream viewing and analysis in `napari`, `qupath`, and `webknossos`."
     },
     "bioformats2raw_arm64": {
         "apps": {
@@ -1090,7 +1090,7 @@
             "digital pathology",
             "optical imaging"
         ],
-        "description": "`bioformats2raw` (Glencoe Software) converts proprietary whole-slide microscopy, reflectance confocal microscopy (RCM), and multiphoton acquisitions supported by Bio-Formats into cloud-native OME-Zarr (OME-NGFF) pyramids for downstream viewing and analysis in `napari`, `qupath`, and `webknossos`. ### Included CLI Tool"
+        "description": "`bioformats2raw` (Glencoe Software) converts proprietary whole-slide microscopy, reflectance confocal microscopy (RCM), and multiphoton acquisitions supported by Bio-Formats into cloud-native OME-Zarr (OME-NGFF) pyramids for downstream viewing and analysis in `napari`, `qupath`, and `webknossos`."
     },
     "blastct": {
         "apps": {
@@ -1185,7 +1185,7 @@
         "categories": [
             "image reconstruction"
         ],
-        "description": "OpenRecon Bloch-Siegert B1 mapping from reconstructed magnitude and phase image messages. The runtime implements the workflow from `Read_7T_all_rev_openRecon.m`: detects 1Tx versus 8Tx from the frame count, uses the revised four-echo calculation, dedicated transmit-phase frames, and pre/post reference frames, builds phase and magnitude masks, converts phase counts to radians, corrects the scanner DICOM BSp polarity, computes BSp, measured B1, phase, and B0, then sends selected maps as explicit MRD volume images. B1 and B0 maps are always returned. BSp and Tx phase remain configurable, and the computed masks are never returned. When Apply Mask is enabled, the MATLAB-derived magnitude mask is applied to every returned map. Mask holes are filled slice by slice and then across the 3D volume. BS phase/B1 and B0 are filtered with a polynomial fit (order 20 for 1Tx, order 10 for 8Tx) and Gaussian sigma 0.5; Apply Filter changes BS phase from untrusted-only replacement to whole-volume replacement. The default phase scaling is the MATLAB DICOM conversion `phase * 2*pi/4096 - pi`. Every complete, nonconstant 3D output volume is mapped to scanner pixels spanning `0..4095`; DICOM rescaling and image comments record the inverse mapping back to physical units. B1 is reported in uT, BSp and Tx phase in degrees, and B0 in Hz. For 1Tx, a reference-amplitude map in V is also returned using `11.74 * ABS_Tx_Ref_Amp / B1`. Processing-information histogram images are generated for masked B1 (one per Tx channel) and masked B0; they use uT and Hz source units respectively. Small negative BSp values are retained in the phase output and clamped only in the separate nonnegative copy used for the B1 square-root calculation. OpenRecon runtime notes: `recipes/blochsiegertb1mapping/OpenReconREADME.md`. Build and validate:"
+        "description": "OpenRecon Bloch-Siegert B1 mapping from reconstructed magnitude and phase image messages. The runtime implements the workflow from `Read_7T_all_rev_openRecon.m`: detects 1Tx versus 8Tx from the frame count, uses the revised four-echo calculation, dedicated transmit-phase frames, and pre/post reference frames, builds phase and magnitude masks, converts phase counts to radians, corrects the scanner DICOM BSp polarity, computes BSp, measured B1, phase, and B0, then sends selected maps as explicit MRD volume images."
     },
     "braid": {
         "apps": {
@@ -1235,7 +1235,7 @@
             "structural imaging"
         ],
         "citation": "Buchner JA, Peeken JC, Etzel L, et al. Identifying core MRI sequences for reliable automatic brain metastasis segmentation. Radiotherapy and Oncology. 2023;188:109901. doi:10.1016/j.radonc.2023.109901\n\nBuchner JA, Kofler F, Etzel L, et al. Development and external validation of an MRI-based neural network for brain metastasis segmentation in the AURORA multicenter study. Radiotherapy and Oncology. 2023;178:109425. doi:10.1016/j.radonc.2022.11.014",
-        "description": "AURORA segments brain metastases from multi-modal MR images using pretrained deep learning models. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Example"
+        "description": "AURORA segments brain metastases from multi-modal MR images using pretrained deep learning models. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "brainles-aurora_arm64": {
         "apps": {
@@ -1251,7 +1251,7 @@
             "structural imaging"
         ],
         "citation": "Buchner JA, Peeken JC, Etzel L, et al. Identifying core MRI sequences for reliable automatic brain metastasis segmentation. Radiotherapy and Oncology. 2023;188:109901. doi:10.1016/j.radonc.2023.109901\n\nBuchner JA, Kofler F, Etzel L, et al. Development and external validation of an MRI-based neural network for brain metastasis segmentation in the AURORA multicenter study. Radiotherapy and Oncology. 2023;178:109425. doi:10.1016/j.radonc.2022.11.014",
-        "description": "AURORA segments brain metastases from multi-modal MR images using pretrained deep learning models. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Example"
+        "description": "AURORA segments brain metastases from multi-modal MR images using pretrained deep learning models. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "brainles-preprocessing": {
         "apps": {
@@ -1276,7 +1276,7 @@
             "structural imaging"
         ],
         "citation": "Kofler F, Rosier M, Astaraki M, et al. BrainLesion Suite: a flexible and user-friendly framework for modular brain lesion image analysis. arXiv. 2025. doi:10.48550/arXiv.2507.09036",
-        "description": "brainles-preprocessing provides a preprocessing pipeline for brain MRI: co-registration, atlas alignment, skull-stripping, defacing and intensity normalization. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Commands"
+        "description": "brainles-preprocessing provides a preprocessing pipeline for brain MRI: co-registration, atlas alignment, skull-stripping, defacing and intensity normalization. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "brainles-preprocessing_arm64": {
         "apps": {
@@ -1291,7 +1291,7 @@
             "structural imaging"
         ],
         "citation": "Kofler F, Rosier M, Astaraki M, et al. BrainLesion Suite: a flexible and user-friendly framework for modular brain lesion image analysis. arXiv. 2025. doi:10.48550/arXiv.2507.09036",
-        "description": "brainles-preprocessing provides a preprocessing pipeline for brain MRI: co-registration, atlas alignment, skull-stripping, defacing and intensity normalization. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Commands"
+        "description": "brainles-preprocessing provides a preprocessing pipeline for brain MRI: co-registration, atlas alignment, skull-stripping, defacing and intensity normalization. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "brainlesion": {
         "apps": {
@@ -1394,7 +1394,8 @@
             "image registration",
             "structural imaging"
         ],
-        "citation": "Bianciardi M, Toschi N, Edlow BL, et al. Toward an In Vivo Neuroimaging Template of Human Brainstem Nuclei of the Ascending Arousal, Autonomic, and Motor Systems. Brain Connect. 2015;5(10):597-607. doi:10.1089/brain.2015.0347\n\nBianciardi M, Strong C, Toschi N, et al. A probabilistic template of human mesopontine tegmental nuclei from in vivo 7 T MRI. NeuroImage. 2018;170:222-230. doi:10.1016/j.neuroimage.2017.04.070\n\nGarc\u00eda-Gomar MG, Strong C, Toschi N, et al. In vivo Probabilistic Structural Atlas of the Inferior and Superior Colliculi, Medial and Lateral Geniculate Nuclei and Superior Olivary Complex in Humans Based on 7 Tesla MRI. Front Neurosci. 2019;13:764. doi:10.3389/fnins.2019.00764"
+        "citation": "Bianciardi M, Toschi N, Edlow BL, et al. Toward an In Vivo Neuroimaging Template of Human Brainstem Nuclei of the Ascending Arousal, Autonomic, and Motor Systems. Brain Connect. 2015;5(10):597-607. doi:10.1089/brain.2015.0347\n\nBianciardi M, Strong C, Toschi N, et al. A probabilistic template of human mesopontine tegmental nuclei from in vivo 7 T MRI. NeuroImage. 2018;170:222-230. doi:10.1016/j.neuroimage.2017.04.070\n\nGarc\u00eda-Gomar MG, Strong C, Toschi N, et al. In vivo Probabilistic Structural Atlas of the Inferior and Superior Colliculi, Medial and Lateral Geniculate Nuclei and Superior Olivary Complex in Humans Based on 7 Tesla MRI. Front Neurosci. 2019;13:764. doi:10.3389/fnins.2019.00764",
+        "description": "Provides ANTs and a NIfTI inspection launcher for a user-supplied Brainstem Navigator v1.0 atlas (atlas files are not redistributed and must be downloaded separately under the official agreement)."
     },
     "brainstorm": {
         "apps": {
@@ -1523,7 +1524,7 @@
             "workflows"
         ],
         "citation": "Kofler F, Rosier M, Astaraki M, et al. BraTS orchestrator: Democratizing and Disseminating state-of-the-art brain tumor image analysis. arXiv. 2025. doi:10.48550/arXiv.2506.13807",
-        "description": "BraTS gives a single interface over the winning algorithms from the BraTS challenges: adult and paediatric glioma, meningioma, brain metastasis and sub-Saharan Africa segmentation, plus inpainting and missing-MRI synthesis. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Read this first: no algorithms are bundled This container is an orchestrator. It contains no model and no weights. Each of the 66 algorithms is a separate container published by its authors, between roughly 4 GB and over 30 GB compressed -- and the cached sandbox is larger still: a 4 GB pull unpacks to about 8 GB on disk, a 9 GB pull to about 14 GB. You pull the ones you want, once. ### GPU or CPU? Most algorithms need a GPU: only 16 of the 66 are CPU-compatible, and 7 of the 8 task defaults are GPU-only, so on a CPU node `brats -t <task>` without `-a` fails for every task except `africa`. The `adult-glioma-pre`, `pediatric` and `goat` tasks have no CPU-compatible algorithm at all. `brats-algorithms` marks each algorithm `CPU-OK` or `GPU-only`, and `brats-algorithms --cpu-only` lists just the ones a CPU node can run; pick one with `-a`. Incompatibility is also detected before anything is downloaded. CPU runtimes differ by more than two orders of magnitude between algorithms, from about a minute to several hours per subject. `brats-algorithms` shows the estimate where upstream records one; size Slurm walltimes accordingly. **Step 1 -- point the cache at persistent storage.** The cache lives under `$TMPDIR` inside the container; anything in `/tmp` is lost with the session. The module wrapper runs this container with `--cleanenv`, which strips a plain `TMPDIR` export, so use the prefixed form, which survives it:"
+        "description": "BraTS gives a single interface over the winning algorithms from the BraTS challenges: adult and paediatric glioma, meningioma, brain metastasis and sub-Saharan Africa segmentation, plus inpainting and missing-MRI synthesis. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "brkraw": {
         "apps": {
@@ -1787,7 +1788,8 @@
         "categories": [
             "image segmentation",
             "structural imaging"
-        ]
+        ],
+        "description": "CHIMERA combines atlases into custom brain parcellations (connectomicslab's brain-parcellation tool, distinct from UCSF Chimera). Includes clabtoolkit, ANTs, FSL, and FreeSurfer with bundled atlas and configuration assets."
     },
     "civet": {
         "apps": {
@@ -1971,7 +1973,7 @@
             "shape analysis",
             "visualization"
         ],
-        "description": "CloudCompare is a 3D point-cloud and triangular mesh processing suite supporting ICP registration, cloud-to-mesh distance mapping, and headless batch operations (`-SILENT`) for longitudinal 3D total-body photography (3D-TBP) and 3D wound surface tracking. ### Included Tools"
+        "description": "CloudCompare is a 3D point-cloud and triangular mesh processing suite supporting ICP registration, cloud-to-mesh distance mapping, and headless batch operations (`-SILENT`) for longitudinal 3D total-body photography (3D-TBP) and 3D wound surface tracking."
     },
     "cloudcompare_arm64": {
         "apps": {
@@ -1992,7 +1994,7 @@
             "shape analysis",
             "visualization"
         ],
-        "description": "CloudCompare is a 3D point-cloud and triangular mesh processing suite supporting ICP registration, cloud-to-mesh distance mapping, and headless batch operations (`-SILENT`) for longitudinal 3D total-body photography (3D-TBP) and 3D wound surface tracking. ### Included Tools"
+        "description": "CloudCompare is a 3D point-cloud and triangular mesh processing suite supporting ICP registration, cloud-to-mesh distance mapping, and headless batch operations (`-SILENT`) for longitudinal 3D total-body photography (3D-TBP) and 3D wound surface tracking."
     },
     "cmtk": {
         "apps": {
@@ -2059,7 +2061,7 @@
             "image reconstruction",
             "shape analysis"
         ],
-        "description": "COLMAP is a general-purpose Structure-from-Motion (SfM) and Multi-View Stereo (MVS) photogrammetry pipeline \u2014 useful for reconstructing 3D wound, scar, and body surface geometry from overlapping clinical photographs. ### Included Tool"
+        "description": "COLMAP is a general-purpose Structure-from-Motion (SfM) and Multi-View Stereo (MVS) photogrammetry pipeline \u2014 useful for reconstructing 3D wound, scar, and body surface geometry from overlapping clinical photographs."
     },
     "colmap_arm64": {
         "apps": {
@@ -2079,7 +2081,7 @@
             "image reconstruction",
             "shape analysis"
         ],
-        "description": "COLMAP is a general-purpose Structure-from-Motion (SfM) and Multi-View Stereo (MVS) photogrammetry pipeline \u2014 useful for reconstructing 3D wound, scar, and body surface geometry from overlapping clinical photographs. ### Included Tool"
+        "description": "COLMAP is a general-purpose Structure-from-Motion (SfM) and Multi-View Stereo (MVS) photogrammetry pipeline \u2014 useful for reconstructing 3D wound, scar, and body surface geometry from overlapping clinical photographs."
     },
     "colour-science": {
         "apps": {
@@ -2094,7 +2096,7 @@
             "quality control",
             "quantitative imaging"
         ],
-        "description": "Provides `colour-science` (0.4.7) and `colour-checker-detection` (0.2.3) using the classical BSD-3-Clause segmentation detector (backed by Ubuntu's system `python3-opencv` package and excluding the optional AGPL Ultralytics extra), together with the `colour-derm` CLI for dermatology colorimetry, CIELAB/ITA skin-tone quantification, and ColorChecker reference chart detection. ### Included CLI Tool"
+        "description": "Provides `colour-science` (0.4.7) and `colour-checker-detection` (0.2.3) using the classical BSD-3-Clause segmentation detector (backed by Ubuntu's system `python3-opencv` package and excluding the optional AGPL Ultralytics extra), together with the `colour-derm` CLI for dermatology colorimetry, CIELAB/ITA skin-tone quantification, and ColorChecker reference chart detection."
     },
     "colour-science_arm64": {
         "apps": {
@@ -2109,7 +2111,7 @@
             "quality control",
             "quantitative imaging"
         ],
-        "description": "Provides `colour-science` (0.4.7) and `colour-checker-detection` (0.2.3) using the classical BSD-3-Clause segmentation detector (backed by Ubuntu's system `python3-opencv` package and excluding the optional AGPL Ultralytics extra), together with the `colour-derm` CLI for dermatology colorimetry, CIELAB/ITA skin-tone quantification, and ColorChecker reference chart detection. ### Included CLI Tool"
+        "description": "Provides `colour-science` (0.4.7) and `colour-checker-detection` (0.2.3) using the classical BSD-3-Clause segmentation detector (backed by Ubuntu's system `python3-opencv` package and excluding the optional AGPL Ultralytics extra), together with the `colour-derm` CLI for dermatology colorimetry, CIELAB/ITA skin-tone quantification, and ColorChecker reference chart detection."
     },
     "condaenvs": {
         "apps": {
@@ -2260,7 +2262,8 @@
         "categories": [
             "cryo EM"
         ],
-        "citation": "Punjani, A., Rubinstein, J. L., Fleet, D. J., Brubaker, M. A.\ncryoSPARC: algorithms for rapid unsupervised cryo-EM structure determination.\nNat Methods 14, 290-296 (2017). https://doi.org/10.1038/nmeth.4169"
+        "citation": "Punjani, A., Rubinstein, J. L., Fleet, D. J., Brubaker, M. A.\ncryoSPARC: algorithms for rapid unsupervised cryo-EM structure determination.\nNat Methods 14, 290-296 (2017). https://doi.org/10.1038/nmeth.4169",
+        "description": "CryoSPARC (Structura Biotechnology) is a GPU-accelerated platform for single-particle cryo-EM: motion and CTF correction, particle picking, 2D classification, ab-initio reconstruction and refinement, run through a browser-based interface. https://cryosparc.com **This container does not include CryoSPARC.** CryoSPARC needs a licence ID (free for non-profit academic research, commercial licence otherwise), and its licence forbids redistributing the software. The container provides the Ubuntu 24.04 runtime and tools that CryoSPARC's installer and services need, plus the `cryosparc` launcher. The launcher downloads CryoSPARC with your own licence ID into a directory you can write to and runs it from there. The container version 1.0.0 is the launcher version, not a CryoSPARC version. You choose the CryoSPARC release at install time; the default is the latest release."
     },
     "ctffind": {
         "apps": {
@@ -2302,7 +2305,7 @@
             "image segmentation"
         ],
         "citation": "Santini F, Wasserthal J, Agosti A, et al. Deep Anatomical Federated Network (Dafne): an open client/server framework for the continuous collaborative improvement of deep-learning-based medical image segmentation. 2023 doi: 10.48550/arXiv.2302.06352.",
-        "description": "Dafne is a program for the segmentation of medical images, specifically MR images, that includes advanced deep learning models for an automatic segmentation. The user has the option of refining the automated results, and the software will learn from the improvements and modify its internal models accordingly. In order to continuously improve the performance, the deep learning modules are stored in a central server location. Dafne uses incremental learning and federated learning to continuously adapt the models to the need of our users. This means that when you perform a segmentation, initially it will not be perfect. You will then have the chance to refine it. When you are satisfied with your dataset, you will export your ROI masks (see below). During this export procedure, the software automatically learns from your refined segmentation and sends the updated model back to our servers. This is why the export procedure takes some time. We will automatically integrate your updated model with the models of our other users, so you will always receive the most accurate predictor. You can also manually perform the incremental learning from the Tools menu (see below)"
+        "description": "Dafne is a program for the segmentation of medical images, specifically MR images, that includes advanced deep learning models for an automatic segmentation. The user has the option of refining the automated results, and the software will learn from the improvements and modify its internal models accordingly. In order to continuously improve the performance, the deep learning modules are stored in a central server location."
     },
     "dafne_arm64": {
         "apps": {
@@ -2326,7 +2329,7 @@
             "image segmentation"
         ],
         "citation": "Santini F, Wasserthal J, Agosti A, et al. Deep Anatomical Federated Network (Dafne): an open client/server framework for the continuous collaborative improvement of deep-learning-based medical image segmentation. 2023 doi: 10.48550/arXiv.2302.06352.",
-        "description": "Dafne is a program for the segmentation of medical images, specifically MR images, that includes advanced deep learning models for an automatic segmentation. The user has the option of refining the automated results, and the software will learn from the improvements and modify its internal models accordingly. In order to continuously improve the performance, the deep learning modules are stored in a central server location. Dafne uses incremental learning and federated learning to continuously adapt the models to the need of our users. This means that when you perform a segmentation, initially it will not be perfect. You will then have the chance to refine it. When you are satisfied with your dataset, you will export your ROI masks (see below). During this export procedure, the software automatically learns from your refined segmentation and sends the updated model back to our servers. This is why the export procedure takes some time. We will automatically integrate your updated model with the models of our other users, so you will always receive the most accurate predictor. You can also manually perform the incremental learning from the Tools menu (see below)"
+        "description": "Dafne is a program for the segmentation of medical images, specifically MR images, that includes advanced deep learning models for an automatic segmentation. The user has the option of refining the automated results, and the software will learn from the improvements and modify its internal models accordingly. In order to continuously improve the performance, the deep learning modules are stored in a central server location."
     },
     "darktable": {
         "apps": {
@@ -2345,7 +2348,7 @@
             "optical imaging",
             "visualization"
         ],
-        "description": "darktable is an open-source photography workflow application and non-destructive RAW developer \u2014 suited for calibrated RAW DSLR clinical photography, dermoscopy macro shots, and reproducible ICC-profiled batch export via `darktable-cli`. ### Included Tools"
+        "description": "darktable is an open-source photography workflow application and non-destructive RAW developer \u2014 suited for calibrated RAW DSLR clinical photography, dermoscopy macro shots, and reproducible ICC-profiled batch export via `darktable-cli`."
     },
     "darktable_arm64": {
         "apps": {
@@ -2364,7 +2367,7 @@
             "optical imaging",
             "visualization"
         ],
-        "description": "darktable is an open-source photography workflow application and non-destructive RAW developer \u2014 suited for calibrated RAW DSLR clinical photography, dermoscopy macro shots, and reproducible ICC-profiled batch export via `darktable-cli`. ### Included Tools"
+        "description": "darktable is an open-source photography workflow application and non-destructive RAW developer \u2014 suited for calibrated RAW DSLR clinical photography, dermoscopy macro shots, and reproducible ICC-profiled batch export via `darktable-cli`."
     },
     "datalad": {
         "apps": {
@@ -2577,7 +2580,7 @@
             "quality control"
         ],
         "citation": "Kofler F, Ezhov I, Fidon L, et al. Deep Quality Estimation: Creating Surrogate Models for Human Quality Ratings. arXiv. 2022. doi:10.48550/arXiv.2205.10355",
-        "description": "Deep Quality Estimation rates BraTS glioma segmentation quality on a one to six star scale. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Example"
+        "description": "Deep Quality Estimation rates BraTS glioma segmentation quality on a one to six star scale. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "deep-quality-estimation_arm64": {
         "apps": {
@@ -2593,7 +2596,7 @@
             "quality control"
         ],
         "citation": "Kofler F, Ezhov I, Fidon L, et al. Deep Quality Estimation: Creating Surrogate Models for Human Quality Ratings. arXiv. 2022. doi:10.48550/arXiv.2205.10355",
-        "description": "Deep Quality Estimation rates BraTS glioma segmentation quality on a one to six star scale. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Example"
+        "description": "Deep Quality Estimation rates BraTS glioma segmentation quality on a one to six star scale. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "deepcombat": {
         "apps": {
@@ -2855,7 +2858,7 @@
             "optical imaging",
             "quality control"
         ],
-        "description": "`dicom-validator` (0.9.1) validates DICOM files against DICOM PS3.3/PS3.4/PS3.6 standard IOD definitions \u2014 including Supplement 221 Dermoscopic Photography (`1.2.840.10008.5.1.4.1.1.77.1.7`) and Supplement 145 VL Whole Slide Microscopy (`1.2.840.10008.5.1.4.1.1.77.1.6`). This container also includes `highdicom` (0.29.1) for DICOM segmentation, structured reporting (SR), and microscopy/clinical annotation workflows (note: `highdicom` does not provide dedicated image constructors for the Dermoscopic Photography or WSI image IODs). ### Included CLI Tools"
+        "description": "`dicom-validator` (0.9.1) validates DICOM files against DICOM PS3.3/PS3.4/PS3.6 standard IOD definitions \u2014 including Supplement 221 Dermoscopic Photography (`1.2.840.10008.5.1.4.1.1.77.1.7`) and Supplement 145 VL Whole Slide Microscopy (`1.2.840.10008.5.1.4.1.1.77.1.6`). This container also includes `highdicom` (0.29.1) for DICOM segmentation, structured reporting (SR), and microscopy/clinical annotation workflows (note: `highdicom` does not provide dedicated image constructors for the Dermoscopic Photography or WSI image IODs)."
     },
     "dicom-validator_arm64": {
         "apps": {
@@ -2875,7 +2878,7 @@
             "optical imaging",
             "quality control"
         ],
-        "description": "`dicom-validator` (0.9.1) validates DICOM files against DICOM PS3.3/PS3.4/PS3.6 standard IOD definitions \u2014 including Supplement 221 Dermoscopic Photography (`1.2.840.10008.5.1.4.1.1.77.1.7`) and Supplement 145 VL Whole Slide Microscopy (`1.2.840.10008.5.1.4.1.1.77.1.6`). This container also includes `highdicom` (0.29.1) for DICOM segmentation, structured reporting (SR), and microscopy/clinical annotation workflows (note: `highdicom` does not provide dedicated image constructors for the Dermoscopic Photography or WSI image IODs). ### Included CLI Tools"
+        "description": "`dicom-validator` (0.9.1) validates DICOM files against DICOM PS3.3/PS3.4/PS3.6 standard IOD definitions \u2014 including Supplement 221 Dermoscopic Photography (`1.2.840.10008.5.1.4.1.1.77.1.7`) and Supplement 145 VL Whole Slide Microscopy (`1.2.840.10008.5.1.4.1.1.77.1.6`). This container also includes `highdicom` (0.29.1) for DICOM segmentation, structured reporting (SR), and microscopy/clinical annotation workflows (note: `highdicom` does not provide dedicated image constructors for the Dermoscopic Photography or WSI image IODs)."
     },
     "dicompare": {
         "apps": {
@@ -3107,7 +3110,7 @@
             "image reconstruction",
             "image registration"
         ],
-        "description": "OpenRecon image-to-image DWI preprocessing application and standalone NIfTI CLI. Dynamically detects magnitude-only vs magnitude+phase incoming DWI data: runs magnitude MP-PCA denoising (`dwidenoise`) when only magnitude series arrive, and automatically switches to complex MP-PCA denoising (`mrcalc -polar` -> `dwidenoise` -> `mrcalc -abs`) when complete matching phase series arrive. Subsequent stages run Gibbs unringing (`mrdegibbs`), susceptibility correction (`topup` with `b02b0_1.cnf`), eddy-current and motion correction (`eddy_cpu` + `eddy_quad`), ANTs N4 bias-field correction (`dwibiascorrect ants`), brain masking, DTI fitting (`fa`, `md`, `dec`, `meanb0`), and SSST-CSD estimation (`dwi2response tax`, `dwi2fod csd`). OpenRecon configuration: `dwipreproc` (port 9002, image-to-image, CPU-only, research use only). Workflow credited to Sjoerd Vos. See `recipes/dwipreproc/OpenReconREADME.md` for scanner options, output series contracts, minimal FSL lock maintenance, and licensing notices."
+        "description": "OpenRecon image-to-image DWI preprocessing application and standalone NIfTI CLI. Dynamically detects magnitude-only vs magnitude+phase incoming DWI data: runs magnitude MP-PCA denoising (`dwidenoise`) when only magnitude series arrive, and automatically switches to complex MP-PCA denoising (`mrcalc -polar` -> `dwidenoise` -> `mrcalc -abs`) when complete matching phase series arrive."
     },
     "eeglab": {
         "apps": {
@@ -3300,7 +3303,8 @@
         "categories": [
             "image reconstruction",
             "phase processing"
-        ]
+        ],
+        "description": "3D EPI post-processing from the NeuroContainers QSMxT 10.0.0 image. Motion correct, phase match, and complex average repeated single-echo magnitude and phase volumes. Optional ANTs NLM denoising is off by default. OpenRecon config `ep3d` returns corrected magnitude and wrapped phase in two series per selected input pair. It preserves the first repetition's geometry and phase reference. It does not run QSM reconstruction or return originals. The QSMxT tools and models remain installed in the inherited image."
     },
     "epirecon": {
         "apps": {
@@ -3360,7 +3364,7 @@
             "molecular imaging"
         ],
         "citation": "Levitas, Daniel, et al. \"ezBIDS: Guided standardization of neuroimaging data\ninteroperable with major data archives and platforms.\" Nature Scientific Data\n13, no. 130 (2024).",
-        "description": "ezBIDS is a secure, web-based tool for converting neuroimaging data to the Brain Imaging Data Structure (BIDS) format. This container includes the full ezBIDS web application with support for: - MRI data conversion (DICOM to BIDS) - PET imaging support (via pypet2bids) - MEG data support (via MNE-BIDS) - Automatic defacing options - BIDS validation ### Quick Start (Neurodesk) After loading the module, simply run:"
+        "description": "ezBIDS is a secure, web-based tool for converting neuroimaging data to the Brain Imaging Data Structure (BIDS) format. This container includes the full ezBIDS web application with support for: - MRI data conversion (DICOM to BIDS) - PET imaging support (via pypet2bids) - MEG data support (via MNE-BIDS) - Automatic defacing options - BIDS validation"
     },
     "fastcsr": {
         "apps": {
@@ -3403,7 +3407,7 @@
             "structural imaging"
         ],
         "citation": "Henschel L, Conjeti S, Estrada S, Diers K, Fischl B, Reuter M. FastSurfer - A fast and accurate deep learning based neuroimaging pipeline. NeuroImage 219 (2020), 117012. https://doi.org/10.1016/j.neuroimage.2020.117012\u2060\n\nHenschel L, K\u00fcgler D, Reuter M. FastSurferVINN: Building resolution-independence into deep learning segmentation methods - A solution for HighRes brain MRI. NeuroImage 251 (2022), 118933. https://doi.org/10.1016/j.neuroimage.2022.118933\u2060\n\nFaber J*, Kuegler D*, Bahrami E*, et al. (*co-first). CerebNet: A fast and reliable deep-learning pipeline for detailed cerebellum sub-segmentation. NeuroImage 264 (2022), 119703. https://doi.org/10.1016/j.neuroimage.2022.119703\u2060\n\nEstrada S, K\u00fcgler D, Bahrami E, et al. FastSurfer-HypVINN: Automated sub-segmentation of the hypothalamus and adjacent structures on high-resolutional brain MRI. Imaging Neuroscience (2023), 1:1-32. https://doi.org/10.1162/imag_a_00034\u2060\n\nReuter M, Schmansky NJ, Rosas HD, Fischl B. Within-subject template estimation for unbiased longitudinal image analysis, NeuroImage 61:4 (2012). https://doi.org/10.1016/j.neuroimage.2012.02.084",
-        "description": "FastSurfer provides a fully compatible FreeSurfer alternative for volumetric analysis (within minutes) and surface-based thickness analysis (within only around 1h run time). FastSurfer is transitioning to sub-millimeter resolution support throughout the pipeline.\n\nThe FastSurfer pipeline consists of two main parts for segmentation and surface reconstruction.\n\nthe segmentation sub-pipeline (seg) employs advanced deep learning networks for fast, accurate segmentation and volumetric calculation of the whole brain and selected substructures.\n\nthe surface sub-pipeline (recon-surf) reconstructs cortical surfaces, maps cortical labels and performs a traditional point-wise and ROI thickness analysis.\n\nFastSurfer also has a dedicated pipeline to quantify longitudinal changes in T1-weighted MRI. FastSurfer\u2019s longitudinal pipeline outperforms independent (cross-sectional) processing of individual MRIs across time in both FastSurfer and FreeSurfer, as well as even the longitudinal pipeline in FreeSurfer."
+        "description": "FastSurfer provides a fast, FreeSurfer-compatible neuroimaging pipeline for deep-learning whole-brain volumetric segmentation (seg), cortical surface reconstruction and thickness analysis (recon-surf), and longitudinal T1w MRI processing."
     },
     "fatsegnet": {
         "apps": {
@@ -3723,7 +3727,7 @@
             "image reconstruction"
         ],
         "citation": "Huber, L., Stirnberg, R., Morgan, A.T., Feinberg, D.A., Ehses, P., Knudsen, L., Gulban, O.F., Koiso, K., Gephart, I., Swegle, S., Wardle, S.G., Persichetti, A.S., Beckett, A.J.S., St\u00f6cker, T., Boulant, N., Poser, B.A., Bandettini, P.A. (2025). Short-term gradient imperfections in high-resolution EPI lead to Fuzzy Ripple artifacts. Magnetic Resonance in Medicine. https://doi.org/10.1002/mrm.30489",
-        "description": "OpenRecon image-to-image Fuzzy Ripple correction for dual-polarity (3D-)EPI BOLD time series, using `LN2_FRISGO -tshift` from LayNii 2.10.0. The OpenRecon module collects every reconstructed image of the run, arranges them by slice position and repetition into a 4D NIfTI, runs `LN2_FRISGO -input timeseries.nii -tshift` and returns: - the original time series on `image_series_index = 100` (`sendoriginal`) - the FRISGO-corrected time series `<source>-frisgo` on `image_series_index = 101` (`sendfrisgo`) Both outputs keep the source 2D geometry, slice and repetition counters with `Keep_image_geometry = 1`. Corrected values are rounded to the source pixel type, so negative values clip to 0 for unsigned scanner images. The GUI selects Spline (default), Simple, Low-pass or Run-wise. Spline requires 4 repetitions; other modes require 2. Low-pass also requires at least 100 spatial voxels. Its Gaussian window defaults to 40 TRs and accepts 0.1 to 1000000 TRs, including fractional values. The window applies only to Low-pass. Invalid selections skip correction and preserve requested originals. Nondefault corrected series identify the algorithm in their suffix and processing history. Incomplete runs, repetition gaps and duplicate nonconstant counters skip correction for that source group while preserving requested originals. Echo, phase, set and average counters define independent time series. Long outputs split into new series before the 16-bit image index overflows. Simulate the OpenRecon round trip with a 4D NIfTI:"
+        "description": "OpenRecon image-to-image Fuzzy Ripple correction for dual-polarity (3D-)EPI BOLD time series using LayNii LN2_FRISGO (-tshift)."
     },
     "frisgokspace": {
         "apps": {
@@ -3864,7 +3868,7 @@
             "structural imaging"
         ],
         "citation": "To quote the relevant references for FSL tools you should look in the individual tools' manual pages, and also please reference one or more of the FSL overview papers:\n\n1. M.W. Woolrich, S. Jbabdi, B. Patenaude, M. Chappell, S. Makni, T. Behrens, C. Beckmann, M. Jenkinson, S.M. Smith. Bayesian analysis of neuroimaging data in FSL. NeuroImage, 45:S173-86, 2009\n\n2. S.M. Smith, M. Jenkinson, M.W. Woolrich, C.F. Beckmann, T.E.J. Behrens, H. Johansen-Berg, P.R. Bannister, M. De Luca, I. Drobnjak, D.E. Flitney, R. Niazy, J. Saunders, J. Vickers, Y. Zhang, N. De Stefano, J.M. Brady, and P.M. Matthews. Advances in functional and structural MR image analysis and implementation as FSL. NeuroImage, 23(S1):208-19, 2004\n\n3. M. Jenkinson, C.F. Beckmann, T.E. Behrens, M.W. Woolrich, S.M. Smith. FSL. NeuroImage, 62:782-90, 2012",
-        "description": "FSL is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data. Most of the tools can be run both from the command line and as GUIs (\"point-and-click\" graphical user interfaces). To quote the relevant references for FSL tools you should look in the individual tools' manual pages, and also please reference one or more of the FSL overview papers: 1. M.W. Woolrich, S. Jbabdi, B. Patenaude, M. Chappell, S. Makni, T. Behrens, C. Beckmann, M. Jenkinson, S.M. Smith. Bayesian analysis of neuroimaging data in FSL. NeuroImage, 45:S173-86, 2009 2. S.M. Smith, M. Jenkinson, M.W. Woolrich, C.F. Beckmann, T.E.J. Behrens, H. Johansen-Berg, P.R. Bannister, M. De Luca, I. Drobnjak, D.E. Flitney, R. Niazy, J. Saunders, J. Vickers, Y. Zhang, N. De Stefano, J.M. Brady, and P.M. Matthews. Advances in functional and structural MR image analysis and implementation as FSL. NeuroImage, 23(S1):208-19, 2004 3. M. Jenkinson, C.F. Beckmann, T.E. Behrens, M.W. Woolrich, S.M. Smith. FSL. NeuroImage, 62:782-90, 2012"
+        "description": "FSL is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data. Most of the tools can be run both from the command line and as graphical user interfaces."
     },
     "fsl_arm64": {
         "apps": {
@@ -3898,7 +3902,7 @@
             "structural imaging"
         ],
         "citation": "To quote the relevant references for FSL tools you should look in the individual tools' manual pages, and also please reference one or more of the FSL overview papers:\n\n1. M.W. Woolrich, S. Jbabdi, B. Patenaude, M. Chappell, S. Makni, T. Behrens, C. Beckmann, M. Jenkinson, S.M. Smith. Bayesian analysis of neuroimaging data in FSL. NeuroImage, 45:S173-86, 2009\n\n2. S.M. Smith, M. Jenkinson, M.W. Woolrich, C.F. Beckmann, T.E.J. Behrens, H. Johansen-Berg, P.R. Bannister, M. De Luca, I. Drobnjak, D.E. Flitney, R. Niazy, J. Saunders, J. Vickers, Y. Zhang, N. De Stefano, J.M. Brady, and P.M. Matthews. Advances in functional and structural MR image analysis and implementation as FSL. NeuroImage, 23(S1):208-19, 2004\n\n3. M. Jenkinson, C.F. Beckmann, T.E. Behrens, M.W. Woolrich, S.M. Smith. FSL. NeuroImage, 62:782-90, 2012",
-        "description": "FSL is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data. Most of the tools can be run both from the command line and as GUIs (\"point-and-click\" graphical user interfaces). To quote the relevant references for FSL tools you should look in the individual tools' manual pages, and also please reference one or more of the FSL overview papers: 1. M.W. Woolrich, S. Jbabdi, B. Patenaude, M. Chappell, S. Makni, T. Behrens, C. Beckmann, M. Jenkinson, S.M. Smith. Bayesian analysis of neuroimaging data in FSL. NeuroImage, 45:S173-86, 2009 2. S.M. Smith, M. Jenkinson, M.W. Woolrich, C.F. Beckmann, T.E.J. Behrens, H. Johansen-Berg, P.R. Bannister, M. De Luca, I. Drobnjak, D.E. Flitney, R. Niazy, J. Saunders, J. Vickers, Y. Zhang, N. De Stefano, J.M. Brady, and P.M. Matthews. Advances in functional and structural MR image analysis and implementation as FSL. NeuroImage, 23(S1):208-19, 2004 3. M. Jenkinson, C.F. Beckmann, T.E. Behrens, M.W. Woolrich, S.M. Smith. FSL. NeuroImage, 62:782-90, 2012"
+        "description": "FSL is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data. Most of the tools can be run both from the command line and as graphical user interfaces."
     },
     "fsqc": {
         "apps": {
@@ -4092,7 +4096,7 @@
             "structural imaging"
         ],
         "citation": "Canisius J, Buchner J, Rosier M, et al. GlioMODA: Robust Glioma Segmentation in Clinical Routine. medRxiv. 2025. doi:10.1101/2025.11.12.25339968\n\nKofler F, Rosier M, Astaraki M, et al. BrainLesion Suite: A Flexible and User-Friendly Framework for Modular Brain Lesion Image Analysis. arXiv. 2025. doi:10.48550/arXiv.2507.09036",
-        "description": "GlioMODA segments gliomas from multi-modal brain MRI across several sequence combinations. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Input requirements Inputs must be skull-stripped, co-registered and resampled to the BraTS/SRI24 atlas grid: **exactly 240x240x155 at 1 mm**. Anything else is rejected. Use brainles-preprocessing, which bundles the SRI24 template, to get there. ### Output One NIfTI with BraTS 2023 labels, on the same grid and affine as the input:"
+        "description": "GlioMODA segments gliomas from multi-modal brain MRI across several sequence combinations. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "gliomoda_arm64": {
         "apps": {
@@ -4108,7 +4112,7 @@
             "structural imaging"
         ],
         "citation": "Canisius J, Buchner J, Rosier M, et al. GlioMODA: Robust Glioma Segmentation in Clinical Routine. medRxiv. 2025. doi:10.1101/2025.11.12.25339968\n\nKofler F, Rosier M, Astaraki M, et al. BrainLesion Suite: A Flexible and User-Friendly Framework for Modular Brain Lesion Image Analysis. arXiv. 2025. doi:10.48550/arXiv.2507.09036",
-        "description": "GlioMODA segments gliomas from multi-modal brain MRI across several sequence combinations. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Input requirements Inputs must be skull-stripped, co-registered and resampled to the BraTS/SRI24 atlas grid: **exactly 240x240x155 at 1 mm**. Anything else is rejected. Use brainles-preprocessing, which bundles the SRI24 template, to get there. ### Output One NIfTI with BraTS 2023 labels, on the same grid and affine as the input:"
+        "description": "GlioMODA segments gliomas from multi-modal brain MRI across several sequence combinations. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "glmsingle": {
         "apps": {
@@ -4423,7 +4427,7 @@
             "optical imaging",
             "quality control"
         ],
-        "description": "HistoQC (commit `37c3afa3cdffda1e182e99a234e740016034897c`) is an open-source quality control pipeline for digital pathology whole-slide images (WSIs), detecting tissue area, pen markings, out-of-focus blur, air bubbles, and staining outliers. ### Included CLI Tools"
+        "description": "HistoQC (commit `37c3afa3cdffda1e182e99a234e740016034897c`) is an open-source quality control pipeline for digital pathology whole-slide images (WSIs), detecting tissue area, pen markings, out-of-focus blur, air bubbles, and staining outliers."
     },
     "histoqc_arm64": {
         "apps": {
@@ -4438,7 +4442,7 @@
             "optical imaging",
             "quality control"
         ],
-        "description": "HistoQC (commit `37c3afa3cdffda1e182e99a234e740016034897c`) is an open-source quality control pipeline for digital pathology whole-slide images (WSIs), detecting tissue area, pen markings, out-of-focus blur, air bubbles, and staining outliers. ### Included CLI Tools"
+        "description": "HistoQC (commit `37c3afa3cdffda1e182e99a234e740016034897c`) is an open-source quality control pipeline for digital pathology whole-slide images (WSIs), detecting tissue area, pen markings, out-of-focus blur, air bubbles, and staining outliers."
     },
     "hmri": {
         "apps": {
@@ -4540,7 +4544,7 @@
             "quantitative imaging",
             "spectroscopy"
         ],
-        "description": "HyperSpy is an open-source Python library for multi-dimensional spectroscopic and hyperspectral data analysis (decomposition, blind source separation, curve fitting, and HDF5/TIFF I/O via RosettaSciIO 0.16.0) \u2014 suited for Raman, reflectance, and fluorescence optical skin imaging. ### Included CLI Tool"
+        "description": "HyperSpy is an open-source Python library for multi-dimensional spectroscopic and hyperspectral data analysis (decomposition, blind source separation, curve fitting, and HDF5/TIFF I/O via RosettaSciIO 0.16.0) \u2014 suited for Raman, reflectance, and fluorescence optical skin imaging."
     },
     "hyperspy_arm64": {
         "apps": {
@@ -4560,7 +4564,7 @@
             "quantitative imaging",
             "spectroscopy"
         ],
-        "description": "HyperSpy is an open-source Python library for multi-dimensional spectroscopic and hyperspectral data analysis (decomposition, blind source separation, curve fitting, and HDF5/TIFF I/O via RosettaSciIO 0.16.0) \u2014 suited for Raman, reflectance, and fluorescence optical skin imaging. ### Included CLI Tool"
+        "description": "HyperSpy is an open-source Python library for multi-dimensional spectroscopic and hyperspectral data analysis (decomposition, blind source separation, curve fitting, and HDF5/TIFF I/O via RosettaSciIO 0.16.0) \u2014 suited for Raman, reflectance, and fluorescence optical skin imaging."
     },
     "icy": {
         "apps": {
@@ -4622,7 +4626,7 @@
             "image segmentation",
             "machine learning"
         ],
-        "description": "`InstanSeg` (`instanseg-torch`) is an Apache-2.0 embedding-based nuclei and cell instance segmentation toolkit supporting brightfield H&E dermatopathology and multichannel fluorescence microscopy. This container ships the official open-source CPU PyTorch (`2.15.0+cpu`) build on both `x86_64` and `aarch64` without proprietary CUDA wheels. ### Included CLI Tool"
+        "description": "`InstanSeg` (`instanseg-torch`) is an Apache-2.0 embedding-based nuclei and cell instance segmentation toolkit supporting brightfield H&E dermatopathology and multichannel fluorescence microscopy. This container ships the official open-source CPU PyTorch (`2.15.0+cpu`) build on both `x86_64` and `aarch64` without proprietary CUDA wheels."
     },
     "instanseg_arm64": {
         "apps": {
@@ -4637,7 +4641,7 @@
             "image segmentation",
             "machine learning"
         ],
-        "description": "`InstanSeg` (`instanseg-torch`) is an Apache-2.0 embedding-based nuclei and cell instance segmentation toolkit supporting brightfield H&E dermatopathology and multichannel fluorescence microscopy. This container ships the official open-source CPU PyTorch (`2.15.0+cpu`) build on both `x86_64` and `aarch64` without proprietary CUDA wheels. ### Included CLI Tool"
+        "description": "`InstanSeg` (`instanseg-torch`) is an Apache-2.0 embedding-based nuclei and cell instance segmentation toolkit supporting brightfield H&E dermatopathology and multichannel fluorescence microscopy. This container ships the official open-source CPU PyTorch (`2.15.0+cpu`) build on both `x86_64` and `aarch64` without proprietary CUDA wheels."
     },
     "irkernel": {
         "apps": {},
@@ -4660,7 +4664,7 @@
             "data organisation",
             "optical imaging"
         ],
-        "description": "`isic-cli` is the official International Skin Imaging Collaboration (ISIC) command-line interface for querying, downloading, uploading, and validating metadata for dermoscopy, clinical macro, and 3D total-body photography collections in the ISIC Archive. ### Included CLI Tool"
+        "description": "`isic-cli` is the official International Skin Imaging Collaboration (ISIC) command-line interface for querying, downloading, uploading, and validating metadata for dermoscopy, clinical macro, and 3D total-body photography collections in the ISIC Archive."
     },
     "isic-cli_arm64": {
         "apps": {
@@ -4679,7 +4683,7 @@
             "data organisation",
             "optical imaging"
         ],
-        "description": "`isic-cli` is the official International Skin Imaging Collaboration (ISIC) command-line interface for querying, downloading, uploading, and validating metadata for dermoscopy, clinical macro, and 3D total-body photography collections in the ISIC Archive. ### Included CLI Tool"
+        "description": "`isic-cli` is the official International Skin Imaging Collaboration (ISIC) command-line interface for querying, downloading, uploading, and validating metadata for dermoscopy, clinical macro, and 3D total-body photography collections in the ISIC Archive."
     },
     "itksnap": {
         "apps": {
@@ -5032,7 +5036,8 @@
             "image segmentation",
             "structural imaging"
         ],
-        "citation": "Radwan AM, Emsell L, Blommaert J, et al. Virtual brain grafting: Enabling whole brain parcellation in the presence of large lesions. NeuroImage. 2021;229:117731. doi:10.1016/j.neuroimage.2021.117731"
+        "citation": "Radwan AM, Emsell L, Blommaert J, et al. Virtual brain grafting: Enabling whole brain parcellation in the presence of large lesions. NeuroImage. 2021;229:117731. doi:10.1016/j.neuroimage.2021.117731",
+        "description": "KUL_VBG performs virtual brain grafting for brain MRI with large lesions, bundling its scripts, templates, atlases, and label tables alongside ANTs, FSL, MRtrix, and FreeSurfer."
     },
     "labelme": {
         "apps": {
@@ -5062,7 +5067,7 @@
             "optical imaging",
             "visualization"
         ],
-        "description": "Labelme is an open-source graphical image annotation tool for polygon, rectangle, circle, line, point, and mask labeling \u2014 well suited for offline dermoscopic lesion delineation, clinical macro photography, and chronic wound boundary annotation. This container ships code only (no pre-downloaded AI/SAM weights) and uses Ubuntu 26.04 system `PySide6` packages. ### Included GUI Tool"
+        "description": "Labelme is an open-source graphical image annotation tool for polygon, rectangle, circle, line, point, and mask labeling \u2014 well suited for offline dermoscopic lesion delineation, clinical macro photography, and chronic wound boundary annotation. This container ships code only (no pre-downloaded AI/SAM weights) and uses Ubuntu 26.04 system `PySide6` packages."
     },
     "labelme_arm64": {
         "apps": {
@@ -5092,7 +5097,7 @@
             "optical imaging",
             "visualization"
         ],
-        "description": "Labelme is an open-source graphical image annotation tool for polygon, rectangle, circle, line, point, and mask labeling \u2014 well suited for offline dermoscopic lesion delineation, clinical macro photography, and chronic wound boundary annotation. This container ships code only (no pre-downloaded AI/SAM weights) and uses Ubuntu 26.04 system `PySide6` packages. ### Included GUI Tool"
+        "description": "Labelme is an open-source graphical image annotation tool for polygon, rectangle, circle, line, point, and mask labeling \u2014 well suited for offline dermoscopic lesion delineation, clinical macro photography, and chronic wound boundary annotation. This container ships code only (no pre-downloaded AI/SAM weights) and uses Ubuntu 26.04 system `PySide6` packages."
     },
     "lashis": {
         "apps": {
@@ -5169,7 +5174,7 @@
             "machine learning",
             "optical imaging"
         ],
-        "description": "LazySlide (CPU-only PyTorch build, code-only without baked foundation-model checkpoints) provides whole-slide image (WSI) reading, tissue segmentation, tiling, and SpatialData/WSIData integration for computational dermatopathology. ### Included CLI & Python Environment"
+        "description": "LazySlide (CPU-only PyTorch build, code-only without baked foundation-model checkpoints) provides whole-slide image (WSI) reading, tissue segmentation, tiling, and SpatialData/WSIData integration for computational dermatopathology."
     },
     "lazyslide_arm64": {
         "apps": {
@@ -5190,7 +5195,7 @@
             "machine learning",
             "optical imaging"
         ],
-        "description": "LazySlide (CPU-only PyTorch build, code-only without baked foundation-model checkpoints) provides whole-slide image (WSI) reading, tissue segmentation, tiling, and SpatialData/WSIData integration for computational dermatopathology. ### Included CLI & Python Environment"
+        "description": "LazySlide (CPU-only PyTorch build, code-only without baked foundation-model checkpoints) provides whole-slide image (WSI) reading, tissue segmentation, tiling, and SpatialData/WSIData integration for computational dermatopathology."
     },
     "lcmodel": {
         "apps": {
@@ -5223,7 +5228,7 @@
             "structural imaging"
         ],
         "citation": "Please cite the original authors of the LQT package when using this container. Repository: https://github.com/jdwor/LQT",
-        "description": "LQT is an R implementation of the lesion quantification toolkit, based on the paper \u201cLesion Quantification Toolkit: A MATLAB software tool for estimating grey matter damage and white matter disconnections in patients with focal brain lesions\u201d by Griffis et al. The LQT is \u201ca publicly available software package for quantifying the structural impacts of focal brain lesions. It uses atlas-based approaches to estimate parcel-level grey matter lesion loads and multiple measures of white matter disconnection severity that include tract-level disconnection measures, voxel-wise disconnection maps, and parcel-wise disconnection matrices. The toolkit also estimates lesion-induced increases in the lengths of the shortest structural paths between parcel pairs, which provide information about changes in higher-order structural network topology.\u201d\n\nThe R package creates data structures necessary for applying the methods directly to MNI-registered lesion maps from either a single patient or a full study. The package then allows the user to create figures for visualization and summary, and to compile analysis-ready datasets for research."
+        "description": "R implementation of the Lesion Quantification Toolkit (LQT) for quantifying grey matter damage, white matter tract and parcel disconnection, and structural network topology changes from MNI-registered focal brain lesion maps."
     },
     "lesionquantificationtoolkit_arm64": {
         "apps": {
@@ -5237,7 +5242,7 @@
             "structural imaging"
         ],
         "citation": "Please cite the original authors of the LQT package when using this container. Repository: https://github.com/jdwor/LQT",
-        "description": "LQT is an R implementation of the lesion quantification toolkit, based on the paper \u201cLesion Quantification Toolkit: A MATLAB software tool for estimating grey matter damage and white matter disconnections in patients with focal brain lesions\u201d by Griffis et al. The LQT is \u201ca publicly available software package for quantifying the structural impacts of focal brain lesions. It uses atlas-based approaches to estimate parcel-level grey matter lesion loads and multiple measures of white matter disconnection severity that include tract-level disconnection measures, voxel-wise disconnection maps, and parcel-wise disconnection matrices. The toolkit also estimates lesion-induced increases in the lengths of the shortest structural paths between parcel pairs, which provide information about changes in higher-order structural network topology.\u201d\n\nThe R package creates data structures necessary for applying the methods directly to MNI-registered lesion maps from either a single patient or a full study. The package then allows the user to create figures for visualization and summary, and to compile analysis-ready datasets for research."
+        "description": "R implementation of the Lesion Quantification Toolkit (LQT) for quantifying grey matter damage, white matter tract and parcel disconnection, and structural network topology changes from MNI-registered focal brain lesion maps."
     },
     "lesymap": {
         "apps": {
@@ -5547,7 +5552,7 @@
             "structural imaging"
         ],
         "citation": "Please cite the original authors of the LQT package when using this container. Repository: https://github.com/jdwor/LQT",
-        "description": "LQT is an R implementation of the lesion quantification toolkit, based on the paper \u201cLesion Quantification Toolkit: A MATLAB software tool for estimating grey matter damage and white matter disconnections in patients with focal brain lesions\u201d by Griffis et al. The LQT is \u201ca publicly available software package for quantifying the structural impacts of focal brain lesions. It uses atlas-based approaches to estimate parcel-level grey matter lesion loads and multiple measures of white matter disconnection severity that include tract-level disconnection measures, voxel-wise disconnection maps, and parcel-wise disconnection matrices. The toolkit also estimates lesion-induced increases in the lengths of the shortest structural paths between parcel pairs, which provide information about changes in higher-order structural network topology.\u201d\n\nThe R package creates data structures necessary for applying the methods directly to MNI-registered lesion maps from either a single patient or a full study. The package then allows the user to create figures for visualization and summary, and to compile analysis-ready datasets for research."
+        "description": "R implementation of the Lesion Quantification Toolkit (LQT) for quantifying grey matter damage, white matter tract and parcel disconnection, and structural network topology changes from MNI-registered focal brain lesion maps."
     },
     "lqt_arm64": {
         "apps": {
@@ -5561,7 +5566,7 @@
             "structural imaging"
         ],
         "citation": "Please cite the original authors of the LQT package when using this container. Repository: https://github.com/jdwor/LQT",
-        "description": "LQT is an R implementation of the lesion quantification toolkit, based on the paper \u201cLesion Quantification Toolkit: A MATLAB software tool for estimating grey matter damage and white matter disconnections in patients with focal brain lesions\u201d by Griffis et al. The LQT is \u201ca publicly available software package for quantifying the structural impacts of focal brain lesions. It uses atlas-based approaches to estimate parcel-level grey matter lesion loads and multiple measures of white matter disconnection severity that include tract-level disconnection measures, voxel-wise disconnection maps, and parcel-wise disconnection matrices. The toolkit also estimates lesion-induced increases in the lengths of the shortest structural paths between parcel pairs, which provide information about changes in higher-order structural network topology.\u201d\n\nThe R package creates data structures necessary for applying the methods directly to MNI-registered lesion maps from either a single patient or a full study. The package then allows the user to create figures for visualization and summary, and to compile analysis-ready datasets for research."
+        "description": "R implementation of the Lesion Quantification Toolkit (LQT) for quantifying grey matter damage, white matter tract and parcel disconnection, and structural network topology changes from MNI-registered focal brain lesion maps."
     },
     "lstai": {
         "apps": {
@@ -5754,7 +5759,7 @@
             "statistics"
         ],
         "citation": "MEGaNorm: normative modeling on large-scale EEG and MEG data.\nhttps://doi.org/10.5281/zenodo.15441320",
-        "description": "MEGaNorm derives functional imaging-derived phenotypes from large-scale EEG and MEG datasets and fits normative models over them, so an individual recording can be placed against a population reference range. It wraps MNE-Python for preprocessing and feature extraction, and PCNToolkit for the normative modelling. ### Example"
+        "description": "MEGaNorm derives functional imaging-derived phenotypes from large-scale EEG and MEG datasets and fits normative models over them, so an individual recording can be placed against a population reference range. It wraps MNE-Python for preprocessing and feature extraction, and PCNToolkit for the normative modelling."
     },
     "meganorm_arm64": {
         "apps": {
@@ -5770,7 +5775,7 @@
             "statistics"
         ],
         "citation": "MEGaNorm: normative modeling on large-scale EEG and MEG data.\nhttps://doi.org/10.5281/zenodo.15441320",
-        "description": "MEGaNorm derives functional imaging-derived phenotypes from large-scale EEG and MEG datasets and fits normative models over them, so an individual recording can be placed against a population reference range. It wraps MNE-Python for preprocessing and feature extraction, and PCNToolkit for the normative modelling. ### Example"
+        "description": "MEGaNorm derives functional imaging-derived phenotypes from large-scale EEG and MEG datasets and fits normative models over them, so an individual recording can be placed against a population reference range. It wraps MNE-Python for preprocessing and feature extraction, and PCNToolkit for the normative modelling."
     },
     "megnet": {
         "apps": {
@@ -5833,7 +5838,7 @@
             "quality control"
         ],
         "citation": "DuPre, E. M., Salo, T., Ahmed, Z., Bandettini, P. A., Bottenhorn, K. L., Caballero-Gaudes, C., Dowdle, L. T., Gonzalez-Castillo, J., Heunis, S., Kundu, P., Laird, A. R., Markello, R., Markiewicz, C. J., Moia, S., Staden, I., Teves, J. B., Urunuela, E., Vaziri-Pashkam, M., Whitaker, K., & Handwerker, D. A. (2021). TE-dependent analysis of multi-echo fMRI with tedana. Journal of Open Source Software, 6(66), 3669. https://doi.org/10.21105/joss.03669\n\nKundu, P., Inati, S. J., Evans, J. W., Luh, W. M., & Bandettini, P. A. (2012). Differentiating BOLD and non-BOLD signals in fMRI time series using multi-echo EPI. NeuroImage, 60(3), 1759-1770. https://doi.org/10.1016/j.neuroimage.2011.12.028\n\nLi, Y. O., Adali, T., & Calhoun, V. D. (2007). Estimating the number of independent components for functional magnetic resonance imaging data. Human Brain Mapping, 28(11), 1251-1266. https://doi.org/10.1002/hbm.20359",
-        "description": "meica is a Rust port of [tedana](https://tedana.readthedocs.io/en/stable/) multi-echo independent component analysis (ME-ICA) denoising for multi-echo fMRI. It ports tedana's workflow (commit e07066c) and its dimensionality estimate, mapca 0.0.8. It needs neither Python nor Matlab, and its results match tedana's to floating-point rounding with identical component classifications. This container is distinct from the `meica` container, which packages the original ME-ICA v3 (`meica.py`) by Kundu et al. The container provides three programs in /opt/meica-rs/bin: - `meica`: the ME-ICA command line tool (source commit edcb2c5be39a78d8bd4899480317ec2539e140a2) - `niimath` 1.0.20261016: used by `meica --moco` for motion correction - `brainchop-mindgrab`: used by `meica --moco` to mask the BOLD reference. It is the `@brainchop/mindgrab` 0.1.20261008 CPU WebAssembly build, run by Node.js 22.23.4 through the neurodesk/webapps node-drivers command line. A run takes about 40 s on 8 cores and about 2.4 GB of memory."
+        "description": "meica is a Rust port of tedana multi-echo independent component analysis (ME-ICA) denoising for multi-echo fMRI, bundled with niimath and brainchop-mindgrab for motion correction and masking without requiring Python or MATLAB."
     },
     "meica-rs_arm64": {
         "apps": {
@@ -5848,7 +5853,7 @@
             "quality control"
         ],
         "citation": "DuPre, E. M., Salo, T., Ahmed, Z., Bandettini, P. A., Bottenhorn, K. L., Caballero-Gaudes, C., Dowdle, L. T., Gonzalez-Castillo, J., Heunis, S., Kundu, P., Laird, A. R., Markello, R., Markiewicz, C. J., Moia, S., Staden, I., Teves, J. B., Urunuela, E., Vaziri-Pashkam, M., Whitaker, K., & Handwerker, D. A. (2021). TE-dependent analysis of multi-echo fMRI with tedana. Journal of Open Source Software, 6(66), 3669. https://doi.org/10.21105/joss.03669\n\nKundu, P., Inati, S. J., Evans, J. W., Luh, W. M., & Bandettini, P. A. (2012). Differentiating BOLD and non-BOLD signals in fMRI time series using multi-echo EPI. NeuroImage, 60(3), 1759-1770. https://doi.org/10.1016/j.neuroimage.2011.12.028\n\nLi, Y. O., Adali, T., & Calhoun, V. D. (2007). Estimating the number of independent components for functional magnetic resonance imaging data. Human Brain Mapping, 28(11), 1251-1266. https://doi.org/10.1002/hbm.20359",
-        "description": "meica is a Rust port of [tedana](https://tedana.readthedocs.io/en/stable/) multi-echo independent component analysis (ME-ICA) denoising for multi-echo fMRI. It ports tedana's workflow (commit e07066c) and its dimensionality estimate, mapca 0.0.8. It needs neither Python nor Matlab, and its results match tedana's to floating-point rounding with identical component classifications. This container is distinct from the `meica` container, which packages the original ME-ICA v3 (`meica.py`) by Kundu et al. The container provides three programs in /opt/meica-rs/bin: - `meica`: the ME-ICA command line tool (source commit edcb2c5be39a78d8bd4899480317ec2539e140a2) - `niimath` 1.0.20261016: used by `meica --moco` for motion correction - `brainchop-mindgrab`: used by `meica --moco` to mask the BOLD reference. It is the `@brainchop/mindgrab` 0.1.20261008 CPU WebAssembly build, run by Node.js 22.23.4 through the neurodesk/webapps node-drivers command line. A run takes about 40 s on 8 cores and about 2.4 GB of memory."
+        "description": "meica is a Rust port of tedana multi-echo independent component analysis (ME-ICA) denoising for multi-echo fMRI, bundled with niimath and brainchop-mindgrab for motion correction and masking without requiring Python or MATLAB."
     },
     "meshlab": {
         "apps": {
@@ -5868,7 +5873,7 @@
             "shape analysis",
             "visualization"
         ],
-        "description": "MeshLab is an open-source system for processing, cleaning, remeshing, inspecting, and measuring 3D triangular meshes \u2014 useful for textured `.obj`/`.ply` exports from 3D total-body photography (3D-TBP) systems and 3D wound or scar surface reconstructions. ### Included GUI Tool"
+        "description": "MeshLab is an open-source system for processing, cleaning, remeshing, inspecting, and measuring 3D triangular meshes \u2014 useful for textured `.obj`/`.ply` exports from 3D total-body photography (3D-TBP) systems and 3D wound or scar surface reconstructions."
     },
     "meshlab_arm64": {
         "apps": {
@@ -5888,7 +5893,7 @@
             "shape analysis",
             "visualization"
         ],
-        "description": "MeshLab is an open-source system for processing, cleaning, remeshing, inspecting, and measuring 3D triangular meshes \u2014 useful for textured `.obj`/`.ply` exports from 3D total-body photography (3D-TBP) systems and 3D wound or scar surface reconstructions. ### Included GUI Tool"
+        "description": "MeshLab is an open-source system for processing, cleaning, remeshing, inspecting, and measuring 3D triangular meshes \u2014 useful for textured `.obj`/`.ply` exports from 3D total-body photography (3D-TBP) systems and 3D wound or scar surface reconstructions."
     },
     "metabody": {
         "apps": {
@@ -6245,7 +6250,7 @@
             "data organisation"
         ],
         "citation": "Kofler F, Rosier M, Astaraki M, et al. BrainLesion Suite: a flexible and user-friendly framework for modular brain lesion image analysis (arXiv). 2025. doi:10.48550/arXiv.2507.09036",
-        "description": "modsort sorts, identifies and tags MR sequences through a drag-and-drop desktop interface, then copies and renames the files into the structure you choose. It is a graphical tool: there is no batch or command line mode. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Input format modsort is **NIfTI only**. Its drop targets are BraTS-style modality tags -- `_t1.nii.gz`, `_t1c.nii.gz`, `_t2.nii.gz`, `_fla.nii.gz`, plus `swi`, `dwi`, `adc` and `rcbv`. It does not sort DICOM; convert first with `dcm2niix` if that is what you have. ### It writes to your filesystem Sorting means copying and renaming real files into a destination you pick. Point it at a copy before running it over data you cannot regenerate. ### Example"
+        "description": "modsort sorts, identifies and tags MR sequences through a drag-and-drop desktop interface, then copies and renames the files into the structure you choose. It is a graphical tool: there is no batch or command line mode. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "modsort_arm64": {
         "apps": {
@@ -6264,7 +6269,7 @@
             "data organisation"
         ],
         "citation": "Kofler F, Rosier M, Astaraki M, et al. BrainLesion Suite: a flexible and user-friendly framework for modular brain lesion image analysis (arXiv). 2025. doi:10.48550/arXiv.2507.09036",
-        "description": "modsort sorts, identifies and tags MR sequences through a drag-and-drop desktop interface, then copies and renames the files into the structure you choose. It is a graphical tool: there is no batch or command line mode. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Input format modsort is **NIfTI only**. Its drop targets are BraTS-style modality tags -- `_t1.nii.gz`, `_t1c.nii.gz`, `_t2.nii.gz`, `_fla.nii.gz`, plus `swi`, `dwi`, `adc` and `rcbv`. It does not sort DICOM; convert first with `dcm2niix` if that is what you have. ### It writes to your filesystem Sorting means copying and renaming real files into a destination you pick. Point it at a copy before running it over data you cannot regenerate. ### Example"
+        "description": "modsort sorts, identifies and tags MR sequences through a drag-and-drop desktop interface, then copies and renames the files into the structure you choose. It is a graphical tool: there is no batch or command line mode. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "moosez": {
         "apps": {
@@ -6312,7 +6317,7 @@
             "cryo EM"
         ],
         "citation": "Zheng SQ, Palovcak E, Armache JP, Verba KA, Cheng Y, Agard DA. MotionCor2: anisotropic correction of beam-induced motion for improved cryo-electron microscopy. Nature Methods 14, 331-332 (2017). doi:10.1038/nmeth.4193",
-        "description": "MotionCor3 corrects beam-induced motion in cryo-EM and cryo-ET movies on NVIDIA GPUs. It is the open-source (BSD-3-Clause) successor of UCSF MotionCor2. It reads MRC, TIFF and EER movies. It performs whole-frame and local patch alignment, dose weighting and gain/defect correction, and estimates CTF. This container builds MotionCor3 1.2.4 (commit dd8b6831ae66ef016fb7ef3b9b6172f8b56c79aa) from source with CUDA 12.8. It contains native kernels for compute capability 7.0 to 12.0 (Volta to Blackwell) and PTX for newer GPUs. MotionCor2 is not included: its UCSF licence forbids redistribution without written permission. MotionCor3 is an improved implementation of MotionCor2 and keeps its option names (-InMrc, -OutMrc, -Patch, ...). Requirements: - An NVIDIA GPU with a CUDA 12 capable driver (525 or newer). The driver library (libcuda.so.1) comes from the host, so run the container with GPU support, for example `apptainer exec --nv`. - Without a GPU only `MotionCor3 --help` style inspection is possible; alignment needs a GPU."
+        "description": "MotionCor3 corrects beam-induced motion in cryo-EM and cryo-ET movies on NVIDIA GPUs. It is the open-source (BSD-3-Clause) successor of UCSF MotionCor2, reading MRC, TIFF, and EER movies for whole-frame and patch alignment, dose weighting, gain/defect correction, and CTF estimation."
     },
     "mp2ragedenoise": {
         "apps": {
@@ -6966,6 +6971,11 @@
                 "version": "20261118",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "nextpyp 0.7.4": {
+                "version": "20261217",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -7191,6 +7201,11 @@
                 "exec": "",
                 "apptainer_args": []
             },
+            "nipype 1.12.0": {
+                "version": "20261217",
+                "exec": "",
+                "apptainer_args": []
+            },
             "code-nipype 1.8.3": {
                 "version": "20220825",
                 "exec": "code"
@@ -7220,7 +7235,7 @@
             "machine learning",
             "optical imaging"
         ],
-        "description": "nnU-Net v2 (CPU PyTorch 2.15.0 build, code-only \u2014 no model weights baked) is a self-configuring deep-learning segmentation framework for 2D and 3D biomedical images including dermoscopy, OCT, HFUS, and histopathology. ### Included CLI Tools"
+        "description": "nnU-Net v2 (CPU PyTorch 2.15.0 build, code-only \u2014 no model weights baked) is a self-configuring deep-learning segmentation framework for 2D and 3D biomedical images including dermoscopy, OCT, HFUS, and histopathology."
     },
     "nnunetv2_arm64": {
         "apps": {
@@ -7236,7 +7251,7 @@
             "machine learning",
             "optical imaging"
         ],
-        "description": "nnU-Net v2 (CPU PyTorch 2.15.0 build, code-only \u2014 no model weights baked) is a self-configuring deep-learning segmentation framework for 2D and 3D biomedical images including dermoscopy, OCT, HFUS, and histopathology. ### Included CLI Tools"
+        "description": "nnU-Net v2 (CPU PyTorch 2.15.0 build, code-only \u2014 no model weights baked) is a self-configuring deep-learning segmentation framework for 2D and 3D biomedical images including dermoscopy, OCT, HFUS, and histopathology."
     },
     "nobrainer": {
         "apps": {
@@ -7350,7 +7365,7 @@
             "shape analysis",
             "visualization"
         ],
-        "description": "Open3D is an open-source 3D data processing library (CPU build) for point-cloud and triangle-mesh registration (ICP, FPFH), surface reconstruction, normal estimation, and morphometric measurement in 3D total-body photography (3D-TBP) and wound/scar imaging. ### Included CLI & Python Environment"
+        "description": "Open3D is an open-source 3D data processing library (CPU build) for point-cloud and triangle-mesh registration (ICP, FPFH), surface reconstruction, normal estimation, and morphometric measurement in 3D total-body photography (3D-TBP) and wound/scar imaging."
     },
     "open3d_arm64": {
         "apps": {
@@ -7366,7 +7381,7 @@
             "shape analysis",
             "visualization"
         ],
-        "description": "Open3D is an open-source 3D data processing library (CPU build) for point-cloud and triangle-mesh registration (ICP, FPFH), surface reconstruction, normal estimation, and morphometric measurement in 3D total-body photography (3D-TBP) and wound/scar imaging. ### Included CLI & Python Environment"
+        "description": "Open3D is an open-source 3D data processing library (CPU build) for point-cloud and triangle-mesh registration (ICP, FPFH), surface reconstruction, normal estimation, and morphometric measurement in 3D total-body photography (3D-TBP) and wound/scar imaging."
     },
     "openads": {
         "apps": {
@@ -7446,7 +7461,8 @@
         },
         "categories": [
             "image reconstruction"
-        ]
+        ],
+        "description": "OpenRecon image-in/image-out example container. It receives reconstructed 3D brain magnitude MRD image messages, runs FSL BET2 brain extraction, and returns the processed image stream, with an option to pass through copied original images first. For new image-to-image OpenRecon development, prefer `openreconi2iexample`."
     },
     "openreconi2iexample": {
         "apps": {
@@ -7459,7 +7475,7 @@
         "categories": [
             "image reconstruction"
         ],
-        "description": "Minimal OpenRecon image-to-image reference. Receives reconstructed MRD image messages and sends outputs according to the enabled output options. The scanner label defaults enable original pass-through, inversion, and segmentation. Inversion is also the runtime default when no parameter payload is provided. Enable `sendoriginal` to pass the original 2D image stream through on `image_series_index = 100`. Inverted magnitude images are returned as `<source>-inverted` on `image_series_index = 99`; disable `invert` to omit them. Enable `segment` to extract the brightest foreground object and send `<source>-segment` outputs starting on `image_series_index = 101`. Segment output handling is controlled by `segmentheadergeometry`: `explicit_volume_derived_header` sends segmentation as an explicit derived volume, `3d_series_segment_header` sends 3D source-geometry masks with segmentation header identity, `2d_segment_header` sends 2D source-geometry masks with segmentation header identity, `2d_segment_header_originals` sends the same masks without scanner postprocessing child-role metadata, `2d_derived_image_header` sends 2D source-geometry masks with derived image header identity, and `2d_source_image_header` sends 2D source-geometry masks with source image header identity. When originals and segments are both enabled, originals are sent first and segment outputs are sent after them. Multi-contrast inputs with repeated slice positions are split into one segmentation output per source volume group. Enable `segmentationcolormap` with `segment` to add `MicroDeltaHotMetal.pal` LUT metadata to segmentation outputs. Enable `upsampled` to send one double-slice-count `<source>-upsampled` volume on `image_series_index = 102`. Enable `sendreformatsagittal` or `sendreformatcoronal` to send explicit sagittal/coronal 3D reformat volumes of the segment data starting on `image_series_index = 121`. Enable `sendcomputedmip` to send one `<source>-mip` maximum intensity projection image on `image_series_index = 103`. Enable `sendmetrics` to send segmented-region volume in image comments and a `<source>-metrics` DICOM image table on `image_series_index = 120`. The metrics table is sent as a standalone explicit derived output so scanner inline postprocessing does not attach to it. The rendered pixels are pre-oriented for scanner display and use standalone identity geometry instead of inheriting scan orientation. Original copies are normally sent first as source-native 2D images with `Keep_image_geometry = 1`. The pass-through keeps the source protocol, sequence, image-type, MiniHead, and slice metadata as intact as possible while assigning new returned-series UIDs. Returned originals use a one-based per-series `image_index`. Meta and MiniHead storage counters are restamped from the returned stream so `NumberInSeries`, `ChronSliceNo`, and `SliceNo` remain consistent with the MRD header; valid source partition counters are preserved for multi-partition inputs such as wholebody Dixon. If a source group cannot be sent safely as a 2D stream, the job fails before send rather than packing the originals, because scanner MIP/MPR postprocessing depends on the original stream. When `sendoriginal` is paired with `segmentheadergeometry = explicit_volume_derived_header`, the returned originals are sorted by projected physical slice position so their frame order matches the returned explicit segment volume. With `segmentheadergeometry = explicit_volume_derived_header`, segmentation outputs are sent as one explicit derived volume per source group with `Keep_image_geometry = 0`, `DataRole = Image`, and `SegmentExplicitVolume = 1`. These outputs are batched separately from originals. With `segmentheadergeometry = 3d_series_segment_header`, segmentation outputs are sent as one returned 3D-derived series per source group with one MRD image per source slice. The slices use `Keep_image_geometry = 1`, `DataRole = Segmentation`, `SegmentSourceGeometry = 1`, `SegmentOutputGeometry = 3d`, unique returned `slice` / `image_index` counters, source physical positions, and restamped Meta and MiniHead storage fields. With `segmentheadergeometry = 2d_segment_header`, masks keep source physical geometry, use `Keep_image_geometry = 1`, `DataRole = Segmentation`, `SegmentSourceGeometry = 1`, and the explicit segmentation `ImageType`. With `segmentheadergeometry = 2d_segment_header_originals`, masks use the same source-geometry segmentation header identity, but do not set `SegmentPostProcessingChildRole` or restamp `ExamDataRole` on the segment stream so scanner postprocessing can remain on the original stream. With `segmentheadergeometry = 2d_derived_image_header`, masks use the same source-geometry 2D header path but keep `DataRole = Image` and use a derived segment `ImageType`. With `segmentheadergeometry = 2d_source_image_header`, masks use the same source-geometry 2D header path but keep `DataRole = Image` and source `ImageType`, `DicomImageType`, and `ImageTypeValue4` identity. Segment reformats are packed explicit 3D volumes with centered slab geometry, `Keep_image_geometry = 0`, no `IceMiniHead`, `image_index = 1`, `slice = 0`, and matching `slice_count`, `NumberOfSlices`, and `ImagesInAcquisition`. When originals and segments are both enabled, segment outputs are sent after original outputs in a separate MRD image message. Returned outputs strip scanner `ImageTypeValue3` metadata and `IceMiniHead` `ImageTypeValue3` entries because some sequences reject that protocol field during OpenRecon conversion. Original pass-through preserves Dixon subtype identity. 2D source-image-header mask outputs preserve source identity, including Dixon subtype tokens. OpenRecon runtime notes and scanner option-combination tables: `recipes/openreconi2iexample/OpenReconREADME.md`. Scanner logs include an `openreconi2iexample runtime version=...` marker, `OPENRECONI2I_POSTPROCESSING target=...`, the independent segment controls in the configured-output line, and one `OPENRECONI2I_BATCH ...` marker before every MRD image send. Build and validate:"
+        "description": "Minimal OpenRecon image-to-image reference container and scanner-contract testbed. It receives reconstructed MRD image messages and returns configurable outputs including original pass-through, magnitude inversion, foreground segmentation (with selectable header geometry and optional LUT or reformats), slice upsampling, computed MIP, and volume metrics."
     },
     "openrefine": {
         "apps": {
@@ -7543,7 +7559,7 @@
             "functional imaging"
         ],
         "citation": "The main reference for PALM is the same as for randomise:\n\n* Winkler AM, Ridgway GR, Webster MA, Smith SM, Nichols TE. Permutation inference for the general linear model. NeuroImage, 2014;92:381-397 (Open Access)\n\nFor correction across contrasts (option -corrcon), the most detailed reference is:\n\n* Alberton BAV, Nichols TE, Gamba HR, Winkler AM. Multiple testing correction over contrasts for brain imaging. Neuroimage. 2020 Mar 19:116760. (Open Access)\n\nFor Non-Parametric Combination (NPC; options -npc, -npcmod and -npccon), classical multivariate tests (MANOVA, MANCOVA; option -mv) assessed with permutations, and for correction over contrasts and/or modalities (options -corrcon and -corrmod), the reference is:\n\n* Winkler AM, Webster MA, Brooks JC, Tracey I, Smith SM, Nichols TE. Non-Parametric Combination and related permutation tests for neuroimaging. Hum Brain Map. 2016 Apr;37(4):1486-511. (Open Access)\n\nFor the multi-level exchangeability blocks (options -eb, -vg, and for HCP data), the reference is:\n\n* Winkler AM, Webster MA, Vidaurre D, Nichols TE, Smith SM. Multi-level block permutation. Neuroimage. 2015;123:253-68. (Open Access)\n\nFor the accelerated permutation inference (options -accel or -approx), the reference is:\n\n* Winkler AM, Ridgway GR, Douaud G, Nichols TE, Smith SM. Faster permutation inference in brain imaging. Neuroimage. 2016 Jun 7;141:502-516. (Open Access)\n\nFor additional theory of permutation tests in neuroimaging, please see and cite:\n\n* Nichols TE, Holmes AP. Nonparametric permutation tests for functional neuroimaging: a primer with examples. Hum Brain Map. 2002 Jan;15(1):1-25.\n\n* Holmes AP, Blair RC, Watson JD, Ford I. Nonparametric analysis of statistic images from functional mapping experiments. J Cereb Blood Flow Metab. 1996 Jan;16(1):7-22.",
-        "description": "PALM \\u2014 Permutation Analysis of Linear Models \\u2014 is a tool that allows inference using permutation methods, offering a number of features not available in other analysis software. These features currently include: Ability to work with volumetric and surface-based formats, including facewise data, as well as with non-imaging data; A range of various regression and permutation strategies; Statistics that are robust to heteroscedasticity; Shuffling of sets of observations, to allow, for instance, the analysis of certain designs with repeated measurements, with no missing data; Shuffling of observations with complex, tree-like covariance structure (such as for the Human Connectome Project); Permutation with sign-flipping (wild bootstrap); Modified Non-Parametric Combination (NPC) for joint inference over multiple modalities, or multiple contrasts, or both together, with various combining functions available; Classical multivariate statistics (MANOVA, MANCOVA) for joint inference over multiple modalities, assessed through robust permutation methods, and also parametrically when such approximations exist; Correction over multiple contrasts, multiple modalities, for images with or without the same size or geometry, including non-imaging data, controlling the FWER or FDR; Various acceleration methods based on the test statistics and their distributions."
+        "description": "PALM \\u2014 Permutation Analysis of Linear Models \\u2014 is a tool that allows inference using permutation methods, offering a number of features not available in other analysis software."
     },
     "palmettobug": {
         "apps": {
@@ -7582,7 +7598,8 @@
         "categories": [
             "image segmentation"
         ],
-        "citation": "If you use PALS please cite:\n- Liew S-L et al. (2022). A large, curated, open-source stroke neuroimaging\ndataset to improve lesion segmentation algorithms. *Scientific Data*, 9, 320.\nhttps://doi.org/10.1038/s41597-022-01401-7\n- Ngo D et al. (2018). PALS: Pipeline for Analyzing Lesions after Stroke.\n*Frontiers in Neuroinformatics*, 12, 63.\nhttps://doi.org/10.3389/fninf.2018.00063"
+        "citation": "If you use PALS please cite:\n- Liew S-L et al. (2022). A large, curated, open-source stroke neuroimaging\ndataset to improve lesion segmentation algorithms. *Scientific Data*, 9, 320.\nhttps://doi.org/10.1038/s41597-022-01401-7\n- Ngo D et al. (2018). PALS: Pipeline for Analyzing Lesions after Stroke.\n*Frontiers in Neuroinformatics*, 12, 63.\nhttps://doi.org/10.3389/fninf.2018.00063",
+        "description": "PALS is a flexible, scalable toolbox for image processing and quality analysis of stroke lesion MRI data. It is the preprocessing pipeline associated with the ATLAS v2.0 dataset (Liew et al., 2022, *Scientific Data*)."
     },
     "pals_arm64": {
         "apps": {
@@ -7595,7 +7612,8 @@
         "categories": [
             "image segmentation"
         ],
-        "citation": "If you use PALS please cite:\n- Liew S-L et al. (2022). A large, curated, open-source stroke neuroimaging\ndataset to improve lesion segmentation algorithms. *Scientific Data*, 9, 320.\nhttps://doi.org/10.1038/s41597-022-01401-7\n- Ngo D et al. (2018). PALS: Pipeline for Analyzing Lesions after Stroke.\n*Frontiers in Neuroinformatics*, 12, 63.\nhttps://doi.org/10.3389/fninf.2018.00063"
+        "citation": "If you use PALS please cite:\n- Liew S-L et al. (2022). A large, curated, open-source stroke neuroimaging\ndataset to improve lesion segmentation algorithms. *Scientific Data*, 9, 320.\nhttps://doi.org/10.1038/s41597-022-01401-7\n- Ngo D et al. (2018). PALS: Pipeline for Analyzing Lesions after Stroke.\n*Frontiers in Neuroinformatics*, 12, 63.\nhttps://doi.org/10.3389/fninf.2018.00063",
+        "description": "PALS is a flexible, scalable toolbox for image processing and quality analysis of stroke lesion MRI data. It is the preprocessing pipeline associated with the ATLAS v2.0 dataset (Liew et al., 2022, *Scientific Data*)."
     },
     "panoptica": {
         "apps": {
@@ -7615,7 +7633,7 @@
             "quality control"
         ],
         "citation": "https://doi.org/10.1101/2024.10.03.24314745",
-        "description": "panoptica is a Python framework for instance-wise evaluation of 3D segmentation maps (instance matching, panoptic quality, Dice, IoU, ASSD). Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion This container provides both a command line tool and the Python library. ### Command line"
+        "description": "panoptica is a Python framework for instance-wise evaluation of 3D segmentation maps (instance matching, panoptic quality, Dice, IoU, ASSD). Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion This container provides both a command line tool and the Python library."
     },
     "panoptica_arm64": {
         "apps": {
@@ -7630,7 +7648,7 @@
             "quality control"
         ],
         "citation": "https://doi.org/10.1101/2024.10.03.24314745",
-        "description": "panoptica is a Python framework for instance-wise evaluation of 3D segmentation maps (instance matching, panoptic quality, Dice, IoU, ASSD). Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion This container provides both a command line tool and the Python library. ### Command line"
+        "description": "panoptica is a Python framework for instance-wise evaluation of 3D segmentation maps (instance matching, panoptic quality, Dice, IoU, ASSD). Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion This container provides both a command line tool and the Python library."
     },
     "pcntoolkit": {
         "apps": {
@@ -7742,7 +7760,7 @@
             "structural imaging"
         ],
         "citation": "Piffer A, Buchner JA, Gennari AG, et al. Enhancing efficiency in paediatric brain tumour segmentation using a pathologically diverse single-center clinical dataset. arXiv. 2025. doi:10.48550/arXiv.2507.22152",
-        "description": "PeTu segments paediatric brain tumours into enhancing tumour (ET), cystic component (CC) and T2-hyperintense (T2H) regions from multi-parametric MRI. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Input requirements Inputs must already be co-registered and resampled to the BraTS/SRI24 atlas grid: **exactly 240x240x155 at 1 mm**. PeTu asserts this and rejects anything else with \"Invalid shape for input data\". Ordinary preprocessed images, including MNI152 1 mm at 182x218x182, are refused. Use brainles-preprocessing to produce conforming images. Upstream recommends retaining the skull and avoiding defacing to preserve optic-nerve anatomy; skull-stripped inputs are a separate runtime example, not validation of paediatric diagnostic accuracy. ### Example"
+        "description": "PeTu segments paediatric brain tumours into enhancing tumour (ET), cystic component (CC) and T2-hyperintense (T2H) regions from multi-parametric MRI. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "petu_arm64": {
         "apps": {
@@ -7758,7 +7776,7 @@
             "structural imaging"
         ],
         "citation": "Piffer A, Buchner JA, Gennari AG, et al. Enhancing efficiency in paediatric brain tumour segmentation using a pathologically diverse single-center clinical dataset. arXiv. 2025. doi:10.48550/arXiv.2507.22152",
-        "description": "PeTu segments paediatric brain tumours into enhancing tumour (ET), cystic component (CC) and T2-hyperintense (T2H) regions from multi-parametric MRI. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion ### Input requirements Inputs must already be co-registered and resampled to the BraTS/SRI24 atlas grid: **exactly 240x240x155 at 1 mm**. PeTu asserts this and rejects anything else with \"Invalid shape for input data\". Ordinary preprocessed images, including MNI152 1 mm at 182x218x182, are refused. Use brainles-preprocessing to produce conforming images. Upstream recommends retaining the skull and avoiding defacing to preserve optic-nerve anatomy; skull-stripped inputs are a separate runtime example, not validation of paediatric diagnostic accuracy. ### Example"
+        "description": "PeTu segments paediatric brain tumours into enhancing tumour (ET), cystic component (CC) and T2-hyperintense (T2H) regions from multi-parametric MRI. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
     "phasorpy": {
         "apps": {
@@ -7773,7 +7791,7 @@
             "quantitative imaging",
             "spectroscopy"
         ],
-        "description": "PhasorPy is an open-source Python library and CLI for phasor-space analysis of fluorescence lifetime imaging microscopy (FLIM) and hyperspectral fluorescence data \u2014 useful for multiphoton and NADH/FAD autofluorescence skin imaging. ### Included CLI Tool"
+        "description": "PhasorPy is an open-source Python library and CLI for phasor-space analysis of fluorescence lifetime imaging microscopy (FLIM) and hyperspectral fluorescence data \u2014 useful for multiphoton and NADH/FAD autofluorescence skin imaging."
     },
     "phasorpy_arm64": {
         "apps": {
@@ -7788,7 +7806,7 @@
             "quantitative imaging",
             "spectroscopy"
         ],
-        "description": "PhasorPy is an open-source Python library and CLI for phasor-space analysis of fluorescence lifetime imaging microscopy (FLIM) and hyperspectral fluorescence data \u2014 useful for multiphoton and NADH/FAD autofluorescence skin imaging. ### Included CLI Tool"
+        "description": "PhasorPy is an open-source Python library and CLI for phasor-space analysis of fluorescence lifetime imaging microscopy (FLIM) and hyperspectral fluorescence data \u2014 useful for multiphoton and NADH/FAD autofluorescence skin imaging."
     },
     "physio": {
         "apps": {
@@ -7853,7 +7871,7 @@
             "programming",
             "statistics"
         ],
-        "description": "Bundled PostgreSQL 18 advanced analytics container for data science desktops (`scidesktop`, `aidesktop`) loaded via `ml` (Lmod / Apptainer). ### Bundled Extensions - **Geospatial**: `postgis`, `postgis_topology`, `postgis_raster` (plus `shp2pgsql` and `raster2pgsql`) - **Vector & AI Embeddings**: `vector` (`pgvector`) and `pgedge_vectorizer` (`v1.1`) - **Horizontal Partitioning**: `plproxy` - **Time-Series & Streaming Analytics**: `timescaledb` (Apache-2.0 edition), `hll` (HyperLogLog), `tdigest` - **Query Optimization & Contrib**: `hypopg`, `pg_stat_statements`, `btree_gin`, `btree_gist`, `pg_trgm`, `hstore`, `uuid-ossp`, `citext`, `cube`, `earthdistance`, `tablefunc` ### Quick Start (Read-Only Apptainer / Non-Root Desktops) The `pg-analytics` helper runs PostgreSQL in user space on port `5433` by default (avoiding port `5432` used by Airflow/MLflow in `aidesktop`):"
+        "description": "Bundled PostgreSQL 18 advanced analytics container for data science desktops (`scidesktop`, `aidesktop`) loaded via `ml` (Lmod / Apptainer)."
     },
     "postgresanalytics_arm64": {
         "apps": {
@@ -7868,7 +7886,7 @@
             "programming",
             "statistics"
         ],
-        "description": "Bundled PostgreSQL 18 advanced analytics container for data science desktops (`scidesktop`, `aidesktop`) loaded via `ml` (Lmod / Apptainer). ### Bundled Extensions - **Geospatial**: `postgis`, `postgis_topology`, `postgis_raster` (plus `shp2pgsql` and `raster2pgsql`) - **Vector & AI Embeddings**: `vector` (`pgvector`) and `pgedge_vectorizer` (`v1.1`) - **Horizontal Partitioning**: `plproxy` - **Time-Series & Streaming Analytics**: `timescaledb` (Apache-2.0 edition), `hll` (HyperLogLog), `tdigest` - **Query Optimization & Contrib**: `hypopg`, `pg_stat_statements`, `btree_gin`, `btree_gist`, `pg_trgm`, `hstore`, `uuid-ossp`, `citext`, `cube`, `earthdistance`, `tablefunc` ### Quick Start (Read-Only Apptainer / Non-Root Desktops) The `pg-analytics` helper runs PostgreSQL in user space on port `5433` by default (avoiding port `5432` used by Airflow/MLflow in `aidesktop`):"
+        "description": "Bundled PostgreSQL 18 advanced analytics container for data science desktops (`scidesktop`, `aidesktop`) loaded via `ml` (Lmod / Apptainer)."
     },
     "prequal": {
         "apps": {
@@ -7930,7 +7948,7 @@
         "categories": [
             "quality control"
         ],
-        "description": "`protoqc` is a deterministic, protocol-customisable MRI quality control (QC) CLI supporting both NIfTI (+ BIDS JSON/`.bval`) and DICOM (classic single-frame and Enhanced MR multi-frame) inputs across `x86_64` and `aarch64`. Reports, TSV tables, HTML, and `.nii.gz` maps are byte-identical across repeated runs within the same container image and CPU architecture (cross-architecture `x86_64` vs `aarch64` floating-point rounding may differ at machine epsilon). ### Key Capabilities - **Fully customisable MRI scan protocols**: Declarative YAML/JSON profiles with strict schema validation, `extends` inheritance from built-in presets (`t1w-3d`, `t2w-2d`, `flair`, `epi-bold`, `dwi-4d`, `gre-swi`, `generic-3d`), compact profile drafting (`protoqc init-profile --slice-axis --defaced`), BIDS sidecar inheritance (root-to-leaf, symlink-safe for DataLad datasets), acquisition/metadata conformance rules, ROI exclusions, and deterministic reference-scan baseline calibration (`protoqc calibrate`). - **Missing slices & slice integrity (header + image)**: - DICOM normal-projected slice position gaps (with estimated missing count, including 2x/interleaved drops relative to `SpacingBetweenSlices`), duplicate positions + pixel hashing, irregular spacing, full 3D orientation/origin/pixel-spacing consistency, multi-echo isolation (`--echo`), explicit component separation (`ComplexImageComponent`/`FrameType`/`ImageType`/`RescaleType`; untagged unsigned phase without component metadata cannot be inferred purely from pixel sign), and multi-volume completeness. Note: terminal first/last slice drops are caught via `acquisition.num_slices` (automatically populated by `protoqc init-profile`). - Image-level non-finite/blank/constant slice detection (across all 4D volumes), local sliding-median detrended adjacent correlation and neighbour-prediction error with 2-hop skip-correlation disambiguation (separating single corrupted slices from omitted-slice gaps), interior two-sided slice intensity jumps, duplicated slices, odd/even interleave modulation, 4D/b-shell temporal intensity dropout & non-finite detection (intensity-preserving single-volume corruption is outside intensity-based temporal dropout), and opt-in slab truncation. - **Localised quality effects (native-space mm tiles, 3D isotropic & 2D anisotropic)**: - Edge-excluded Immerkaer 70%-trimmed half-normal local noise & SNR (works even when air background is zeroed) plus non-zero Rayleigh air noise and 4D repeat-difference noise. - Edge-gated local sharpness loss (two-scale Parseval sharpness ratio, Marziliano edge-rise width, mid-band Hann FFT HFER), directional PE-vs-RO motion blur anisotropy, and calibrated air-background signal elevation. - Masked smooth relative-field signal voids (with attenuated-halo core recovery and enclosed sharp total-void 3D EDT detection), peripheral coil-element dropout, and B1 shading. - Per-slice 2D FFT RF spike/herringbone detection (zero-fill/support-edge verified) and background-air column/row zipper line detection across all 4D volumes. - Phase-encode Nyquist ghosting with readout-axis null control and readout-strip localisation across all 4D volumes. - Axis-aligned strong-edge Gibbs ringing oscillation maps. - **External masks (`--mask` / `mask.file`)**: Supplying an external mask scopes slice-integrity and tissue-domain local checks to the masked ROI (while background-air checks such as `zipper_line` and `pe_ghosting` continue to inspect the full background air region). Masks should tightly match imaged tissue: masks extending into zeroed background air, or broad EPI masks covering normal orbitofrontal/temporal susceptibility-dropout pockets, are evaluated as requested and can trigger `blank_slice` or `local_signal_void` findings, while very small ROIs under ~8 voxels per slice are more sensitive to head motion in 4D `temporal_slice_dropout`. - **Notes for 0.2.0**: Baselines calibrated with `protoqc/0.1.0` must be recalibrated (`protoqc calibrate`) due to version/algorithm provenance binding. Pass `-q` / `--quiet` to `protoqc run` if downstream scripts expect single-line stdout. ### Example Usage"
+        "description": "`protoqc` is a deterministic, protocol-customisable MRI quality control (QC) CLI supporting both NIfTI (+ BIDS JSON/`.bval`) and DICOM (classic single-frame and Enhanced MR multi-frame) inputs across `x86_64` and `aarch64`. Reports, TSV tables, HTML, and `.nii.gz` maps are byte-identical across repeated runs within the same container image and CPU architecture (cross-architecture `x86_64` vs `aarch64` floating-point rounding may differ at machine epsilon)."
     },
     "protoqc_arm64": {
         "apps": {
@@ -7948,7 +7966,7 @@
         "categories": [
             "quality control"
         ],
-        "description": "`protoqc` is a deterministic, protocol-customisable MRI quality control (QC) CLI supporting both NIfTI (+ BIDS JSON/`.bval`) and DICOM (classic single-frame and Enhanced MR multi-frame) inputs across `x86_64` and `aarch64`. Reports, TSV tables, HTML, and `.nii.gz` maps are byte-identical across repeated runs within the same container image and CPU architecture (cross-architecture `x86_64` vs `aarch64` floating-point rounding may differ at machine epsilon). ### Key Capabilities - **Fully customisable MRI scan protocols**: Declarative YAML/JSON profiles with strict schema validation, `extends` inheritance from built-in presets (`t1w-3d`, `t2w-2d`, `flair`, `epi-bold`, `dwi-4d`, `gre-swi`, `generic-3d`), compact profile drafting (`protoqc init-profile --slice-axis --defaced`), BIDS sidecar inheritance (root-to-leaf, symlink-safe for DataLad datasets), acquisition/metadata conformance rules, ROI exclusions, and deterministic reference-scan baseline calibration (`protoqc calibrate`). - **Missing slices & slice integrity (header + image)**: - DICOM normal-projected slice position gaps (with estimated missing count, including 2x/interleaved drops relative to `SpacingBetweenSlices`), duplicate positions + pixel hashing, irregular spacing, full 3D orientation/origin/pixel-spacing consistency, multi-echo isolation (`--echo`), explicit component separation (`ComplexImageComponent`/`FrameType`/`ImageType`/`RescaleType`; untagged unsigned phase without component metadata cannot be inferred purely from pixel sign), and multi-volume completeness. Note: terminal first/last slice drops are caught via `acquisition.num_slices` (automatically populated by `protoqc init-profile`). - Image-level non-finite/blank/constant slice detection (across all 4D volumes), local sliding-median detrended adjacent correlation and neighbour-prediction error with 2-hop skip-correlation disambiguation (separating single corrupted slices from omitted-slice gaps), interior two-sided slice intensity jumps, duplicated slices, odd/even interleave modulation, 4D/b-shell temporal intensity dropout & non-finite detection (intensity-preserving single-volume corruption is outside intensity-based temporal dropout), and opt-in slab truncation. - **Localised quality effects (native-space mm tiles, 3D isotropic & 2D anisotropic)**: - Edge-excluded Immerkaer 70%-trimmed half-normal local noise & SNR (works even when air background is zeroed) plus non-zero Rayleigh air noise and 4D repeat-difference noise. - Edge-gated local sharpness loss (two-scale Parseval sharpness ratio, Marziliano edge-rise width, mid-band Hann FFT HFER), directional PE-vs-RO motion blur anisotropy, and calibrated air-background signal elevation. - Masked smooth relative-field signal voids (with attenuated-halo core recovery and enclosed sharp total-void 3D EDT detection), peripheral coil-element dropout, and B1 shading. - Per-slice 2D FFT RF spike/herringbone detection (zero-fill/support-edge verified) and background-air column/row zipper line detection across all 4D volumes. - Phase-encode Nyquist ghosting with readout-axis null control and readout-strip localisation across all 4D volumes. - Axis-aligned strong-edge Gibbs ringing oscillation maps. - **External masks (`--mask` / `mask.file`)**: Supplying an external mask scopes slice-integrity and tissue-domain local checks to the masked ROI (while background-air checks such as `zipper_line` and `pe_ghosting` continue to inspect the full background air region). Masks should tightly match imaged tissue: masks extending into zeroed background air, or broad EPI masks covering normal orbitofrontal/temporal susceptibility-dropout pockets, are evaluated as requested and can trigger `blank_slice` or `local_signal_void` findings, while very small ROIs under ~8 voxels per slice are more sensitive to head motion in 4D `temporal_slice_dropout`. - **Notes for 0.2.0**: Baselines calibrated with `protoqc/0.1.0` must be recalibrated (`protoqc calibrate`) due to version/algorithm provenance binding. Pass `-q` / `--quiet` to `protoqc run` if downstream scripts expect single-line stdout. ### Example Usage"
+        "description": "`protoqc` is a deterministic, protocol-customisable MRI quality control (QC) CLI supporting both NIfTI (+ BIDS JSON/`.bval`) and DICOM (classic single-frame and Enhanced MR multi-frame) inputs across `x86_64` and `aarch64`. Reports, TSV tables, HTML, and `.nii.gz` maps are byte-identical across repeated runs within the same container image and CPU architecture (cross-architecture `x86_64` vs `aarch64` floating-point rounding may differ at machine epsilon)."
     },
     "pycortex": {
         "apps": {
@@ -8082,7 +8100,7 @@
             "molecular imaging"
         ],
         "citation": "Galassi A, Norgaard M, Thomas AG, Gonzalez-Escamilla G, Svarer C, Rorden C, Matheson GJ, Knudsen GM, Innis RB, Ganz M, Eierud C, Bilgel M, Pernet C. PET2BIDS: a library for converting Positron Emission Tomography data to BIDS. Journal of Open Source Software. 2024;9(100):6067. doi:10.21105/joss.06067\n\nLi X, Morgan PS, Ashburner J, Smith J, Rorden C. The first step for neuroimaging data analysis: DICOM to NIfTI conversion. J Neurosci Methods. 2016;264:47-56. doi:10.1016/j.jneumeth.2016.03.001",
-        "description": "pypet2bids (OpenNeuroPET/PET2BIDS) converts source Positron Emission Tomography (PET) imaging data (DICOM and ECAT) and blood radioactivity measurements into the Brain Imaging Data Structure (BIDS). It bundles a modern `dcm2niix` (v1.0.20261029) so DICOM-to-BIDS conversion works out of the box. ### Included CLI Tools"
+        "description": "pypet2bids (OpenNeuroPET/PET2BIDS) converts source Positron Emission Tomography (PET) imaging data (DICOM and ECAT) and blood radioactivity measurements into the Brain Imaging Data Structure (BIDS). It bundles a modern `dcm2niix` (v1.0.20261029) so DICOM-to-BIDS conversion works out of the box."
     },
     "pypet2bids_arm64": {
         "apps": {
@@ -8098,7 +8116,7 @@
             "molecular imaging"
         ],
         "citation": "Galassi A, Norgaard M, Thomas AG, Gonzalez-Escamilla G, Svarer C, Rorden C, Matheson GJ, Knudsen GM, Innis RB, Ganz M, Eierud C, Bilgel M, Pernet C. PET2BIDS: a library for converting Positron Emission Tomography data to BIDS. Journal of Open Source Software. 2024;9(100):6067. doi:10.21105/joss.06067\n\nLi X, Morgan PS, Ashburner J, Smith J, Rorden C. The first step for neuroimaging data analysis: DICOM to NIfTI conversion. J Neurosci Methods. 2016;264:47-56. doi:10.1016/j.jneumeth.2016.03.001",
-        "description": "pypet2bids (OpenNeuroPET/PET2BIDS) converts source Positron Emission Tomography (PET) imaging data (DICOM and ECAT) and blood radioactivity measurements into the Brain Imaging Data Structure (BIDS). It bundles a modern `dcm2niix` (v1.0.20261029) so DICOM-to-BIDS conversion works out of the box. ### Included CLI Tools"
+        "description": "pypet2bids (OpenNeuroPET/PET2BIDS) converts source Positron Emission Tomography (PET) imaging data (DICOM and ECAT) and blood radioactivity measurements into the Brain Imaging Data Structure (BIDS). It bundles a modern `dcm2niix` (v1.0.20261029) so DICOM-to-BIDS conversion works out of the box."
     },
     "qmrlab": {
         "apps": {
@@ -8473,7 +8491,8 @@
             "quantitative imaging",
             "visualization",
             "workflows"
-        ]
+        ],
+        "description": "Quantiphyse is a volumetric medical-image viewer and analysis application. This recipe includes its ASL and Fabber plugins, OXASL Python extensions, and a minimal FSL backend with ASL models, image utilities, BET and FLIRT."
     },
     "quickshear": {
         "apps": {
@@ -9022,7 +9041,8 @@
             "cryo EM",
             "workflows"
         ],
-        "citation": "de la Rosa-Trevin JM, et al. Scipion: A software framework toward\nintegration, reproducibility and validation in 3D electron microscopy.\nJ Struct Biol. 2016;195(1):93-99. doi:10.1016/j.jsb.2016.04.010"
+        "citation": "de la Rosa-Trevin JM, et al. Scipion: A software framework toward\nintegration, reproducibility and validation in 3D electron microscopy.\nJ Struct Biol. 2016;195(1):93-99. doi:10.1016/j.jsb.2016.04.010",
+        "description": "Scipion is an image processing framework for cryo-electron microscopy that integrates cryo-EM packages into reproducible, traceable workflows via a graphical project manager or Python."
     },
     "segmentator": {
         "apps": {
@@ -9266,7 +9286,7 @@
             "optical imaging",
             "visualization"
         ],
-        "description": "Slideflow (Apache-2.0 core only, CPU PyTorch + libvips backend) provides whole-slide image reading, tile extraction, stain normalization, and deep learning workflows for computational dermatopathology. Non-commercial add-ons (`slideflow-noncommercial`, `triangle`) are intentionally excluded. ### Included CLI & Python Environment"
+        "description": "Slideflow (Apache-2.0 core only, CPU PyTorch + libvips backend) provides whole-slide image reading, tile extraction, stain normalization, and deep learning workflows for computational dermatopathology. Non-commercial add-ons (`slideflow-noncommercial`, `triangle`) are intentionally excluded."
     },
     "smartscope": {
         "apps": {
@@ -9414,7 +9434,7 @@
             "quantitative imaging",
             "spectroscopy"
         ],
-        "description": "Spectral Python (SPy) is a pure-Python module for processing hyperspectral and multispectral image cubes (ENVI I/O, spectral unmixing, PCA, and Spectral Angle Mapper classification) \u2014 suited for VIS-NIR skin chromophore and lesion hyperspectral imaging. ### Included CLI Tool"
+        "description": "Spectral Python (SPy) is a pure-Python module for processing hyperspectral and multispectral image cubes (ENVI I/O, spectral unmixing, PCA, and Spectral Angle Mapper classification) \u2014 suited for VIS-NIR skin chromophore and lesion hyperspectral imaging."
     },
     "spectral_arm64": {
         "apps": {
@@ -9429,7 +9449,7 @@
             "quantitative imaging",
             "spectroscopy"
         ],
-        "description": "Spectral Python (SPy) is a pure-Python module for processing hyperspectral and multispectral image cubes (ENVI I/O, spectral unmixing, PCA, and Spectral Angle Mapper classification) \u2014 suited for VIS-NIR skin chromophore and lesion hyperspectral imaging. ### Included CLI Tool"
+        "description": "Spectral Python (SPy) is a pure-Python module for processing hyperspectral and multispectral image cubes (ENVI I/O, spectral unmixing, PCA, and Spectral Angle Mapper classification) \u2014 suited for VIS-NIR skin chromophore and lesion hyperspectral imaging."
     },
     "spinalcordtoolbox": {
         "apps": {
@@ -9482,7 +9502,7 @@
             "spine"
         ],
         "citation": "De Leener B, L\u00e9vy S, Dupont SM, et al. SCT: Spinal Cord Toolbox, an open-source software for processing spinal cord MRI data. NeuroImage. 2017;145(Pt A):24-43. doi:10.1016/j.neuroimage.2016.10.009",
-        "description": "This packages upstream SCT 7.3. This is the CPU-only variant. Use spinalcordtoolbox_gpu for CUDA support. SCT tools process MRI data (NIfTI files) and can do fully automatic tasks such as: - Segmentation of the spinal cord and gray matter - Segmentation of pathologies (eg. multiple sclerosis lesions) - Detection of anatomical highlights (eg. ponto-medullary junction, spinal cord centerline, vertebral levels) - Registration to template, and deformation (eg. straightening) - Motion correction for diffusion and functional MRI time series Computation of quantitative MRI metrics (eg. diffusion tensor imaging, magnetization transfer) - Texture analysis (eg. grey level co-occurrence matrix) - Extraction of metrics within anatomical regions (eg. white matter tracts) SCT also has low-level tools: - Help out with manual labeling and segmentation with a Graphical User Interface (GUI) - GUI plugin for FSLeyes - Warping field creation and application - NIFTI volume manipulation tools for common operations"
+        "description": "Spinal Cord Toolbox (SCT) is an open-source suite for processing spinal cord MRI (NIfTI) data, including automatic cord, gray-matter, and lesion segmentation, vertebral labeling, template registration, motion correction, and quantitative MRI metric extraction."
     },
     "spm12": {
         "apps": {
@@ -9599,7 +9619,7 @@
             "machine learning",
             "optical imaging"
         ],
-        "description": "StarDist (CPU-only TensorFlow/Keras build, code-only without baked pretrained weights) performs star-convex polygon (2D) and polyhedron (3D) instance segmentation of nuclei and cells in H&E histopathology and fluorescence dermatology microscopy. ### Included CLI & Python Environment"
+        "description": "StarDist (CPU-only TensorFlow/Keras build, code-only without baked pretrained weights) performs star-convex polygon (2D) and polyhedron (3D) instance segmentation of nuclei and cells in H&E histopathology and fluorescence dermatology microscopy."
     },
     "startrack": {
         "apps": {
@@ -9865,6 +9885,11 @@
                 "version": "20261125",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "tiatoolbox 2.2.1": {
+                "version": "20261217",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -9878,6 +9903,11 @@
         "apps": {
             "tiatoolbox_arm64 2.1.3": {
                 "version": "20261125",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "tiatoolbox_arm64 2.2.1": {
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -10137,7 +10167,7 @@
             "image registration",
             "optical imaging"
         ],
-        "description": "VALIS (Virtual Alignment of pathoLogy Image Series) performs automated rigid and non-rigid registration of serial H&E, IHC, and multiplex dermatopathology whole-slide images using OpenCV contrib (`xfeatures2d`, `optflow`), `pyvips`, `SimpleITK`, and CPU PyTorch. Proprietary non-commercial Magic Leap SuperPoint/SuperGlue code and weights are intentionally omitted; open-licensed detectors/matchers (`VggFD`, `BriskFD`, `OrbFD`, `KazeFD`, `AkazeFD`, `DaisyFD`, `DiskFD`, `LightGlueMatcher`) are included. ### Included CLI & Python Environment"
+        "description": "VALIS (Virtual Alignment of pathoLogy Image Series) performs automated rigid and non-rigid registration of serial H&E, IHC, and multiplex dermatopathology whole-slide images using OpenCV contrib (`xfeatures2d`, `optflow`), `pyvips`, `SimpleITK`, and CPU PyTorch. Proprietary non-commercial Magic Leap SuperPoint/SuperGlue code and weights are intentionally omitted; open-licensed detectors/matchers (`VggFD`, `BriskFD`, `OrbFD`, `KazeFD`, `AkazeFD`, `DaisyFD`, `DiskFD`, `LightGlueMatcher`) are included."
     },
     "vertexwiser": {
         "apps": {
@@ -10509,7 +10539,7 @@
             "data organisation",
             "digital pathology"
         ],
-        "description": "`wsidicomizer` (IMI Bigpicture) reads proprietary whole-slide microscopy formats (`.svs`, `.ndpi`, `.mrxs`, `.czi`, `.tiff`) and converts them to standard DICOM VL Whole Slide Microscopy Image objects (DICOM Supplement 145). This container bundles OpenSlide 4.x (`openslide-bin` 4.0.1.2, `openslide-python` 1.4.7), `imagecodecs`, OpenJPEG, JPEG-LS (`pyjpegls` 1.5.1), and SIMD pyramid downsampling (`wsidicom-kernels`). ### Included CLI Tool"
+        "description": "`wsidicomizer` (IMI Bigpicture) reads proprietary whole-slide microscopy formats (`.svs`, `.ndpi`, `.mrxs`, `.czi`, `.tiff`) and converts them to standard DICOM VL Whole Slide Microscopy Image objects (DICOM Supplement 145). This container bundles OpenSlide 4.x (`openslide-bin` 4.0.1.2, `openslide-python` 1.4.7), `imagecodecs`, OpenJPEG, JPEG-LS (`pyjpegls` 1.5.1), and SIMD pyramid downsampling (`wsidicom-kernels`)."
     },
     "wsidicomizer_arm64": {
         "apps": {
@@ -10528,7 +10558,7 @@
             "data organisation",
             "digital pathology"
         ],
-        "description": "`wsidicomizer` (IMI Bigpicture) reads proprietary whole-slide microscopy formats (`.svs`, `.ndpi`, `.mrxs`, `.czi`, `.tiff`) and converts them to standard DICOM VL Whole Slide Microscopy Image objects (DICOM Supplement 145). This container bundles OpenSlide 4.x (`openslide-bin` 4.0.1.2, `openslide-python` 1.4.7), `imagecodecs`, OpenJPEG, JPEG-LS (`pyjpegls` 1.5.1), and SIMD pyramid downsampling (`wsidicom-kernels`). ### Included CLI Tool"
+        "description": "`wsidicomizer` (IMI Bigpicture) reads proprietary whole-slide microscopy formats (`.svs`, `.ndpi`, `.mrxs`, `.czi`, `.tiff`) and converts them to standard DICOM VL Whole Slide Microscopy Image objects (DICOM Supplement 145). This container bundles OpenSlide 4.x (`openslide-bin` 4.0.1.2, `openslide-python` 1.4.7), `imagecodecs`, OpenJPEG, JPEG-LS (`pyjpegls` 1.5.1), and SIMD pyramid downsampling (`wsidicom-kernels`)."
     },
     "xcpd": {
         "apps": {
@@ -10565,7 +10595,8 @@
         "categories": [
             "cryo EM"
         ],
-        "citation": "Strelak D, Jim\u00e9nez-Moreno A, Vilas JL, et al. Advances in Xmipp for cryo-electron microscopy: From Xmipp to Scipion. Molecules. 2021;26(20):6224. doi:10.3390/molecules26206224\n\nde la Rosa-Trev\u00edn JM, Ot\u00f3n J, Marabini R, Zald\u00edvar A, Vargas J, Carazo JM, et al. Xmipp 3.0: An improved software suite for image processing in electron microscopy. J Struct Biol. 2013;184(2):321-328. doi:10.1016/j.jsb.2013.09.015"
+        "citation": "Strelak D, Jim\u00e9nez-Moreno A, Vilas JL, et al. Advances in Xmipp for cryo-electron microscopy: From Xmipp to Scipion. Molecules. 2021;26(20):6224. doi:10.3390/molecules26206224\n\nde la Rosa-Trev\u00edn JM, Ot\u00f3n J, Marabini R, Zald\u00edvar A, Vargas J, Carazo JM, et al. Xmipp 3.0: An improved software suite for image processing in electron microscopy. J Struct Biol. 2013;184(2):321-328. doi:10.1016/j.jsb.2013.09.015",
+        "description": "Xmipp is a suite of image processing programs for cryo-electron microscopy: micrograph and particle handling, CTF estimation, 2D classification, 3D reconstruction, volume analysis, and metadata utilities."
     },
     "xnat": {
         "apps": {
