@@ -38,6 +38,16 @@
       "module": "jamovi",
       "version": "2.7.4"
     },
+    "neurovue": {
+      "title": "NeuroVue",
+      "icon": "https://raw.githubusercontent.com/NeuroDesk/neurocontainers/main/recipes/neurovue/icon.svg",
+      "startup_command": "neurovue start",
+      "startup_timeout": 60,
+      "description": "View NIfTI brain volumes and BIDS datasets in the browser",
+      "port": 8090,
+      "module": "neurovue",
+      "version": "0.2.15"
+    },
     "openrefine": {
       "title": "OpenRefine",
       "icon": "https://raw.githubusercontent.com/NeuroDesk/neurocontainers/main/recipes/openrefine/icon.svg",
@@ -56,7 +66,7 @@
       "description": "Browser-based Quantitative Susceptibility Mapping using WebAssembly",
       "port": 3001,
       "module": "qsmbly",
-      "version": "0.32.0"
+      "version": "0.33.0"
     },
     "rstudio": {
       "title": "RStudio Server",
