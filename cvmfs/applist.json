@@ -121,6 +121,12 @@
             ]
         },
         {
+            "application": "afni_26.3.17_20261215",
+            "categories": [
+                "functional imaging"
+            ]
+        },
+        {
             "application": "aidamri_1.1_20210708",
             "categories": [
                 "diffusion imaging",
@@ -392,6 +398,14 @@
         },
         {
             "application": "aslprep_26.0.3_20260911",
+            "categories": [
+                "arterial spin labelling",
+                "quantitative imaging",
+                "workflows"
+            ]
+        },
+        {
+            "application": "aslprep_26.1.0_20261216",
             "categories": [
                 "arterial spin labelling",
                 "quantitative imaging",
@@ -1430,13 +1444,13 @@
             ]
         },
         {
-            "application": "code_240320_20261210",
+            "application": "code_240320_20261217",
             "categories": [
                 "programming"
             ]
         },
         {
-            "application": "code_arm64_240320_20261210",
+            "application": "code_arm64_240320_20261217",
             "categories": [
                 "programming"
             ]
@@ -1554,7 +1568,7 @@
             ]
         },
         {
-            "application": "cryosparc_1.0.0_20261204",
+            "application": "cryosparc_1.0.0_20261217",
             "categories": [
                 "cryo EM"
             ]
@@ -2241,6 +2255,13 @@
             ]
         },
         {
+            "application": "enigmatoolbox_3.0.1_20261217",
+            "categories": [
+                "statistics",
+                "visualization"
+            ]
+        },
+        {
             "application": "ep3d_1.0.0_20261029",
             "categories": [
                 "image reconstruction",
@@ -2467,6 +2488,13 @@
         },
         {
             "application": "fmriprep_25.2.8_20261203",
+            "categories": [
+                "functional imaging",
+                "workflows"
+            ]
+        },
+        {
+            "application": "fmriprep_26.0.0_20261216",
             "categories": [
                 "functional imaging",
                 "workflows"
@@ -2990,7 +3018,23 @@
             ]
         },
         {
+            "application": "histo2mri_0.2.0_20261216",
+            "categories": [
+                "bids apps",
+                "digital pathology",
+                "image registration"
+            ]
+        },
+        {
             "application": "histo2mri_arm64_0.1.0_20261201",
+            "categories": [
+                "bids apps",
+                "digital pathology",
+                "image registration"
+            ]
+        },
+        {
+            "application": "histo2mri_arm64_0.2.0_20261216",
             "categories": [
                 "bids apps",
                 "digital pathology",
@@ -3135,7 +3179,21 @@
             ]
         },
         {
+            "application": "isic-cli_13.0.0_20261217",
+            "categories": [
+                "data organisation",
+                "optical imaging"
+            ]
+        },
+        {
             "application": "isic-cli_arm64_12.8.0_20261125",
+            "categories": [
+                "data organisation",
+                "optical imaging"
+            ]
+        },
+        {
+            "application": "isic-cli_arm64_13.0.0_20261217",
             "categories": [
                 "data organisation",
                 "optical imaging"
@@ -3547,7 +3605,7 @@
             ]
         },
         {
-            "application": "maestro_20260803_20261211",
+            "application": "maestro_20260803_20261212",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -3872,13 +3930,13 @@
             ]
         },
         {
-            "application": "mne_1.13.2_20261210",
+            "application": "mne_1.13.2_20261217",
             "categories": [
                 "electrophysiology"
             ]
         },
         {
-            "application": "mne_arm64_1.13.2_20261210",
+            "application": "mne_arm64_1.13.2_20261217",
             "categories": [
                 "electrophysiology"
             ]
@@ -3891,14 +3949,14 @@
             ]
         },
         {
-            "application": "mneextended_1.2.0_20261211",
+            "application": "mneextended_1.2.0_20261215",
             "categories": [
                 "electrophysiology",
                 "programming"
             ]
         },
         {
-            "application": "mneextended_arm64_1.2.0_20261211",
+            "application": "mneextended_arm64_1.2.0_20261215",
             "categories": [
                 "electrophysiology",
                 "programming"
@@ -3949,7 +4007,7 @@
             ]
         },
         {
-            "application": "mp2ragedenoise_0.1.0_20261124",
+            "application": "mp2ragedenoise_0.1.0_20261217",
             "categories": [
                 "image reconstruction"
             ]
@@ -4174,7 +4232,7 @@
             ]
         },
         {
-            "application": "mrtrix3src_latest_20261210",
+            "application": "mrtrix3src_latest_20261215",
             "categories": [
                 "diffusion imaging"
             ]
@@ -4198,7 +4256,7 @@
             ]
         },
         {
-            "application": "musclemap_1.4.0_20261029",
+            "application": "musclemap_1.4.0_20261217",
             "categories": [
                 "body"
             ]
@@ -4286,7 +4344,26 @@
             ]
         },
         {
+            "application": "neurovue_0.2.14_20261217",
+            "categories": [
+                "visualization"
+            ]
+        },
+        {
+            "application": "neurovue_0.2.15_20261216",
+            "categories": [
+                "visualization"
+            ]
+        },
+        {
             "application": "nextflow_26.10.7_20261124",
+            "categories": [
+                "programming",
+                "workflows"
+            ]
+        },
+        {
+            "application": "nextflow_26.10.8_20261212",
             "categories": [
                 "programming",
                 "workflows"
@@ -4300,7 +4377,20 @@
             ]
         },
         {
+            "application": "nextflow_arm64_26.10.8_20261212",
+            "categories": [
+                "programming",
+                "workflows"
+            ]
+        },
+        {
             "application": "nextpyp_0.7.3_20261118",
+            "categories": [
+                "cryo EM"
+            ]
+        },
+        {
+            "application": "nextpyp_0.7.4_20261217",
             "categories": [
                 "cryo EM"
             ]
@@ -4347,7 +4437,19 @@
             ]
         },
         {
+            "application": "niftyreg_2.1.3_20261215",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
             "application": "niftyreg_arm64_2.1.2_20261003",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
+            "application": "niftyreg_arm64_2.1.3_20261215",
             "categories": [
                 "image registration"
             ]
@@ -4438,6 +4540,12 @@
         },
         {
             "application": "nipype_1.11.0_20261030",
+            "categories": [
+                "workflows"
+            ]
+        },
+        {
+            "application": "nipype_1.12.0_20261217",
             "categories": [
                 "workflows"
             ]
@@ -4564,7 +4672,7 @@
             ]
         },
         {
-            "application": "openmsk_0.2.0_20261024",
+            "application": "openmsk_0.2.0_20261216",
             "categories": [
                 "image segmentation",
                 "quantitative imaging"
@@ -4783,7 +4891,7 @@
             ]
         },
         {
-            "application": "postgresanalytics_18.7.0_20261210",
+            "application": "postgresanalytics_18.7.0_20261212",
             "categories": [
                 "data organisation",
                 "programming",
@@ -4791,7 +4899,7 @@
             ]
         },
         {
-            "application": "postgresanalytics_arm64_18.7.0_20261210",
+            "application": "postgresanalytics_arm64_18.7.0_20261212",
             "categories": [
                 "data organisation",
                 "programming",
@@ -4827,7 +4935,7 @@
             ]
         },
         {
-            "application": "prostatefiducialseg_8.0.4_20261206",
+            "application": "prostatefiducialseg_8.0.4_20261216",
             "categories": [
                 "body",
                 "image segmentation"
@@ -5027,6 +5135,12 @@
             ]
         },
         {
+            "application": "qsmbly_0.33.0_20261212",
+            "categories": [
+                "structural imaging"
+            ]
+        },
+        {
             "application": "qsmbly_0.4.0_20260211",
             "categories": [
                 "structural imaging"
@@ -5052,6 +5166,12 @@
         },
         {
             "application": "qsmbly_arm64_0.32.0_20261209",
+            "categories": [
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "qsmbly_arm64_0.33.0_20261212",
             "categories": [
                 "structural imaging"
             ]
@@ -5127,7 +5247,7 @@
             ]
         },
         {
-            "application": "qsmxt_13.2.0_20261211",
+            "application": "qsmxt_13.2.0_20261217",
             "categories": [
                 "image reconstruction",
                 "phase processing",
@@ -5387,7 +5507,7 @@
             ]
         },
         {
-            "application": "qsmxt_arm64_13.2.0_20261211",
+            "application": "qsmxt_arm64_13.2.0_20261217",
             "categories": [
                 "image reconstruction",
                 "phase processing",
@@ -5542,7 +5662,21 @@
             ]
         },
         {
+            "application": "rclone_1.76.1_20261213",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
             "application": "rclone_arm64_1.76.0_20261124",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
+            "application": "rclone_arm64_1.76.1_20261213",
             "categories": [
                 "data organisation",
                 "workflows"
@@ -6168,7 +6302,7 @@
             ]
         },
         {
-            "application": "synthseg_8.2.0_20261025",
+            "application": "synthseg_8.2.0_20261216",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -6177,6 +6311,14 @@
         },
         {
             "application": "synthseg_8.2.1_20260916",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "synthseg_8.3.0_20261217",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -6198,6 +6340,13 @@
             ]
         },
         {
+            "application": "synthstrip_8.3.0_20261213",
+            "categories": [
+                "image segmentation",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "synthstrip_arm64_8.2.0_20261014",
             "categories": [
                 "image segmentation",
@@ -6205,7 +6354,14 @@
             ]
         },
         {
-            "application": "synthstroke_0.0.0_20261031",
+            "application": "synthstrip_arm64_8.3.0_20261213",
+            "categories": [
+                "image segmentation",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "synthstroke_0.0.0_20261214",
             "categories": [
                 "image segmentation"
             ]
@@ -6250,7 +6406,23 @@
             ]
         },
         {
+            "application": "tiatoolbox_2.2.1_20261217",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning"
+            ]
+        },
+        {
             "application": "tiatoolbox_arm64_2.1.3_20261125",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning"
+            ]
+        },
+        {
+            "application": "tiatoolbox_arm64_2.2.1_20261217",
             "categories": [
                 "digital pathology",
                 "image segmentation",
@@ -6624,6 +6796,13 @@
             ]
         },
         {
+            "application": "webknossos_5.3.2_20261213",
+            "categories": [
+                "data organisation",
+                "visualization"
+            ]
+        },
+        {
             "application": "wftfi_1.0.0_20261014",
             "categories": [
                 "phase processing",
@@ -6694,7 +6873,21 @@
             ]
         },
         {
+            "application": "wsidicomizer_0.33.0_20261214",
+            "categories": [
+                "data organisation",
+                "digital pathology"
+            ]
+        },
+        {
             "application": "wsidicomizer_arm64_0.32.0_20261125",
+            "categories": [
+                "data organisation",
+                "digital pathology"
+            ]
+        },
+        {
+            "application": "wsidicomizer_arm64_0.33.0_20261214",
             "categories": [
                 "data organisation",
                 "digital pathology"
