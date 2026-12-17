@@ -526,6 +526,11 @@
                 "version": "20260911",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "aslprep 26.1.0": {
+                "version": "20261216",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -2237,7 +2242,7 @@
     "cryosparc": {
         "apps": {
             "cryosparc 1.0.0": {
-                "version": "20261204",
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -3577,6 +3582,11 @@
                 "version": "20261203",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "fmriprep 26.0.0": {
+                "version": "20261216",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -4339,20 +4349,9 @@
                 "version": "20261201",
                 "exec": "",
                 "apptainer_args": []
-            }
-        },
-        "categories": [
-            "bids apps",
-            "digital pathology",
-            "image registration"
-        ],
-        "citation": "Pittayapong S, Bachrat\u00e1 B, Erber I, Endmayr V, Menard C, Bogner W,\nH\u00f6ftberger R, Hametner S, Grabner G. Single-Section Histology-MRI Brain\nRegistration: An Automated 2D-to-3D Approach Without Auxiliary Data.\nhttps://github.com/spittayapong/histo2mri",
-        "description": "Registration of 2D histology sections to a 3D MRI volume. For each section histo2mri estimates the corresponding, potentially curved surface in MRI space and resamples both images onto it, giving bidirectional coordinate mapping. Works on single images or a BIDS dataset. The container also includes cleanslide, so raw histology can be cleaned before registration with --cleanslide. Runs on CPU; on x86_64, CUDA 13.2 PyTorch is included so GPU acceleration is used when started with NVIDIA support and a compatible CUDA 13 driver (falling back to CPU otherwise; aarch64 uses CPU PyTorch)."
-    },
-    "histo2mri_arm64": {
-        "apps": {
-            "histo2mri_arm64 0.1.0": {
-                "version": "20261201",
+            },
+            "histo2mri 0.2.0": {
+                "version": "20261216",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4363,7 +4362,28 @@
             "image registration"
         ],
         "citation": "Pittayapong S, Bachrat\u00e1 B, Erber I, Endmayr V, Menard C, Bogner W,\nH\u00f6ftberger R, Hametner S, Grabner G. Single-Section Histology-MRI Brain\nRegistration: An Automated 2D-to-3D Approach Without Auxiliary Data.\nhttps://github.com/spittayapong/histo2mri",
-        "description": "Registration of 2D histology sections to a 3D MRI volume. For each section histo2mri estimates the corresponding, potentially curved surface in MRI space and resamples both images onto it, giving bidirectional coordinate mapping. Works on single images or a BIDS dataset. The container also includes cleanslide, so raw histology can be cleaned before registration with --cleanslide. Runs on CPU; on x86_64, CUDA 13.2 PyTorch is included so GPU acceleration is used when started with NVIDIA support and a compatible CUDA 13 driver (falling back to CPU otherwise; aarch64 uses CPU PyTorch)."
+        "description": "Registration of 2D histology sections to a 3D MRI volume. For each section histo2mri estimates the corresponding, potentially curved surface in MRI space and resamples both images onto it, giving bidirectional coordinate mapping. Works on single images or a BIDS dataset. The container also includes cleanslide, so raw histology can be cleaned before registration with --cleanslide. Runs on CPU; on x86_64, CUDA 13.2 PyTorch is included so GPU acceleration is used when started with NVIDIA support and a compatible CUDA 13 driver (falling back to CPU otherwise; aarch64 uses CPU PyTorch). A raw T1w head scan can be prepared for registration with the preprocess-mri subcommand or the --preprocess-mri flag: N4 bias correction, a SynthSeg 2.0 brain mask (ONNX Runtime on CPU), masking, crop and, for anisotropic voxels, isotropic resampling. The SynthSeg 2.0 model is included and set through HISTO2MRI_SYNTHSEG_MODEL, so no download is needed at runtime."
+    },
+    "histo2mri_arm64": {
+        "apps": {
+            "histo2mri_arm64 0.1.0": {
+                "version": "20261201",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "histo2mri_arm64 0.2.0": {
+                "version": "20261216",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "bids apps",
+            "digital pathology",
+            "image registration"
+        ],
+        "citation": "Pittayapong S, Bachrat\u00e1 B, Erber I, Endmayr V, Menard C, Bogner W,\nH\u00f6ftberger R, Hametner S, Grabner G. Single-Section Histology-MRI Brain\nRegistration: An Automated 2D-to-3D Approach Without Auxiliary Data.\nhttps://github.com/spittayapong/histo2mri",
+        "description": "Registration of 2D histology sections to a 3D MRI volume. For each section histo2mri estimates the corresponding, potentially curved surface in MRI space and resamples both images onto it, giving bidirectional coordinate mapping. Works on single images or a BIDS dataset. The container also includes cleanslide, so raw histology can be cleaned before registration with --cleanslide. Runs on CPU; on x86_64, CUDA 13.2 PyTorch is included so GPU acceleration is used when started with NVIDIA support and a compatible CUDA 13 driver (falling back to CPU otherwise; aarch64 uses CPU PyTorch). A raw T1w head scan can be prepared for registration with the preprocess-mri subcommand or the --preprocess-mri flag: N4 bias correction, a SynthSeg 2.0 brain mask (ONNX Runtime on CPU), masking, crop and, for anisotropic voxels, isotropic resampling. The SynthSeg 2.0 model is included and set through HISTO2MRI_SYNTHSEG_MODEL, so no download is needed at runtime."
     },
     "histoqc": {
         "apps": {
@@ -5531,7 +5551,7 @@
     "maestro": {
         "apps": {
             "maestro 20260803": {
-                "version": "20261211",
+                "version": "20261212",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6131,7 +6151,7 @@
                 "apptainer_args": []
             },
             "mneextended 1.2.0": {
-                "version": "20261211",
+                "version": "20261215",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6146,7 +6166,7 @@
     "mneextended_arm64": {
         "apps": {
             "mneextended_arm64 1.2.0": {
-                "version": "20261211",
+                "version": "20261215",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6847,10 +6867,33 @@
         "citation": "Siddhartha Dhiman, Joshua B Teves, Kathryn E Thorn, Emilie T McKinnon,\nHunter G Moss, Vitria Adisetiyo, Benjamin Ades-Aron, Jelle Veraart, Jenny Chen,\nEls Fieremans, Andreana Benitez, Joseph A Helpern, Jens H Jensen. PyDesigner: A\nPythonic Implementation of the DESIGNER Pipeline for Diffusion Tensor and\nDiffusional Kurtosis Imaging. bioRxiv 2021.10.20.465189. doi:\nhttps://doi.org/10.1101/2021.10.20.465189```\n\nLicense: Custom license non-commerical, non-clinical care: https://github.com/muscbridge/PyDesigner?tab=License-1-ov-file#readme\n\n----------------------------------",
         "description": "PyD is an installable Python package designed to perform pre- and post- processing of dMRI acquisitions."
     },
+    "neurovue": {
+        "apps": {
+            "neurovue 0.2.14": {
+                "version": "20261217",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "neurovue 0.2.15": {
+                "version": "20261216",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "visualization"
+        ],
+        "description": "NeuroVue is a viewer for NIfTI brain volumes and BIDS datasets, rendered with NiiVue (WebGL2, with WebGPU where available). This container runs its web version: a small server that serves the viewer UI and the volumes you open, which you browse from the server's file picker."
+    },
     "nextflow": {
         "apps": {
             "nextflow 26.10.7": {
                 "version": "20261124",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "nextflow 26.10.8": {
+                "version": "20261212",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6866,6 +6909,11 @@
         "apps": {
             "nextflow_arm64 26.10.7": {
                 "version": "20261124",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "nextflow_arm64 26.10.8": {
+                "version": "20261212",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6960,6 +7008,11 @@
                 "version": "20261003",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "niftyreg 2.1.3": {
+                "version": "20261215",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -6971,6 +7024,11 @@
         "apps": {
             "niftyreg_arm64 2.1.2": {
                 "version": "20261003",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "niftyreg_arm64 2.1.3": {
+                "version": "20261215",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7331,7 +7389,7 @@
                 "apptainer_args": []
             },
             "openmsk 0.2.0": {
-                "version": "20261024",
+                "version": "20261216",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7750,7 +7808,7 @@
     "postgresanalytics": {
         "apps": {
             "postgresanalytics 18.7.0": {
-                "version": "20261210",
+                "version": "20261212",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7765,7 +7823,7 @@
     "postgresanalytics_arm64": {
         "apps": {
             "postgresanalytics_arm64 18.7.0": {
-                "version": "20261210",
+                "version": "20261212",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7810,7 +7868,7 @@
                 "apptainer_args": []
             },
             "prostatefiducialseg 8.0.4": {
-                "version": "20261206",
+                "version": "20261216",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8123,6 +8181,11 @@
                 "exec": "",
                 "apptainer_args": []
             },
+            "qsmbly 0.33.0": {
+                "version": "20261212",
+                "exec": "",
+                "apptainer_args": []
+            },
             "qsmbly 0.4.0": {
                 "version": "20260211",
                 "exec": "",
@@ -8153,6 +8216,11 @@
             },
             "qsmbly_arm64 0.32.0": {
                 "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qsmbly_arm64 0.33.0": {
+                "version": "20261212",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8580,6 +8648,11 @@
                 "version": "20261124",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "rclone 1.76.1": {
+                "version": "20261213",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -8592,6 +8665,11 @@
         "apps": {
             "rclone_arm64 1.76.0": {
                 "version": "20261124",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "rclone_arm64 1.76.1": {
+                "version": "20261213",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9595,12 +9673,17 @@
     "synthseg": {
         "apps": {
             "synthseg 8.2.0": {
-                "version": "20261025",
+                "version": "20261216",
                 "exec": "",
                 "apptainer_args": []
             },
             "synthseg 8.2.1": {
                 "version": "20260916",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "synthseg 8.3.0": {
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9611,7 +9694,7 @@
             "structural imaging"
         ],
         "citation": "@article{Billot2023,\nauthor = {Billot, Benjamin and Greve, Douglas N. and Puonti, Oula and Thielscher, Axel and Van Leemput, Koen and Fischl, Bruce and Dalca, Adrian V. and Iglesias, Juan Eugenio},\ntitle = {{SynthSeg: Segmentation of brain MRI scans of any contrast and resolution without retraining}},\njournal = {Medical Image Analysis},\nvolume = {86},\npages = {102789},\nyear = {2023},\ndoi = {10.1016/j.media.2023.102789}\n}\n\n@article{Billot2023pnas,\nauthor = {Billot, Benjamin and Magdamo, Colin and Cheng, You and Arnold, Steven E. and Das, Sudeshna and Iglesias, Juan Eugenio},\ntitle = {{Robust machine learning segmentation for large-scale analysis of heterogeneous clinical brain MRI datasets}},\njournal = {Proceedings of the National Academy of Sciences},\nvolume = {120},\nnumber = {9},\npages = {e2216399120},\nyear = {2023},\ndoi = {10.1073/pnas.2216399120}\n}",
-        "description": "SynthSeg is a contrast- and resolution-agnostic brain MRI segmentation tool. It is trained on synthetic data generated with domain randomisation, so a single network segments scans of any contrast and resolution without retraining or preprocessing. This container packages `mri_synthseg` and the trained weights from FreeSurfer 8.2.0: SynthSeg 2.0 (default), SynthSeg 1.0 (`--v1`), SynthSeg-robust (`--robust`), the cortical parcellation and QC networks, and Photo-SynthSeg 1.0 (`--photo`). Only that subtree is installed, so this is much smaller than a full FreeSurfer image. Segmentation runs at 1 mm isotropic regardless of the input resolution. Pass `--keepgeom` to resample the label map back onto the input grid."
+        "description": "SynthSeg is a contrast- and resolution-agnostic brain MRI segmentation tool. It is trained on synthetic data generated with domain randomisation, so a single network segments scans of any contrast and resolution without retraining or preprocessing. This container packages `mri_synthseg` and the trained weights from FreeSurfer 8.3.0: SynthSeg 2.0 (default), SynthSeg 1.0 (`--v1`), SynthSeg-robust (`--robust`), the cortical parcellation and QC networks, and Photo-SynthSeg 1.0 (`--photo`). Only that subtree is installed, so this is much smaller than a full FreeSurfer image. Segmentation runs at 1 mm isotropic regardless of the input resolution. Pass `--keepgeom` to resample the label map back onto the input grid."
     },
     "synthstrip": {
         "apps": {
@@ -9622,6 +9705,11 @@
             },
             "synthstrip 8.2.0": {
                 "version": "20261014",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "synthstrip 8.3.0": {
+                "version": "20261213",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9639,6 +9727,11 @@
                 "version": "20261014",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "synthstrip_arm64 8.3.0": {
+                "version": "20261213",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -9651,7 +9744,7 @@
     "synthstroke": {
         "apps": {
             "synthstroke 0.0.0": {
-                "version": "20261031",
+                "version": "20261214",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -10243,6 +10336,11 @@
                 "version": "20261201",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "webknossos 5.3.2": {
+                "version": "20261213",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -10365,6 +10463,11 @@
                 "version": "20261125",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "wsidicomizer 0.33.0": {
+                "version": "20261214",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -10377,6 +10480,11 @@
         "apps": {
             "wsidicomizer_arm64 0.32.0": {
                 "version": "20261125",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "wsidicomizer_arm64 0.33.0": {
+                "version": "20261214",
                 "exec": "",
                 "apptainer_args": []
             }
