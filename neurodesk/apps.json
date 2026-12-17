@@ -186,6 +186,16 @@
                 "version": "20261204",
                 "exec": "suma",
                 "apptainer_args": []
+            },
+            "afni 26.3.17": {
+                "version": "20261215",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "sumaGUI-afni 26.3.17": {
+                "version": "20261215",
+                "exec": "suma",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -2008,7 +2018,7 @@
                 "exec": ""
             },
             "code 240320": {
-                "version": "20261210",
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2021,7 +2031,7 @@
     "code_arm64": {
         "apps": {
             "code_arm64 240320": {
-                "version": "20261210",
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -3263,6 +3273,21 @@
         ],
         "citation": "Park, G., Hong, J., Duffy, B. A., Lee, J. M., & Kim, H. (2021). White matter\nhyperintensities segmentation using the ensemble U-Net with multi-scale highlighting\nforegrounds. NeuroImage, 237, 118140.\n\nM. Jenkinson, C.F. Beckmann, T.E. Behrens, M.W. Woolrich, S.M. Smith. FSL.\nNeuroImage, 62:782-90, 2012.",
         "description": "Enigma-PD-WML segments White Matter Lesions (WML) from a subject's T1-weighted and FLAIR MRI images acquired in the same scanning session. It combines FSL (fsl_anat, bet, flirt, fnirt, fast, bianca) for pre-/post-processing with UNet-pgs for the deep-learning segmentation, and expects the input data in BIDS format. Lesion maps are produced in native and MNI standard space, split into periventricular and deep white matter lesions, together with per-session zip files, lesion volume CSVs and an HTML quality-control report. The pipeline always operates on the dataset mounted at `/data`, so run it from your top-level BIDS directory with that directory bound to `/data`:"
+    },
+    "enigmatoolbox": {
+        "apps": {
+            "enigmatoolbox 3.0.1": {
+                "version": "20261217",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "statistics",
+            "visualization"
+        ],
+        "citation": "Larivi\u00e8re S, Paquola C, Park B, Royer J, Wang Y, Benkarim O, Vos de Wael R, Valk SL, Thomopoulos SI, Kirschner M, Lewis LB, Evans AC, Sisodiya SM, McDonald CR, Thompson PM, Bernhardt BC. The ENIGMA Toolbox: multiscale neural contextualization of multisite neuroimaging datasets. Nature Methods. 2021;18(7):698-700. doi:10.1038/s41592-021-01186-4",
+        "description": "The ENIGMA Toolbox is a Python library for the ENIGMA consortium's\nmultisite neuroimaging data. It bundles ENIGMA case-control summary\nstatistics, cortical and subcortical surface templates (fsaverage5,\nfsaverage, conte69), parcellations, and HCP-derived structural and\nfunctional connectivity matrices, with functions for surface mapping,\nspin and shuffle permutation tests, hub and epicenter analyses,\ncross-disorder comparisons, and cortical/subcortical surface rendering\nthrough VTK."
     },
     "ep3d": {
         "apps": {
@@ -4624,6 +4649,11 @@
                 "version": "20261125",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "isic-cli 13.0.0": {
+                "version": "20261217",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -4636,6 +4666,11 @@
         "apps": {
             "isic-cli_arm64 12.8.0": {
                 "version": "20261125",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "isic-cli_arm64 13.0.0": {
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6118,7 +6153,7 @@
                 "apptainer_args": []
             },
             "mne 1.13.2": {
-                "version": "20261210",
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6132,7 +6167,7 @@
     "mne_arm64": {
         "apps": {
             "mne_arm64 1.13.2": {
-                "version": "20261210",
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6282,7 +6317,7 @@
     "mp2ragedenoise": {
         "apps": {
             "mp2ragedenoise 0.1.0": {
-                "version": "20261124",
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6570,7 +6605,7 @@
     "mrtrix3src": {
         "apps": {
             "mrtrix3src latest": {
-                "version": "20261210",
+                "version": "20261215",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6607,7 +6642,7 @@
                 "apptainer_args": []
             },
             "musclemap 1.4.0": {
-                "version": "20261029",
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8268,7 +8303,7 @@
                 "apptainer_args": []
             },
             "qsmxt 13.2.0": {
-                "version": "20261211",
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -8405,7 +8440,7 @@
                 "apptainer_args": []
             },
             "qsmxt_arm64 13.2.0": {
-                "version": "20261211",
+                "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
             }
