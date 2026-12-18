@@ -7459,6 +7459,11 @@
                 "version": "20261216",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "openmsk 0.2.1": {
+                "version": "20261218",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
