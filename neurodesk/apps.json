@@ -5605,12 +5605,9 @@
     "matlab": {
         "apps": {
             "matlab 2022a": {
-                "version": "20231207",
-                "exec": ""
-            },
-            "matlabGUI-matlab 2022a": {
-                "version": "20231207",
-                "exec": "matlab"
+                "version": "20261218",
+                "exec": "",
+                "apptainer_args": []
             },
             "matlab 2022b": {
                 "version": "20250124",
@@ -6287,6 +6284,11 @@
                 "version": "20261124",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "moosez 4.0.1": {
+                "version": "20261218",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -6302,6 +6304,11 @@
         "apps": {
             "moosez_arm64 3.2.2": {
                 "version": "20261124",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "moosez_arm64 4.0.1": {
+                "version": "20261218",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -10489,6 +10496,11 @@
             },
             "whitematterlesions 0.5.20261119": {
                 "version": "20261209",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "whitematterlesions 0.6.20261218": {
+                "version": "20261218",
                 "exec": "",
                 "apptainer_args": []
             }
