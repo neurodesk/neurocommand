@@ -3613,7 +3613,7 @@
             ]
         },
         {
-            "application": "matlab_2022a_20231207",
+            "application": "matlab_2022a_20261218",
             "categories": [
                 "machine learning",
                 "programming"
@@ -3723,7 +3723,23 @@
             ]
         },
         {
+            "application": "meganorm_0.2.3_20261218",
+            "categories": [
+                "electrophysiology",
+                "machine learning",
+                "statistics"
+            ]
+        },
+        {
             "application": "meganorm_arm64_0.2.2_20261012",
+            "categories": [
+                "electrophysiology",
+                "machine learning",
+                "statistics"
+            ]
+        },
+        {
+            "application": "meganorm_arm64_0.2.3_20261218",
             "categories": [
                 "electrophysiology",
                 "machine learning",
@@ -3930,13 +3946,13 @@
             ]
         },
         {
-            "application": "mne_1.13.2_20261217",
+            "application": "mne_1.13.2_20261218",
             "categories": [
                 "electrophysiology"
             ]
         },
         {
-            "application": "mne_arm64_1.13.2_20261217",
+            "application": "mne_arm64_1.13.2_20261218",
             "categories": [
                 "electrophysiology"
             ]
@@ -3949,14 +3965,14 @@
             ]
         },
         {
-            "application": "mneextended_1.2.0_20261215",
+            "application": "mneextended_1.2.0_20261218",
             "categories": [
                 "electrophysiology",
                 "programming"
             ]
         },
         {
-            "application": "mneextended_arm64_1.2.0_20261215",
+            "application": "mneextended_arm64_1.2.0_20261218",
             "categories": [
                 "electrophysiology",
                 "programming"
@@ -3992,7 +4008,25 @@
             ]
         },
         {
+            "application": "moosez_4.0.1_20261218",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "molecular imaging",
+                "preclinical imaging"
+            ]
+        },
+        {
             "application": "moosez_arm64_3.2.2_20261124",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "molecular imaging",
+                "preclinical imaging"
+            ]
+        },
+        {
+            "application": "moosez_arm64_4.0.1_20261218",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -4232,7 +4266,7 @@
             ]
         },
         {
-            "application": "mrtrix3src_latest_20261215",
+            "application": "mrtrix3src_latest_20261218",
             "categories": [
                 "diffusion imaging"
             ]
@@ -4673,6 +4707,13 @@
         },
         {
             "application": "openmsk_0.2.0_20261216",
+            "categories": [
+                "image segmentation",
+                "quantitative imaging"
+            ]
+        },
+        {
+            "application": "openmsk_0.2.1_20261218",
             "categories": [
                 "image segmentation",
                 "quantitative imaging"
@@ -6860,6 +6901,13 @@
         },
         {
             "application": "whitematterlesions_0.5.20261119_20261209",
+            "categories": [
+                "image segmentation",
+                "machine learning"
+            ]
+        },
+        {
+            "application": "whitematterlesions_0.6.20261218_20261218",
             "categories": [
                 "image segmentation",
                 "machine learning"
