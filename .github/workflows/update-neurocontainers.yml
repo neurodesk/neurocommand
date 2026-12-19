@@ -2,7 +2,7 @@ name: Update neurocontainers
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '17 */2 * * *'
   workflow_dispatch:
   push:
     branches:
@@ -88,7 +88,30 @@ jobs:
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
         python-version: "3.12"
+    - name: Check whether CVMFS metadata publish is needed
+      id: check_pending
+      if: github.event_name == 'schedule'
+      env:
+        GH_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+      run: |
+        set -euo pipefail
+        python3 cvmfs/generate_metadata.py --applist cvmfs/applist.json
+        needs_publish="false"
+        if ! git diff --quiet -- cvmfs/log.txt cvmfs/applist.json; then
+          needs_publish="true"
+        else
+          open_pr="$(gh pr list --base main --head bot/cvmfs-metadata --state open --json number --jq '.[0].number // empty')"
+          if [[ -n "$open_pr" ]]; then
+            needs_publish="true"
+          fi
+        fi
+        git checkout -- cvmfs/log.txt cvmfs/applist.json
+        echo "needs_publish=$needs_publish" >> "$GITHUB_OUTPUT"
+        if [[ "$needs_publish" != "true" ]]; then
+          echo "[INFO] CVMFS metadata is already up to date with main; skipping CVMFS client install."
+        fi
     - name: Install the CVMFS client
+      if: github.event_name != 'schedule' || steps.check_pending.outputs.needs_publish == 'true'
       uses: cvmfs-contrib/github-action-cvmfs@d705955b32075b4b0178f3a0160b6fe527483cf8
       with:
         cvmfs_repositories: ''
@@ -96,6 +119,7 @@ jobs:
         cvmfs_server_url: http://stratum0.neurodesk.cloud.edu.au/cvmfs/@fqrn@
         cvmfs_auto_update: 'no'
     - name: Publish CVMFS metadata for the uploaded revision
+      if: github.event_name != 'schedule' || steps.check_pending.outputs.needs_publish == 'true'
       env:
         GH_TOKEN: ${{ secrets.ACCESS_TOKEN }}
         TRIGGER_SHA: ${{ github.event_name != 'schedule' && github.sha || '' }}
