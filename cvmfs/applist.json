@@ -1159,6 +1159,20 @@
             ]
         },
         {
+            "application": "carrottransform_0.9.0_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
+            "application": "carrottransform_arm64_0.9.0_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
             "application": "cartool_5.06.04_20260605",
             "categories": [
                 "electrophysiology",
@@ -1762,6 +1776,22 @@
             ]
         },
         {
+            "application": "dbt_1.12.8_20261220",
+            "categories": [
+                "data organisation",
+                "quality control",
+                "workflows"
+            ]
+        },
+        {
+            "application": "dbt_arm64_1.12.8_20261220",
+            "categories": [
+                "data organisation",
+                "quality control",
+                "workflows"
+            ]
+        },
+        {
             "application": "dcm2bids_3.2.0_20260527",
             "categories": [
                 "data organisation"
@@ -1889,6 +1919,14 @@
             "application": "deeplabcut_arm64_3.0.3_20261128",
             "categories": [
                 "machine learning"
+            ]
+        },
+        {
+            "application": "deepplp_2.4.0_20261220",
+            "categories": [
+                "machine learning",
+                "statistics",
+                "workflows"
             ]
         },
         {
@@ -2925,6 +2963,20 @@
             "application": "gouhfi_arm64_2.0.1_20261201",
             "categories": [
                 "image segmentation"
+            ]
+        },
+        {
+            "application": "groundworkers_0.19.1_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
+            "application": "groundworkers_arm64_0.19.1_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
             ]
         },
         {
@@ -4643,6 +4695,14 @@
             ]
         },
         {
+            "application": "ohdsihades_1.23.0_20261220",
+            "categories": [
+                "quality control",
+                "statistics",
+                "workflows"
+            ]
+        },
+        {
             "application": "omero_5.8.6_20261124",
             "categories": [
                 "data organisation",
@@ -6343,6 +6403,20 @@
             ]
         },
         {
+            "application": "synthea_4.0.0_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
+            "application": "synthea_arm64_4.0.0_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
             "application": "synthseg_8.2.0_20261216",
             "categories": [
                 "image segmentation",
@@ -6643,6 +6717,18 @@
             ]
         },
         {
+            "application": "usagi_1.4.3_20261220",
+            "categories": [
+                "data organisation"
+            ]
+        },
+        {
+            "application": "usagi_arm64_1.4.3_20261220",
+            "categories": [
+                "data organisation"
+            ]
+        },
+        {
             "application": "valis_1.2.0_20261125",
             "categories": [
                 "digital pathology",
@@ -6911,6 +6997,20 @@
             "categories": [
                 "image segmentation",
                 "machine learning"
+            ]
+        },
+        {
+            "application": "whiterabbit_1.0.0_20261220",
+            "categories": [
+                "data organisation",
+                "quality control"
+            ]
+        },
+        {
+            "application": "whiterabbit_arm64_1.0.0_20261220",
+            "categories": [
+                "data organisation",
+                "quality control"
             ]
         },
         {
