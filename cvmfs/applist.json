@@ -4356,6 +4356,14 @@
             ]
         },
         {
+            "application": "napari_0.10.1_20261219",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "visualization"
+            ]
+        },
+        {
             "application": "napari_0.8.0_20260814",
             "categories": [
                 "image segmentation",
@@ -4373,6 +4381,14 @@
         },
         {
             "application": "napari_arm64_0.10.0_20261202",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "visualization"
+            ]
+        },
+        {
+            "application": "napari_arm64_0.10.1_20261219",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -4437,6 +4453,12 @@
         },
         {
             "application": "neurovue_0.2.15_20261216",
+            "categories": [
+                "visualization"
+            ]
+        },
+        {
+            "application": "neurovue_0.2.16_20261220",
             "categories": [
                 "visualization"
             ]
@@ -4529,6 +4551,12 @@
             ]
         },
         {
+            "application": "niftyreg_2.1.4_20261220",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
             "application": "niftyreg_arm64_2.1.2_20261003",
             "categories": [
                 "image registration"
@@ -4536,6 +4564,12 @@
         },
         {
             "application": "niftyreg_arm64_2.1.3_20261215",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
+            "application": "niftyreg_arm64_2.1.4_20261220",
             "categories": [
                 "image registration"
             ]
@@ -4652,7 +4686,25 @@
             ]
         },
         {
+            "application": "nnunetv2_2.9.0_20261220",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning",
+                "optical imaging"
+            ]
+        },
+        {
             "application": "nnunetv2_arm64_2.8.1_20261125",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning",
+                "optical imaging"
+            ]
+        },
+        {
+            "application": "nnunetv2_arm64_2.9.0_20261220",
             "categories": [
                 "digital pathology",
                 "image segmentation",
@@ -4893,6 +4945,12 @@
             ]
         },
         {
+            "application": "pcntoolkit_1.4.1_20261220",
+            "categories": [
+                "statistics"
+            ]
+        },
+        {
             "application": "pcntoolkit_arm64_1.3.0_20261024",
             "categories": [
                 "statistics"
@@ -4900,6 +4958,12 @@
         },
         {
             "application": "pcntoolkit_arm64_1.4.0_20261029",
+            "categories": [
+                "statistics"
+            ]
+        },
+        {
+            "application": "pcntoolkit_arm64_1.4.1_20261220",
             "categories": [
                 "statistics"
             ]
