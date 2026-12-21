@@ -6798,6 +6798,26 @@
                 "exec": "napari-nninteractive",
                 "apptainer_args": []
             },
+            "napari 0.10.1": {
+                "version": "20261219",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "napari GUI-napari 0.10.1": {
+                "version": "20261219",
+                "exec": "napari",
+                "apptainer_args": []
+            },
+            "VoxTell-napari 0.10.1": {
+                "version": "20261219",
+                "exec": "napari-voxtell",
+                "apptainer_args": []
+            },
+            "nnInteractive-napari 0.10.1": {
+                "version": "20261219",
+                "exec": "napari-nninteractive",
+                "apptainer_args": []
+            },
             "napari 0.8.0": {
                 "version": "20260814",
                 "exec": "",
@@ -6866,6 +6886,26 @@
             },
             "nnInteractive-napari_arm64 0.10.0": {
                 "version": "20261202",
+                "exec": "napari-nninteractive",
+                "apptainer_args": []
+            },
+            "napari_arm64 0.10.1": {
+                "version": "20261219",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "napari GUI-napari_arm64 0.10.1": {
+                "version": "20261219",
+                "exec": "napari",
+                "apptainer_args": []
+            },
+            "VoxTell-napari_arm64 0.10.1": {
+                "version": "20261219",
+                "exec": "napari-voxtell",
+                "apptainer_args": []
+            },
+            "nnInteractive-napari_arm64 0.10.1": {
+                "version": "20261219",
                 "exec": "napari-nninteractive",
                 "apptainer_args": []
             },
@@ -7036,6 +7076,11 @@
                 "version": "20261216",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "neurovue 0.2.16": {
+                "version": "20261220",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -7176,6 +7221,11 @@
                 "version": "20261215",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "niftyreg 2.1.4": {
+                "version": "20261220",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -7192,6 +7242,11 @@
             },
             "niftyreg_arm64 2.1.3": {
                 "version": "20261215",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "niftyreg_arm64 2.1.4": {
+                "version": "20261220",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7345,20 +7400,9 @@
                 "version": "20261125",
                 "exec": "",
                 "apptainer_args": []
-            }
-        },
-        "categories": [
-            "digital pathology",
-            "image segmentation",
-            "machine learning",
-            "optical imaging"
-        ],
-        "description": "nnU-Net v2 (CPU PyTorch 2.15.0 build, code-only \u2014 no model weights baked) is a self-configuring deep-learning segmentation framework for 2D and 3D biomedical images including dermoscopy, OCT, HFUS, and histopathology."
-    },
-    "nnunetv2_arm64": {
-        "apps": {
-            "nnunetv2_arm64 2.8.1": {
-                "version": "20261125",
+            },
+            "nnunetv2 2.9.0": {
+                "version": "20261220",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7369,7 +7413,28 @@
             "machine learning",
             "optical imaging"
         ],
-        "description": "nnU-Net v2 (CPU PyTorch 2.15.0 build, code-only \u2014 no model weights baked) is a self-configuring deep-learning segmentation framework for 2D and 3D biomedical images including dermoscopy, OCT, HFUS, and histopathology."
+        "description": "nnU-Net v2 (CPU PyTorch 2.16.0 build, code-only \u2014 no model weights baked) is a self-configuring deep-learning segmentation framework for 2D and 3D biomedical images including dermoscopy, OCT, HFUS, and histopathology."
+    },
+    "nnunetv2_arm64": {
+        "apps": {
+            "nnunetv2_arm64 2.8.1": {
+                "version": "20261125",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "nnunetv2_arm64 2.9.0": {
+                "version": "20261220",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "digital pathology",
+            "image segmentation",
+            "machine learning",
+            "optical imaging"
+        ],
+        "description": "nnU-Net v2 (CPU PyTorch 2.16.0 build, code-only \u2014 no model weights baked) is a self-configuring deep-learning segmentation framework for 2D and 3D biomedical images including dermoscopy, OCT, HFUS, and histopathology."
     },
     "nobrainer": {
         "apps": {
@@ -7803,6 +7868,11 @@
                 "version": "20261029",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "pcntoolkit 1.4.1": {
+                "version": "20261220",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -7820,6 +7890,11 @@
             },
             "pcntoolkit_arm64 1.4.0": {
                 "version": "20261029",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "pcntoolkit_arm64 1.4.1": {
+                "version": "20261220",
                 "exec": "",
                 "apptainer_args": []
             }
