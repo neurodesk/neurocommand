@@ -31,9 +31,7 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install -r test/requirements.txt
       - name: Install GUI profiling test tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y strace xvfb xauth x11-utils
+        run: bash .github/workflows/scripts/install_apt_packages.sh strace xvfb xauth x11-utils
       - name: Run unit tests
         run: python maintenance/check.py tests
 
@@ -50,9 +48,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install module engine and test dependencies
+        env:
+          MODULE_ENGINE_PACKAGE: ${{ matrix.package }}
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ${{ matrix.package }} strace xvfb xauth x11-utils
+          bash .github/workflows/scripts/install_apt_packages.sh "$MODULE_ENGINE_PACKAGE" strace xvfb xauth x11-utils
           python -m pip install -r test/requirements.txt
       - name: Run complete suite with installed engine
         env:
