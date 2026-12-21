@@ -54,7 +54,7 @@ jobs:
           EOF
           cleanup() {
             sudo fusermount -u "$mount_dir" >/dev/null 2>&1 || true
-            rm -rf "$scratch"
+            sudo rm -rf "$scratch"
           }
           trap cleanup EXIT
           sudo cvmfs2 -o "config=${conf_file},allow_other" neurodesk.ardc.edu.au "$mount_dir"
