@@ -39,7 +39,7 @@ jobs:
           chmod 755 "$scratch" "$mount_dir" "$cache_dir"
           chmod 644 "$key_file"
           cat > "$conf_file" <<EOF
-          CVMFS_SERVER_URL=http://stratum0.neurodesk.cloud.edu.au/cvmfs/neurodesk.ardc.edu.au
+          CVMFS_SERVER_URL="http://cvmfs-geoproximity.neurodesk.org/cvmfs/neurodesk.ardc.edu.au;http://stratum0.neurodesk.cloud.edu.au/cvmfs/neurodesk.ardc.edu.au"
           CVMFS_HTTP_PROXY=DIRECT
           CVMFS_PUBLIC_KEY=${key_file}
           CVMFS_CACHE_BASE=${cache_dir}
@@ -67,5 +67,6 @@ jobs:
           bash .github/workflows/scripts/install_apt_packages.sh lmod python3
           python3 cvmfs/check_lmod_cache.py \
             --modules-root /cvmfs/neurodesk.ardc.edu.au/neurodesk-modules \
-            --expect-lmod-major 6
+            --expect-lmod-major 6 \
+            --timeout 600
           CONTAINER
