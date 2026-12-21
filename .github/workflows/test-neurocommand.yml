@@ -65,6 +65,44 @@ jobs:
           fi
           python maintenance/check.py tests
 
+  lmod_legacy:
+    name: module integration (lmod 6.6)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Run complete suite with Ubuntu 22.04 Lmod 6.6
+        run: |
+          docker run --rm -i --cap-add=SYS_PTRACE \
+            -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+            -v "${{ github.workspace }}:/work" -w /work \
+            ubuntu:22.04 bash -s <<'CONTAINER'
+          set -euo pipefail
+          bash .github/workflows/scripts/install_apt_packages.sh \
+            lmod python3 python3-pip curl libcairo2 git strace xvfb xauth x11-utils
+          mapfile -t test_reqs < <(
+            grep -E '^(cairosvg|pytest|pyyaml)==' test/requirements.txt
+            grep -Ev '^(keystoneauth1==|#|$)' maintenance/upload-requirements.txt
+          )
+          python3 -m pip install --no-cache-dir -r neurodesk/requirements.txt "${test_reqs[@]}"
+          groupadd -f -g "$HOST_GID" tester
+          id -u "$HOST_UID" >/dev/null 2>&1 || useradd -d /tmp/tester-home -M -u "$HOST_UID" -g "$HOST_GID" -s /bin/bash tester
+          user_name="$(getent passwd "$HOST_UID" | cut -d: -f1)"
+          mkdir -p /tmp/tester-home
+          chown "$HOST_UID:$HOST_GID" /tmp/tester-home
+          su -s /bin/bash "$user_name" <<'INNER'
+          set -euo pipefail
+          export HOME=/tmp/tester-home
+          source /usr/share/lmod/lmod/init/bash
+          echo "LMOD_VERSION=${LMOD_VERSION:-}"
+          case "${LMOD_VERSION:-}" in
+            6.*) ;;
+            *) echo "Expected Lmod 6.x, got ${LMOD_VERSION:-<unset>}" >&2; exit 1 ;;
+          esac
+          export NEUROCOMMAND_TEST_ENGINE=lmod
+          python3 maintenance/check.py tests
+          INNER
+          CONTAINER
+
   slim_image:
     name: build slim image
     runs-on: ubuntu-24.04
@@ -135,7 +173,7 @@ jobs:
   required:
     name: quality required
     if: ${{ always() }}
-    needs: [quality, unit_tests, module_engines, slim_image, test_neurocommand]
+    needs: [quality, unit_tests, module_engines, lmod_legacy, slim_image, test_neurocommand]
     runs-on: ubuntu-24.04
     steps:
       - name: Require successful checks

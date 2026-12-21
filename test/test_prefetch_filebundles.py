@@ -15,7 +15,7 @@ from artifact_renderer import (
 )
 from cvmfs import prefetch_filebundles as prefetch
 from cvmfs import reconcile_module_files as reconcile
-from test.support.module_engines import module_init
+from test.support.module_engines import lmod_major_version, module_init
 from test.support.paths import ROOT
 from test.support.shell import clean_env
 
@@ -793,8 +793,10 @@ os.execvp('strace', ['strace', *trace_args, 'xmessage', '-title', title, '-file'
 def test_real_module_opens_trigger_only_on_load(repository, engine, public):
     init = module_init(engine)
     repo, directory, image, fsl, log = repository
-    if engine == "lmod-tcl":
-        # Lmod 6.6's Tcl converter splits module filenames on spaces.
+    lmod_major = lmod_major_version(init) if engine.startswith("lmod") else None
+    is_legacy_lmod = lmod_major is not None and lmod_major < 7
+    if engine == "lmod-tcl" or is_legacy_lmod:
+        # Lmod 6.6 strips spaces from MODULEPATH and splits Tcl filenames on spaces.
         destination = repo.with_name("repository")
         repo.rename(destination)
         directory, image, fsl = (
@@ -824,9 +826,12 @@ def test_real_module_opens_trigger_only_on_load(repository, engine, public):
         )
 
     # With no FIFO writer, any accidental open during inspection would block.
-    inspect = "module help fsl/6.0.7.23\nmodule show fsl/6.0.7.23\nmodule avail\n"
-    if engine.startswith("lmod"):
-        inspect += "module spider fsl/6.0.7.23\n"
+    inspect = "module help fsl/6.0.7.23\nmodule show fsl/6.0.7.23\n"
+    if not (engine == "lmod-tcl" and is_legacy_lmod):
+        # Lmod 6.6 hardcodes MC_Spider.my_tcl_mode = "load" for Tcl-only modules.
+        inspect += "module avail\n"
+        if engine.startswith("lmod"):
+            inspect += "module spider fsl/6.0.7.23\n"
     result = run(inspect)
     assert result.returncode == 0, result.stderr
     writer = subprocess.Popen(
