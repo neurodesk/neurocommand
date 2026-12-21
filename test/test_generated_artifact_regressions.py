@@ -5,7 +5,11 @@ import subprocess
 import pytest
 
 from artifact_renderer import (
+    BundleSpec,
+    ModuleId,
     legacy_module_content,
+    managed_module_content,
+    publish_bundles,
     read_container_inventory,
     render_module,
 )
@@ -13,6 +17,7 @@ from cvmfs import reconcile_module_files, reconcile_wrapper_xauthority as reconc
 from test.support.artifacts import installed, refresh
 from test.support.bundles import run_engine
 from test.support.launchers import launcher_tree
+from test.support.module_engines import module_init
 from test.support.shell import clean_env, fake_runtime
 from test.support.wrappers import fixed_wrapper, make_container
 
@@ -219,3 +224,122 @@ def test_legacy_module_requires_identity_for_image_specific_launch(
     )
     assert result.returncode == 2
     assert "no valid image identity" in result.stderr
+
+
+@pytest.mark.parametrize("engine", ["lmod-lua", "lmod-tcl"])
+def test_lmod_cache_handles_bundles_and_triple_brackets(tmp_path, engine):
+    init = module_init(engine)
+    directory, image = installed(tmp_path, "mriqc", "26.1.0")
+    (directory / "README.md").write_text(
+        "usage: mriqc\n"
+        "  [--participant_label [LABEL [LABEL ...]]]\n"
+        "  [--deep [A [B [C]]]]\n"
+    )
+    assert refresh(directory, image).returncode == 0
+    module_root = tmp_path / "containers/modules"
+    public_root = tmp_path / "neurodesk-modules"
+    spec = BundleSpec(
+        ModuleId("bidstools", "2026.10"),
+        (ModuleId("mriqc", "26.1.0"),),
+        ("bids apps",),
+        "Bundle help\nwith nested [A [B [C]]] brackets",
+    )
+    publish_bundles((spec,), module_root, public_root)
+
+    # Mirror mriqc into the category and add enough sibling modules to push
+    # Lua's constant pool past 255 entries before spidering the bundle.
+    category = public_root / "bids_apps"
+    mriqc_cat = category / "mriqc"
+    mriqc_cat.mkdir(parents=True)
+    for suffix in (".lua", ""):
+        src = module_root / "mriqc" / f"26.1.0{suffix}"
+        (mriqc_cat / src.name).write_bytes(src.read_bytes())
+    for i in range(150):
+        mod_dir = category / f"aaa_{i:03d}"
+        mod_dir.mkdir(parents=True)
+        if engine == "lmod-lua":
+            (mod_dir / "1.0.lua").write_text(f'whatis("mod {i}")\nhelp("help {i}")\n')
+        else:
+            (mod_dir / "1.0").write_text(
+                f'#%Module1.0\nmodule-whatis "mod {i}"\nproc ModulesHelp {{ }} {{ puts stderr "help {i}" }}\n'
+            )
+
+    if engine == "lmod-tcl":
+        for path in tmp_path.rglob("*.lua"):
+            path.unlink()
+
+    home = tmp_path / "home"
+    home.mkdir()
+    xdg_cache = tmp_path / "xdg-cache"
+    env = clean_env(
+        HOME=str(home),
+        XDG_CACHE_HOME=str(xdg_cache),
+        MODULEPATH=str(category),
+        LMOD_PAGER="none",
+        LMOD_SHORT_TIME="0",
+    )
+    cmd = f"set -e\n{init}\nmodule avail\n"
+    first = subprocess.run(["bash", "-c", cmd], env=env, capture_output=True, text=True)
+    assert first.returncode == 0, first.stdout + first.stderr
+    assert "stack traceback" not in first.stderr, first.stderr
+    assert "luac:" not in first.stderr, first.stderr
+    assert "bidstools/2026.10" in first.stdout + first.stderr
+    assert "mriqc/26.1.0" in first.stdout + first.stderr
+
+    # Verify both compiled cache (if present) and raw Lua cache parse cleanly.
+    second = subprocess.run(
+        ["bash", "-c", cmd], env=env, capture_output=True, text=True
+    )
+    assert second.returncode == 0, second.stdout + second.stderr
+    assert "stack traceback" not in second.stderr, second.stderr
+    assert "bidstools/2026.10" in second.stdout + second.stderr
+    assert "mriqc/26.1.0" in second.stdout + second.stderr
+
+    cache_dirs = [home / ".lmod.d" / ".cache", xdg_cache / "lmod"]
+    lua_caches = [
+        path
+        for cache_dir in cache_dirs
+        if cache_dir.is_dir()
+        for pattern in ("moduleT.*.lua", "spiderT.*.lua")
+        for path in cache_dir.glob(pattern)
+    ]
+    assert lua_caches, "Expected Lmod to write a user spider cache"
+    for cache_dir in cache_dirs:
+        if cache_dir.is_dir():
+            for compiled in cache_dir.glob("*.luac_*"):
+                compiled.unlink()
+    for cache_file in lua_caches:
+        cache_text = cache_file.read_text()
+        if engine == "lmod-lua":
+            assert str(module_root) not in cache_text
+    third = subprocess.run(["bash", "-c", cmd], env=env, capture_output=True, text=True)
+    assert third.returncode == 0, third.stdout + third.stderr
+    assert "stack traceback" not in third.stderr, third.stderr
+    assert "bidstools/2026.10" in third.stdout + third.stderr
+    assert "mriqc/26.1.0" in third.stdout + third.stderr
+
+
+def test_help_sanitization_upgrades_legacy_and_v2_triple_brackets(tmp_path):
+    directory, image = installed(tmp_path, "mriqc", "26.1.0")
+    (directory / "README.md").write_text(
+        "usage: mriqc\n  [--participant_label [LABEL [LABEL ...]]]\n"
+    )
+    spec = read_container_inventory(directory)
+    lua_rendered = render_module(spec, format="lua").decode()
+    assert "]]" not in lua_rendered
+    assert "[LABEL ...] ] ]" in lua_rendered
+
+    tcl_rendered = render_module(spec, format="tcl").decode()
+    help_line = next(
+        line
+        for line in tcl_rendered.splitlines()
+        if line.startswith("proc ModulesHelp")
+    )
+    assert r"\]\]" not in help_line
+    assert r"\[LABEL ...\] \] \]" in help_line
+
+    old_legacy = legacy_module_content(spec, directory, format="lua")
+    assert "[LABEL ...] ]]" in old_legacy
+    assert managed_module_content(old_legacy, spec, format="lua") == render_module(
+        spec, format="lua"
+    )

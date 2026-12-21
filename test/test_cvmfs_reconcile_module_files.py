@@ -130,6 +130,8 @@ def test_reconciliation_sanitizes_lmod_cache_delimiter_in_help_text(tmp_path):
                 "-- -*- lua -*-",
                 "help([===[",
                 "usage: giga_connectome [--participant-label LABEL [LABEL ...]]",
+                "       [--session-id [SESSION_ID [SESSION_ID ...]]]",
+                "       [--deep [A [B [C]]]]",
                 "]===])",
                 f'whatis("{latest_container}")',
                 (
@@ -146,6 +148,8 @@ def test_reconciliation_sanitizes_lmod_cache_delimiter_in_help_text(tmp_path):
 
     text = canonical.read_text()
     assert "[LABEL ...] ]" in text
+    assert "[SESSION_ID ...] ] ]" in text
+    assert "[C] ] ] ]" in text
     assert "]]" not in text
     assert "]===])" in text
 

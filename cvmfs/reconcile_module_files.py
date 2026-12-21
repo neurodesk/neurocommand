@@ -21,6 +21,7 @@ from artifact_renderer import (
     read_container_inventory,
     render_module,
     managed_module_content,
+    sanitize_lmod_help,
     write_artifact,
 )
 
@@ -371,7 +372,7 @@ def update_module_content(
 
 
 def sanitize_help_text(text: str) -> str:
-    return text.replace("]]", "] ]")
+    return sanitize_lmod_help(text)
 
 
 def sanitize_module_help_content(content: str) -> str:
