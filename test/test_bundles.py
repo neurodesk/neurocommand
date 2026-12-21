@@ -9,6 +9,8 @@ import pytest
 from artifact_renderer import BundleSpec, ModuleId, load_bundles, publish_bundles
 from test.support.artifacts import installed, refresh
 from test.support.bundles import manifest, catalog, bundle_tree, run_engine
+from test.support.module_engines import module_init
+from test.support.shell import clean_env
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -269,3 +271,71 @@ def test_bundle_cli_check_reports_drift_and_clean_without_writes(tmp_path):
     before = {p: p.read_bytes() for p in modules.rglob("*") if p.is_file()}
     assert subprocess.run(command + ["--check"], capture_output=True).returncode == 0
     assert before == {p: p.read_bytes() for p in modules.rglob("*") if p.is_file()}
+
+
+@pytest.mark.parametrize("engine", ["lmod-lua", "lmod-tcl"])
+def test_repo_bundles_lmod_cache_build_and_reload(tmp_path, engine):
+    init = module_init(engine)
+    cat = json.loads((ROOT / "neurodesk/apps.json").read_text())
+    bundles = load_bundles(ROOT / "neurodesk/bundles.json", cat)
+    assert bundles
+    module_root = tmp_path / "containers/modules"
+    public_root = tmp_path / "neurodesk-modules"
+    publish_bundles(bundles, module_root, public_root)
+    if engine == "lmod-tcl":
+        for path in tmp_path.rglob("*.lua"):
+            path.unlink()
+
+    categories = sorted(str(p) for p in public_root.iterdir() if p.is_dir())
+    assert categories
+    home = tmp_path / "home"
+    home.mkdir()
+    xdg_cache = tmp_path / "xdg-cache"
+    env = clean_env(
+        HOME=str(home),
+        XDG_CACHE_HOME=str(xdg_cache),
+        MODULEPATH=":".join(categories),
+        LMOD_PAGER="none",
+        LMOD_SHORT_TIME="0",
+    )
+
+    def run_lmod(action):
+        result = subprocess.run(
+            ["bash", "-c", f"set -e\n{init}\nmodule {action}\n"],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert "stack traceback" not in result.stderr, result.stderr
+        assert "luac:" not in result.stderr, result.stderr
+        return result.stdout + result.stderr
+
+    expected = [f"{b.module.name}/{b.module.version}" for b in bundles]
+    for _ in range(2):
+        output = run_lmod("avail")
+        for item in expected:
+            assert item in output
+
+    cache_dirs = [home / ".lmod.d" / ".cache", xdg_cache / "lmod"]
+    lua_caches = [
+        path
+        for cache_dir in cache_dirs
+        if cache_dir.is_dir()
+        for pattern in ("moduleT.*.lua", "spiderT.*.lua")
+        for path in cache_dir.glob(pattern)
+    ]
+    assert lua_caches, "Expected Lmod to write a user spider cache"
+    for cache_dir in cache_dirs:
+        if cache_dir.is_dir():
+            for compiled in cache_dir.glob("*.luac_*"):
+                compiled.unlink()
+    if engine == "lmod-lua":
+        for cache_file in lua_caches:
+            assert str(module_root) not in cache_file.read_text()
+
+    raw_output = run_lmod("avail")
+    for item in expected:
+        assert item in raw_output
+    run_lmod("spider")

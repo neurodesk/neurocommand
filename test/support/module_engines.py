@@ -4,8 +4,11 @@ import os
 from pathlib import Path
 import shlex
 import shutil
+import subprocess
 
 import pytest
+
+from test.support.shell import clean_env
 
 
 def module_init(engine):
@@ -27,3 +30,17 @@ def module_init(engine):
         pytest.skip("Environment Modules is not installed; set MODULES_CMD")
     launcher = f"tclsh {shlex.quote(cmd)}" if cmd.endswith(".tcl") else shlex.quote(cmd)
     return f'eval "$({launcher} bash autoinit)"'
+
+
+def lmod_major_version(init=None):
+    init = init or module_init("lmod")
+    probe = subprocess.run(
+        ["bash", "-c", init + '; echo "$LMOD_VERSION"'],
+        env=clean_env(),
+        capture_output=True,
+        text=True,
+    )
+    version = probe.stdout.strip().split(".")
+    if version and version[0].isdigit():
+        return int(version[0])
+    return None
