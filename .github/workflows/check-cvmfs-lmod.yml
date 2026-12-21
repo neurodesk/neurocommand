@@ -19,17 +19,48 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Mount live CVMFS repository
+      - name: Install the CVMFS client
         uses: cvmfs-contrib/github-action-cvmfs@d705955b32075b4b0178f3a0160b6fe527483cf8
         with:
-          cvmfs_repositories: neurodesk.ardc.edu.au
+          cvmfs_repositories: ''
           cvmfs_public_key: ${{ github.workspace }}/cvmfs/neurodesk.ardc.edu.au.pub
           cvmfs_server_url: http://stratum0.neurodesk.cloud.edu.au/cvmfs/@fqrn@
-      - name: Verify Lmod 6.6 avail, cache reload, and spider on CVMFS
+          cvmfs_auto_update: 'no'
+      - name: Mount live CVMFS and verify Lmod 6.6 cache
         run: |
-          ls /cvmfs/neurodesk.ardc.edu.au/neurodesk-modules >/dev/null
+          set -euo pipefail
+          scratch="$(mktemp -d)"
+          mount_dir="${scratch}/mount"
+          cache_dir="${scratch}/cache"
+          key_file="${scratch}/neurodesk.ardc.edu.au.pub"
+          conf_file="${scratch}/client.conf"
+          mkdir -p "$mount_dir" "$cache_dir"
+          cp cvmfs/neurodesk.ardc.edu.au.pub "$key_file"
+          chmod 755 "$scratch" "$mount_dir" "$cache_dir"
+          chmod 644 "$key_file"
+          cat > "$conf_file" <<EOF
+          CVMFS_SERVER_URL=http://stratum0.neurodesk.cloud.edu.au/cvmfs/neurodesk.ardc.edu.au
+          CVMFS_HTTP_PROXY=DIRECT
+          CVMFS_PUBLIC_KEY=${key_file}
+          CVMFS_CACHE_BASE=${cache_dir}
+          CVMFS_WORKSPACE=${cache_dir}
+          CVMFS_RELOAD_SOCKETS=${scratch}
+          CVMFS_SHARED_CACHE=no
+          CVMFS_CLIENT_PROFILE=single
+          CVMFS_USE_GEOAPI=no
+          CVMFS_AUTO_UPDATE=no
+          CVMFS_IGNORE_SIGNATURE=no
+          CVMFS_QUOTA_LIMIT=1024
+          EOF
+          cleanup() {
+            sudo fusermount -u "$mount_dir" >/dev/null 2>&1 || true
+            rm -rf "$scratch"
+          }
+          trap cleanup EXIT
+          sudo cvmfs2 -o "config=${conf_file},allow_other" neurodesk.ardc.edu.au "$mount_dir"
+          ls "${mount_dir}/neurodesk-modules" >/dev/null
           docker run --rm -i \
-            -v /cvmfs/neurodesk.ardc.edu.au:/cvmfs/neurodesk.ardc.edu.au:ro \
+            -v "${mount_dir}:/cvmfs/neurodesk.ardc.edu.au:ro" \
             -v "${{ github.workspace }}:/work:ro" -w /work \
             ubuntu:22.04 bash -s <<'CONTAINER'
           set -euo pipefail
