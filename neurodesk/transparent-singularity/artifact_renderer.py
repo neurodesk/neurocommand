@@ -529,6 +529,11 @@ def owns_artifact(content: str) -> bool:
     )
 
 
+def sanitize_lmod_help(text: str) -> str:
+    """Break up consecutive closing brackets so Lmod 6.6's [[...]] cache stays valid."""
+    return re.sub(r"\](?=\])", "] ", text)
+
+
 def render_module(spec: ContainerSpec | BundleSpec, *, format: str) -> bytes:
     if isinstance(spec, BundleSpec):
         return render_bundle(spec, format=format)
@@ -539,12 +544,13 @@ def render_module(spec: ContainerSpec | BundleSpec, *, format: str) -> bytes:
         if not c.startswith(".")
         and not re.search(r"\.(so(?:\..*)?|dll|dylib)$", c, re.I)
     )
+    safe_help = sanitize_lmod_help(spec.help_text)
     if format == "lua":
         lines = [
             "-- -*- lua -*-",
             "-- neurodesk-artifact-v2",
             f"-- neurodesk-image {spec.image_basename}",
-            f"help({lua(spec.help_text.replace(']]', '] ]'))})",
+            f"help({lua(safe_help)})",
             f"whatis({lua(spec.image_basename)})",
             LUA_ROOT,
             f"local container_dir = pathJoin(root, {lua(image_dir)})",
@@ -568,7 +574,7 @@ def render_module(spec: ContainerSpec | BundleSpec, *, format: str) -> bytes:
             "#%Module1.0",
             "# neurodesk-artifact-v2",
             f"# neurodesk-image {spec.image_basename}",
-            f"proc ModulesHelp {{ }} {{ puts stderr {tcl(spec.help_text)} }}",
+            f"proc ModulesHelp {{ }} {{ puts stderr {tcl(safe_help)} }}",
             f"module-whatis {tcl(spec.image_basename)}",
             TCL_ROOT,
             f"set container_dir [file join $root {tcl(image_dir)}]",
@@ -945,7 +951,7 @@ TCL_DEPENDENCY_PREFLIGHT = """proc neurodesk_check_dependency {name version root
 
 def render_bundle(spec: BundleSpec, *, format: str) -> bytes:
     dependencies = [f"{dep.name}/{dep.version}" for dep in spec.dependencies]
-    help_text = (
+    help_text = sanitize_lmod_help(
         spec.description
         + "\nDependencies: "
         + ", ".join(dependencies)
@@ -969,7 +975,10 @@ def render_bundle(spec: BundleSpec, *, format: str) -> bytes:
                 f"    if isloaded({lua(dep.name)}) and not isloaded({lua(identity)}) then LmodError({lua('Incompatible loaded version of ' + dep.name + '; unload it before loading this bundle.')}) end",
                 f"    neurodesk_check_dependency({lua(dep.name)}, {lua(dep.version)})",
             ]
-        lines += ["end", 'append_path("MODULEPATH", pathJoin(root, "modules"))']
+        lines += [
+            "end",
+            'if mode() ~= "spider" then append_path("MODULEPATH", pathJoin(root, "modules")) end',
+        ]
         lines += [
             f'if type(depends_on) == "function" then depends_on({lua(dep)}) end'
             for dep in dependencies
@@ -995,7 +1004,10 @@ def render_bundle(spec: BundleSpec, *, format: str) -> bytes:
                 f"    if {{[is-loaded {tcl(dep.name)}] && ![is-loaded {tcl(identity)}]}} {{error {tcl('Incompatible loaded version of ' + dep.name + '; unload it before loading this bundle.')}}}",
                 f"    neurodesk_check_dependency {tcl(dep.name)} {tcl(dep.version)} $root",
             ]
-        lines += ["}", "append-path MODULEPATH [file join $root modules]"]
+        lines += [
+            "}",
+            "if {[file dirname $module_dir] ne [file join $root modules]} {append-path MODULEPATH [file join $root modules]}",
+        ]
         lines += [
             f"if {{[llength [info commands depends-on]]}} {{depends-on {tcl(dep)}}} else {{prereq {tcl(dep)}}}"
             for dep in dependencies
