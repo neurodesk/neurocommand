@@ -628,21 +628,22 @@ def test_gutted_cache_detected_by_system_cache_checker(tmp_path):
         == lmod_cache.EXIT_OK
     )
 
-    # Gut the cache so it has valid keys and zero modules.
+    # Gut the cache so it has valid headers/keys (including mrcT/mrcMpathT on 8.x)
+    # and zero modules.
     modules_root = repo / "neurodesk-modules"
     keys = [str(p) for p in sorted(modules_root.iterdir()) if p.is_dir()]
-    gutted_lua = (
-        f"{fam.table} = {{\n  version = 5,\n"
+    cache_file = repo / "lmod-cache" / fam.name / fam.filename
+    ts_file = repo / "lmod-cache" / fam.name / "system.txt"
+    original = cache_file.read_text(encoding="utf-8")
+    # Preserve mrcT/mrcMpathT/version blocks from the real generated cache while
+    # replacing the module table with empty category entries.
+    gutted_table = (
+        f"{fam.table} = {{\n"
+        f"  version = {3 if fam.table == 'moduleT' else 5},\n"
         + "".join(f'  ["{k}"] = {{}},\n' for k in keys)
         + "}\n"
     )
-    if fam.table == "moduleT":
-        gutted_lua = gutted_lua.replace("version = 5", "version = 3")
-    else:
-        gutted_lua += "mrcT = {}\nmrcMpathT = {}\n"
-    cache_file = repo / "lmod-cache" / fam.name / fam.filename
-    ts_file = repo / "lmod-cache" / fam.name / "system.txt"
-    cache_file.write_text(gutted_lua, encoding="utf-8")
+    cache_file.write_text(original + "\n" + gutted_table, encoding="utf-8")
     now = int(time.time()) + 5
     os.utime(ts_file, (now, now))
     os.utime(cache_file, (now, now))
