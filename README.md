@@ -51,6 +51,30 @@ generated directly from a valid selected inventory remain eligible for publicati
 For Environment Modules, search command metadata with `module keyword bet`,
 then load a result with `module load fsl/6.0.7.18`.
 
+### Fast first `ml av` with the CVMFS Lmod spider cache
+
+On hosts mounting CVMFS at `/cvmfs/neurodesk.ardc.edu.au`, point Lmod at the
+published system spider cache before running `ml av` so Lmod reads a single
+cache file instead of downloading and evaluating every modulefile serially:
+
+```bash
+# If LMOD_RC is unset (works on Lmod 6.6 and 8+):
+export LMOD_RC=/cvmfs/neurodesk.ardc.edu.au/lmod-cache/lmodrc.lua
+
+# If LMOD_RC is already set on Lmod 8+, append with a colon:
+export LMOD_RC="${LMOD_RC}:/cvmfs/neurodesk.ardc.edu.au/lmod-cache/lmodrc.lua"
+
+module use /cvmfs/neurodesk.ardc.edu.au/neurodesk-modules/*
+```
+
+`lmodrc.lua` automatically selects the cache matching your Lmod version
+(`6.6`, `8.6.x`/`8.7.0`–`8.7.49`, or `8.7.50+`) and falls back cleanly on
+unlisted versions or missing caches. On Lmod 6.6, `LMOD_RC` accepts only a
+single file path (do not join multiple paths with `:`). Cache keys match the
+canonical `/cvmfs/neurodesk.ardc.edu.au/neurodesk-modules/<category>` paths.
+Set `NEURODESK_LMOD_SYSTEM_CACHE=0` to disable automatic `LMOD_RC` wiring in
+Neurodesk shell startup scripts.
+
 ## Refresh an installed container after moving Neurocommand
 
 Run the current installation's fetch script to rebuild wrappers and modulefiles
