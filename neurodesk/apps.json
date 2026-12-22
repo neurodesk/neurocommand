@@ -198,12 +198,31 @@
                 "apptainer_args": []
             },
             "afni 26.3.18": {
-                "version": "20261219",
+                "version": "20261222",
                 "exec": "",
                 "apptainer_args": []
             },
             "sumaGUI-afni 26.3.18": {
-                "version": "20261219",
+                "version": "20261222",
+                "exec": "suma",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "functional imaging"
+        ],
+        "citation": "Cox RW (1996). AFNI: software for analysis and visualization of functional magnetic resonance neuroimages. Comput Biomed Res 29(3):162-173. doi:10.1006/cbmr.1996.0014 https://pubmed.ncbi.nlm.nih.gov/8812068/ RW Cox, JS Hyde (1997). Software tools for analysis and visualization of FMRI Data. NMR in Biomedicine, 10: 171-178. https://pubmed.ncbi.nlm.nih.gov/9430344/",
+        "description": "AFNI (Analysis of Functional NeuroImages) is a leading software suite of C, Python, R programs and shell scripts primarily developed for the analysis and display of anatomical and functional MRI (FMRI) data. It is freely available (both in source code and in precompiled binaries) for research purposes. The software is made to run on virtually any Unix system with X11 and Motif displays. Binary Packages are provided for MacOS and Linux systems including Fedora, Ubuntu (including Ubuntu under the Windows Subsystem for Linux)"
+    },
+    "afni_arm64": {
+        "apps": {
+            "afni_arm64 26.3.18": {
+                "version": "20261222",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "sumaGUI-afni_arm64 26.3.18": {
+                "version": "20261222",
                 "exec": "suma",
                 "apptainer_args": []
             }
@@ -6783,12 +6802,31 @@
                 "apptainer_args": []
             },
             "mrtrix3 3.0.8": {
-                "version": "20260107",
+                "version": "20261222",
                 "exec": "",
                 "apptainer_args": []
             },
             "mrviewGUI-mrtrix3 3.0.8": {
-                "version": "20260107",
+                "version": "20261222",
+                "exec": "mrview",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "diffusion imaging"
+        ],
+        "citation": "J.-D. Tournier, R. E. Smith, D. Raffelt, R. Tabbara, T. Dhollander, M. Pietsch, D. Christiaens, B. Jeurissen, C.-H. Yeh, and A. Connelly. MRtrix3: A fast, flexible and open software framework for medical image processing and visualisation. NeuroImage, 202 (2019), pp. 116\\u201337.",
+        "description": "MRtrix3 provides a set of tools to perform various types of diffusion MRI analyses, from various forms of tractography through to next-generation group-level analyses. It is designed with consistency, performance, and stability in mind, and is freely available under an open-source license. This container also includes dependencies needed for mrtrix: FSL and ANTs (plus FreeSurfer and acpcdetect on x86_64, as upstream does not publish Linux aarch64 binaries for them)."
+    },
+    "mrtrix3_arm64": {
+        "apps": {
+            "mrtrix3_arm64 3.0.8": {
+                "version": "20261222",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "mrviewGUI-mrtrix3_arm64 3.0.8": {
+                "version": "20261222",
                 "exec": "mrview",
                 "apptainer_args": []
             }
@@ -9815,7 +9853,7 @@
                 "apptainer_args": []
             },
             "spinalcordtoolbox 7.3.0": {
-                "version": "20260605",
+                "version": "20261222",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -9826,6 +9864,34 @@
             },
             "spinalcordtoolbox 7.3.4": {
                 "version": "20260916",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "spine"
+        ],
+        "citation": "De Leener B, L\u00e9vy S, Dupont SM, et al. SCT: Spinal Cord Toolbox, an open-source software for processing spinal cord MRI data. NeuroImage. 2017;145(Pt A):24-43. doi:10.1016/j.neuroimage.2016.10.009",
+        "description": "Spinal Cord Toolbox (SCT) is an open-source suite for processing spinal cord MRI (NIfTI) data, including automatic cord, gray-matter, and lesion segmentation, vertebral labeling, template registration, motion correction, and quantitative MRI metric extraction."
+    },
+    "spinalcordtoolbox_arm64": {
+        "apps": {
+            "spinalcordtoolbox_arm64 7.3.0": {
+                "version": "20261222",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "spine"
+        ],
+        "citation": "De Leener B, L\u00e9vy S, Dupont SM, et al. SCT: Spinal Cord Toolbox, an open-source software for processing spinal cord MRI data. NeuroImage. 2017;145(Pt A):24-43. doi:10.1016/j.neuroimage.2016.10.009",
+        "description": "Spinal Cord Toolbox (SCT) is an open-source suite for processing spinal cord MRI (NIfTI) data, including automatic cord, gray-matter, and lesion segmentation, vertebral labeling, template registration, motion correction, and quantitative MRI metric extraction."
+    },
+    "spinalcordtoolbox_lite": {
+        "apps": {
+            "spinalcordtoolbox_lite 7.3.0": {
+                "version": "20261222",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -10098,7 +10164,7 @@
                 "apptainer_args": []
             },
             "synthseg 8.3.0": {
-                "version": "20261217",
+                "version": "20261222",
                 "exec": "",
                 "apptainer_args": []
             }
