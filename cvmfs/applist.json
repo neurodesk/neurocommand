@@ -127,6 +127,12 @@
             ]
         },
         {
+            "application": "afni_26.3.18_20261219",
+            "categories": [
+                "functional imaging"
+            ]
+        },
+        {
             "application": "aidamri_1.1_20210708",
             "categories": [
                 "diffusion imaging",
@@ -1458,13 +1464,13 @@
             ]
         },
         {
-            "application": "code_240320_20261217",
+            "application": "code_240320_20261219",
             "categories": [
                 "programming"
             ]
         },
         {
-            "application": "code_arm64_240320_20261217",
+            "application": "code_arm64_240320_20261219",
             "categories": [
                 "programming"
             ]
@@ -3998,13 +4004,13 @@
             ]
         },
         {
-            "application": "mne_1.13.2_20261218",
+            "application": "mne_1.13.2_20261219",
             "categories": [
                 "electrophysiology"
             ]
         },
         {
-            "application": "mne_arm64_1.13.2_20261218",
+            "application": "mne_arm64_1.13.2_20261219",
             "categories": [
                 "electrophysiology"
             ]
@@ -4318,7 +4324,7 @@
             ]
         },
         {
-            "application": "mrtrix3src_latest_20261218",
+            "application": "mrtrix3src_latest_20261219",
             "categories": [
                 "diffusion imaging"
             ]
@@ -4987,6 +4993,14 @@
         },
         {
             "application": "petprep_0.0.5_20260519",
+            "categories": [
+                "molecular imaging",
+                "quantitative imaging",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "petprep_0.1.0_20261220",
             "categories": [
                 "molecular imaging",
                 "quantitative imaging",
