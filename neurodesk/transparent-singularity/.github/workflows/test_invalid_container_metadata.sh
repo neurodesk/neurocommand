@@ -18,6 +18,7 @@ copy_runtime() {
     local target="$1"
     mkdir -p "$target"
     cp "$repo_root/run_transparent_singularity.sh" "$target/"
+    cp "$repo_root/container_runtime.sh" "$target/"
     cp "$repo_root/ts_deactivate_" "$target/"
     cp "$repo_root/ts_binaryFinder.sh" "$target/"
     cp "$repo_root/ts_binaryFinderExcludes.txt" "$target/"
@@ -92,12 +93,18 @@ fake_bin="$workdir/fake-bin"
 mkdir -p "$fake_bin"
 cat > "$fake_bin/singularity" <<'EOF'
 #!/usr/bin/env bash
+if [[ "${1:-}" == --silent ]]; then
+    shift
+fi
 case "$1" in
     pull)
         touch "$3"
         exit 0
         ;;
     exec)
+        if [[ "$*" == *" /bin/true" ]]; then
+            exit 0
+        fi
         if [[ "$*" == *" cat /README.md" ]]; then
             exit 1
         fi
@@ -119,6 +126,7 @@ cat > "$fake_bin/curl" <<'EOF'
 #!/usr/bin/env bash
 exit 22
 EOF
+ln -s singularity "$fake_bin/apptainer"
 chmod +x "$fake_bin/singularity" "$fake_bin/curl"
 
 set +e
