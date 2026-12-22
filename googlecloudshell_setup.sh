@@ -39,10 +39,11 @@ echo "CVMFS_QUOTA_LIMIT=5000" | sudo tee -a  /etc/cvmfs/default.local
 cvmfs_config setup
 
 # Disabling autofs is needed, otherwise autofs is not fast enough to mount CVMFS and it will complain about it with "too many symbolic errors"
-sudo cvmfs_config umount
-sudo service autofs stop
-sudo mkdir /cvmfs/neurodesk.ardc.edu.au
-sudo mount -t cvmfs neurodesk.ardc.edu.au /cvmfs/neurodesk.ardc.edu.au
+sudo service autofs stop || true
+sudo mkdir -p /cvmfs/neurodesk.ardc.edu.au
+if ! mountpoint -q /cvmfs/neurodesk.ardc.edu.au; then
+    sudo mount -t cvmfs neurodesk.ardc.edu.au /cvmfs/neurodesk.ardc.edu.au
+fi
 
 cvmfs_config chksetup
 ls /cvmfs/neurodesk.ardc.edu.au/
@@ -56,11 +57,11 @@ sudo bash -c "cat > /usr/share/module.sh" << 'EOF'
 trap "" 1 2 3
 
 case "$0" in
-    -bash|bash|*/bash) . /usr/share/lmod/8.6.19/init/bash ;;
-       -ksh|ksh|*/ksh) . /usr/share/lmod/8.6.19/init/ksh ;;
-       -zsh|zsh|*/zsh) . /usr/share/lmod/8.6.19/init/zsh ;;
-          -sh|sh|*/sh) . /usr/share/lmod/8.6.19/init/sh ;;
-                    *) . /usr/share/lmod/8.6.19/init/sh ;;  # default for scripts
+    -bash|bash|*/bash) . /usr/share/lmod/lmod/init/bash ;;
+       -ksh|ksh|*/ksh) . /usr/share/lmod/lmod/init/ksh ;;
+       -zsh|zsh|*/zsh) . /usr/share/lmod/lmod/init/zsh ;;
+          -sh|sh|*/sh) . /usr/share/lmod/lmod/init/sh ;;
+                    *) . /usr/share/lmod/lmod/init/sh ;;  # default for scripts
 esac
 
 trap - 1 2 3
@@ -69,6 +70,19 @@ EOF
 # This source is deployed beside the script or installed by the module engine.
 # shellcheck disable=SC1091
 source /usr/share/module.sh
+
+NEURODESK_LMOD_RC=/cvmfs/neurodesk.ardc.edu.au/lmod-cache/lmodrc.lua
+if [ "${NEURODESK_LMOD_SYSTEM_CACHE:-1}" != "0" ] && [ -r "$NEURODESK_LMOD_RC" ]; then
+    case ":${LMOD_RC:-}:" in
+        *":${NEURODESK_LMOD_RC}:"*) ;;
+        "::") export LMOD_RC="$NEURODESK_LMOD_RC" ;;
+        *)
+            case "${LMOD_VERSION:-}" in
+                [89].*|[1-9][0-9].*) export LMOD_RC="${LMOD_RC}:${NEURODESK_LMOD_RC}" ;;
+            esac
+            ;;
+    esac
+fi
 
 module use /cvmfs/neurodesk.ardc.edu.au/neurodesk-modules/*
 
