@@ -97,6 +97,7 @@ cd "$_base" || fail "Could not enter installation directory."
 _base=$(pwd -P)
 # echo "corrected path: $_base"
 
+sif_verifier=''
 POSITIONAL=()
 while [[ $# -gt 0 ]]
    do
@@ -122,6 +123,11 @@ while [[ $# -gt 0 ]]
       singularity_opts="$2"
       shift # past argument
       shift # past value
+      ;;
+      --verify-sif)
+      [[ ${2:-} == /* && -f $2 && -x $2 ]] || fail "--verify-sif requires an absolute executable path."
+      sif_verifier="$2"
+      shift 2
       ;;
       --refresh)
       refresh=true
@@ -200,7 +206,11 @@ if [[ ! "$containerName" =~ ^[A-Za-z0-9][A-Za-z0-9_.+-]*$ ]] || [[ ! "$container
 fi
 
 
+if [[ ${CVMFS_VERIFY_SIGNATURES:-false} == true && -z $sif_verifier ]]; then
+   fail "Signature enforcement requires --verify-sif."
+fi
 if [[ ${refresh:-false} == true ]]; then
+   [[ -z $sif_verifier ]] || fail "--refresh cannot verify an unpacked container."
    [[ ${unpack:-false} != true ]] || fail "--refresh cannot be combined with --unpack true."
    bash "$_base/ts_render_artifacts.sh" "$container" || fail "Could not refresh artifacts for '${container}'."
    exit 0
@@ -212,9 +222,13 @@ source "$_base/container_runtime.sh" || exit 2
 neurodesk_runtime version >/dev/null || fail "Container runtime unavailable."
 container_runtime=neurodesk_runtime
 echo "checking if $container exists in the cvmfs cache ..."
+if [[ -n $sif_verifier && -L $container ]]; then
+   fail "Cannot verify a symbolic link."
+fi
 if [[ -e "$container" ]]; then
    storage="local"
-elif [[ ${CVMFS_DISABLE:-false} == false ]] && [[ -e "${NEURODESK_CVMFS_ROOT:-/cvmfs/neurodesk.ardc.edu.au}/containers/${containerName}_${containerVersion}_${containerDate}/${containerName}_${containerVersion}_${containerDate}.simg" ]]; then
+# A CVMFS sandbox has no original SIF bytes. Retrieve a fresh SIF for verification.
+elif [[ -z $sif_verifier && ${CVMFS_DISABLE:-false} == false ]] && [[ -e "${NEURODESK_CVMFS_ROOT:-/cvmfs/neurodesk.ardc.edu.au}/containers/${containerName}_${containerVersion}_${containerDate}/${containerName}_${containerVersion}_${containerDate}.simg" ]]; then
    echo "$container exists in cvmfs"
    storage="cvmfs"
    cvmfs_image="${NEURODESK_CVMFS_ROOT:-/cvmfs/neurodesk.ardc.edu.au}/containers/${containerName}_${containerVersion}_${containerDate}/${containerName}_${containerVersion}_${containerDate}.simg"
@@ -362,6 +376,7 @@ if [ -z "$storage" ]; then
           container_pull="aria2c $aria_args"
        fi # end of aria2c check
    else # end of check if files exist in object storage
+      [[ -z $sif_verifier ]] || fail "No original SIF available for verification. Cannot convert a Docker image."
       # Last resort: docker pull (apptainer converts to SIF on the fly). Prefer Quay, then GHCR.
       echo "$container not in cvmfs / referrers / object storage - falling back to docker pull"
       ts_docker_tag="${containerVersion}_${containerDate}"
@@ -397,14 +412,22 @@ if [[ ! -e "$container" ]]; then
    fail "Container '${container}' was not created by the retrieval step."
 fi
 
+# Every retrieval backend and local cache hit converges here. The publisher
+# supplies the verifier and binds this name to its requested catalog entry.
+if [[ -n $sif_verifier ]]; then
+   [[ -f $container && ! -L $container ]] || fail "Expected a regular SIF for verification."
+   "$sif_verifier" "$containerStem" "$_base/$container" || fail "SIF verification failed for '${container}'."
+fi
+
 if [[ ${unpack:-} = "true" ]]
 then
    echo "unpacking singularity file to sandbox directory:"
    if ! neurodesk_runtime build --sandbox temp "$container"; then
       fail "Failed to unpack container '${container}'."
    fi
-    rm -rf "$container"
-    mv temp "$container"
+   if ! rm -rf -- "$container" || ! mv temp "$container"; then
+      fail "Could not install the unpacked sandbox."
+   fi
 fi
 
 # Unpacking is architecture-neutral, so it can succeed even when the host is

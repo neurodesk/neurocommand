@@ -72,3 +72,13 @@ between the final check and the write can still be lost. If a later check fails,
 earlier successful writes remain applied; rerun reconciliation after resolving
 the competing edit. The deployment lockfile does not establish this prerequisite
 for every writer.
+
+## Publisher verification
+
+Pass `--verify-sif /absolute/path/to/verifier` before the release name to
+check the original file after retrieval and before unpacking or execution.
+The executable receives the release ID without the extension and the absolute
+path to the local SIF. Exit zero to accept it. The publisher sets
+`CVMFS_VERIFY_SIGNATURES=true` to reject invocations missing the verifier.
+This mode checks local files too, skips unpacked CVMFS caches and refuses
+symlinks, refreshes and conversion from Docker images.
