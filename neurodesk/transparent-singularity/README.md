@@ -4,6 +4,8 @@ _Information on the **Neurodesk** project is available at [neurodesk.github.io](
 
 _Information on **Transparent Singularity** is available at [neurodesk.github.io/developers/transparent_singularity](https://neurodesk.github.io/developers/architecture/transparent_singularity)_
 
+See the [Transparent Singularity setup guide](https://neurodesk.org/developers/architecture/transparent-singularity/) for bind path examples for Apptainer and SingularityCE.
+
 ## Regenerate wrappers and modulefiles offline
 
 Run the generator copied into an installed container directory:

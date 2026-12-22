@@ -1257,16 +1257,27 @@ def main() -> None:
             "",
             uninstall.read_text(),
         )
+        if content and not content.endswith("\n"):
+            content += "\n"
         content += "# neurodesk-module-uninstall-begin\n"
-        content += '_neurodesk_modules=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)/modules\n'
         content += (
-            "rm -f "
+            '_neurodesk_modules=$(cd -P -- "${_base:-$(dirname -- '
+            '"$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || '
+            'printf \'%s\\n\' "${BASH_SOURCE[0]}")")}/.." && pwd -P)/modules\n'
+        )
+        content += (
+            "rm -f -- "
             + " ".join(
                 '"$_neurodesk_modules/"'
                 + shlex.quote(spec.module.name + "/" + spec.module.version + suffix)
                 for suffix in [".lua", ""]
             )
-            + "\n"
+            + " || _ts_status=1\n"
+        )
+        content += (
+            'rmdir -- "$_neurodesk_modules/"'
+            + shlex.quote(spec.module.name)
+            + " 2>/dev/null || true\n"
         )
         content += "unset _neurodesk_modules\n"
         content += "# neurodesk-module-uninstall-end\n"

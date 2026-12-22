@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #Deploy script for singularity Containers "Transparent Singularity"
 #Creates wrapper scripts for all executables in a container's $DEPLOY_PATH
-# singularity needs to be available
+# Apptainer or Singularity needs to be available
 # for downloading images from nectar it needs curl installed
 #11/07/2018
 #by Steffen Bollmann <Steffen.Bollmann@cai.uq.edu.au> & Tom Shaw <t.shaw@uq.edu.au>
@@ -86,8 +86,6 @@ run_container_pull_with_fallback() {
    return "$pull_status"
 }
 
-export SINGULARITY_BINDPATH=$SINGULARITY_BINDPATH,$PWD
-
 _script="$(readlink -f "${BASH_SOURCE[0]}")"
 _base="$(dirname "$_script")"
 
@@ -170,12 +168,6 @@ if [ -z "$container" ]; then
       echo "-------------------------------------"
       echo "installing container ${container}"
       echo "-------------------------------------"
-
-
-      # define mount points for this system
-      echo "-------------------------------------"
-      echo 'IMPORTANT: you need to set your system specific mount points in your .bashrc!: e.g. export SINGULARITY_BINDPATH="/opt,/data"'
-      echo "-------------------------------------"
 fi
 
 containerFile="${container##*/}"
@@ -221,6 +213,40 @@ fi
 source "$_base/container_runtime.sh" || exit 2
 neurodesk_runtime version >/dev/null || fail "Container runtime unavailable."
 container_runtime=neurodesk_runtime
+
+# Resolve the active runtime so bind paths are exported to the right variable.
+selected_runtime="${NEURODESK_CONTAINER_RUNTIME:-}"
+if [[ -z "$selected_runtime" ]]; then
+   if command -v apptainer >/dev/null 2>&1; then
+      selected_runtime=apptainer
+   else
+      selected_runtime=singularity
+   fi
+fi
+
+# Some clusters expose Apptainer only under its compatibility name.
+if [[ "${selected_runtime##*/}" == apptainer ]] || { [[ "${selected_runtime##*/}" == singularity ]] && [[ "$("$selected_runtime" --version 2>/dev/null || true)" == apptainer* ]]; }; then
+   bind_var=APPTAINER_BINDPATH
+   bind_paths="${APPTAINER_BINDPATH:-${SINGULARITY_BINDPATH:-}}"
+   if [[ -n "${SINGULARITY_BINDPATH:-}" ]]; then
+      echo "Apptainer gives APPTAINER_BINDPATH priority. Move any required paths there and unset SINGULARITY_BINDPATH in your shell."
+   fi
+   unset SINGULARITY_BINDPATH
+else
+   bind_var=SINGULARITY_BINDPATH
+   bind_paths="${SINGULARITY_BINDPATH:-}"
+fi
+
+if [[ -z "$bind_paths" ]]; then
+   echo "For access to extra directories, set $bind_var in your shell or ~/.bashrc."
+   echo "  export $bind_var=/scratch,/data  # Replace with directories that exist on your system."
+fi
+
+# The binary finder runs inside the container and writes to the install directory.
+if [[ ",$bind_paths," != *",$_base,"* ]]; then
+   bind_paths="${bind_paths:+$bind_paths,}$_base"
+fi
+export "$bind_var=$bind_paths"
 echo "checking if $container exists in the cvmfs cache ..."
 if [[ -n $sif_verifier && -L $container ]]; then
    fail "Cannot verify a symbolic link."
@@ -402,7 +428,7 @@ if  [[ -e $container ]]; then
    echo "container downloaded already. Remove to re-download!"
 else
    echo "pulling image now ..."
-   echo "where am I: $PWD"
+   echo "where am I: $_base"
    if ! run_container_pull_with_fallback; then
       fail "Failed to retrieve container '${container}'."
    fi
