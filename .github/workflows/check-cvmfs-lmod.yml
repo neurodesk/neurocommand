@@ -76,8 +76,8 @@ jobs:
           sudo cvmfs2 -o "config=${conf_file},allow_other" neurodesk.ardc.edu.au "$mount_dir"
           ls "${mount_dir}/neurodesk-modules" >/dev/null
           if [ ! -f "${mount_dir}/lmod-cache/lmodrc.lua" ]; then
-            echo "[INFO] Published /cvmfs/neurodesk.ardc.edu.au/lmod-cache/lmodrc.lua not present yet; skipping system-cache check."
-            exit 0
+            echo "[ERROR] Published /cvmfs/neurodesk.ardc.edu.au/lmod-cache/lmodrc.lua is missing." >&2
+            exit 1
           fi
           docker run --rm -i \
             -e EXPECT_MAJOR \
