@@ -13,6 +13,10 @@ jobs:
     - uses: actions/checkout@v4
     - name: Test invalid container metadata handling
       run: /bin/bash .github/workflows/test_invalid_container_metadata.sh
+    - name: Test Apptainer and Singularity bind paths
+      run: /bin/bash .github/workflows/test_bindpaths.sh
+    - name: Test ts_uninstall.sh behavior
+      run: /bin/bash .github/workflows/test_uninstall.sh
   test_singularity_aria2:
     runs-on: ubuntu-24.04
     steps:
@@ -50,13 +54,13 @@ jobs:
     - name: Test apptainer and curl before pushing to neurocommand
       run: /bin/bash .github/workflows/test_apptainer_aria2.sh
   push_to_neurocommand:
+    if: github.event_name == 'push'
     needs: [test_invalid_container_metadata,test_singularity_aria2,test_singularity_curl,test_singularity_cvmfs,test_apptainer_aria2,test_apptainer_curl,test_apptainer_cvmfs]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           repository: NeuroDesk/neurocommand
-          token: ${{secrets.AUTOCOMMIT_FOR_NEUROCOMMAND}}
           persist-credentials: false
           fetch-depth: 0
       - name: Setup git config
@@ -64,17 +68,34 @@ jobs:
           git config --local user.name "Github Action"
           git config --local user.email "actions@github.com"
           git config pull.ff only
-      - name: Setup git remotes
+      - name: Check whether Neurocommand can merge the installer
+        id: sync
         run: |
-          git remote add subtree https://stebo85:${{secrets.AUTOCOMMIT_FOR_NEUROCOMMAND}}@github.com/NeuroDesk/transparent-singularity.git
-          git remote add upstream https://stebo85:${{secrets.AUTOCOMMIT_FOR_NEUROCOMMAND}}@github.com/NeuroDesk/neurocommand.git
-      - name: Pull transparent-singularity into subtree
+          git remote add subtree https://github.com/neurodesk/transparent-singularity.git
+          # Neurocommand has its own runtime and wrapper logic. Never replace it on conflict.
+          if git subtree pull --prefix neurodesk/transparent-singularity subtree master --squash; then
+            if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+              echo "merged=true" >> "$GITHUB_OUTPUT"
+            fi
+          elif [[ -n "$(git diff --name-only --diff-filter=U)" ]]; then
+            git diff --name-only --diff-filter=U
+            echo "::warning::Neurocommand has conflicting changes. Skipping push until a maintainer merges them manually."
+            git merge --abort
+          else
+            exit 1
+          fi
+      - name: Sync compatible changes to Neurocommand
+        if: steps.sync.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.AUTOCOMMIT_FOR_NEUROCOMMAND }}
         run: |
-          git subtree pull --prefix neurodesk/transparent-singularity subtree master --squash || (
-            echo "Conflict detected; accepting incoming changes..."
-            git diff --name-only --diff-filter=U | xargs -r git checkout --theirs
-            git add neurodesk/transparent-singularity
-            git commit --no-edit
-          )
-      - name: Push to neurodesk
-        run:  git push upstream main
+          sync_branch="sync/transparent-singularity"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push --force origin "HEAD:refs/heads/${sync_branch}"
+          if ! gh pr list --repo NeuroDesk/neurocommand --head "$sync_branch" --state open --json number --jq '.[0].number' | grep -q .; then
+            gh pr create \
+              --repo NeuroDesk/neurocommand \
+              --base main \
+              --head "$sync_branch" \
+              --title "Sync transparent-singularity subtree" \
+              --body "Automated subtree sync from \`neurodesk/transparent-singularity\` commit \`${GITHUB_SHA}\`."
+          fi

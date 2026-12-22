@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #Deploy script for singularity Containers "Transparent Singularity"
 #Creates wrapper scripts for all executables in a container's $DEPLOY_PATH
-# singularity needs to be available
+# Apptainer or Singularity needs to be available
 # for downloading images from nectar it needs curl installed
 #11/07/2018
 #by Steffen Bollmann <Steffen.Bollmann@cai.uq.edu.au> & Tom Shaw <t.shaw@uq.edu.au>
@@ -24,31 +24,33 @@ fail() {
 # signed URL, the CDN resets the stream and apptainer dies with:
 #   FATAL: ... stream error: stream ID 1; PROTOCOL_ERROR; received from peer
 # The registry entry itself is fine - the same pull succeeds on a faster link.
-# Nectar object-storage URLs do not expire mid-download and curl retries, so
-# after a failed ORAS pull we fall back to Nectar instead of aborting.
-download_container_from_nectar() {
+# Public object-storage URLs do not expire mid-download and curl retries, so
+# after a failed ORAS pull we try the Nectar and AWS mirrors.
+download_container_from_object_storage() {
    local fallback_container="$1"
-   local nectar_url
-   local nectar_urls=(
+   local fallback_url
+   local fallback_urls=(
       "https://object-store.rc.nectar.org.au/v1/AUTH_dead991e1fa847e3afcca2d3a7041f5d/neurodesk/temporary-builds-new/"
       "https://object-store.rc.nectar.org.au/v1/AUTH_dead991e1fa847e3afcca2d3a7041f5d/neurodesk/"
+      "https://neurocontainers.s3.us-east-2.amazonaws.com/temporary-builds-new/"
+      "https://neurocontainers.s3.us-east-2.amazonaws.com/"
    )
 
    if ! command -v curl >/dev/null 2>&1; then
-      echo "[WARN] curl is not available; cannot use Nectar fallback for '${fallback_container}'." >&2
+      echo "[WARN] curl is not available; cannot use object-storage fallback for '${fallback_container}'." >&2
       return 1
    fi
 
-   for nectar_url in "${nectar_urls[@]}"; do
-      echo "checking Nectar fallback: ${nectar_url}${fallback_container}"
-      if ! curl --output /dev/null --silent --head --fail "${nectar_url}${fallback_container}"; then
+   for fallback_url in "${fallback_urls[@]}"; do
+      echo "checking object-storage fallback: ${fallback_url}${fallback_container}"
+      if ! curl --output /dev/null --silent --head --fail "${fallback_url}${fallback_container}"; then
          continue
       fi
 
-      echo "downloading from Nectar fallback: ${nectar_url}${fallback_container}"
+      echo "downloading from object-storage fallback: ${fallback_url}${fallback_container}"
       rm -f "$fallback_container"
       if curl --fail --location --retry 5 --retry-delay 10 \
-            --output "$fallback_container" "${nectar_url}${fallback_container}"; then
+            --output "$fallback_container" "${fallback_url}${fallback_container}"; then
          return 0
       fi
       rm -f "$fallback_container"
@@ -58,6 +60,10 @@ download_container_from_nectar() {
 }
 
 run_container_pull_with_fallback() {
+   if [[ ${storage:-} == cvmfs ]]; then
+      ln -s -- "$cvmfs_image" "$container"
+      return $?
+   fi
    if [[ -z "${container_pull:-}" ]]; then
       echo "[ERROR] No retrieval command was selected for '${container}'." >&2
       return 1
@@ -70,27 +76,26 @@ run_container_pull_with_fallback() {
       return 0
    fi
    if [[ "$storage" = "quay-v2" ]] || [[ "$storage" = "ghcr-v2" ]]; then
-      echo "[WARN] ORAS pull failed for '${container}'. Trying Nectar object-storage fallback." >&2
-      if download_container_from_nectar "$container"; then
+      echo "[WARN] ORAS pull failed for '${container}'. Trying Nectar and AWS object-storage fallback." >&2
+      if download_container_from_object_storage "$container"; then
          return 0
       fi
-      echo "[ERROR] ORAS pull failed with status ${pull_status}, and Nectar fallback did not retrieve '${container}'." >&2
+      echo "[ERROR] ORAS pull failed with status ${pull_status}, and object-storage fallback did not retrieve '${container}'." >&2
    fi
 
    return "$pull_status"
 }
 
-export SINGULARITY_BINDPATH=$SINGULARITY_BINDPATH,$PWD
-
-_script="$(readlink -f ${BASH_SOURCE[0]})" ## who am i? ##
-_base="$(dirname $_script)" ## Delete last component from $_script ##
+_script="$(readlink -f "${BASH_SOURCE[0]}")"
+_base="$(dirname "$_script")"
 
 # echo "making sure this is not running in a symlinked directory (singularity bug)"
 # echo "path: $_base"
-cd $_base
-_base=`pwd -P`
+cd "$_base" || fail "Could not enter installation directory."
+_base=$(pwd -P)
 # echo "corrected path: $_base"
 
+sif_verifier=''
 POSITIONAL=()
 while [[ $# -gt 0 ]]
    do
@@ -117,8 +122,17 @@ while [[ $# -gt 0 ]]
       shift # past argument
       shift # past value
       ;;
+      --verify-sif)
+      [[ ${2:-} == /* && -f $2 && -x $2 ]] || fail "--verify-sif requires an absolute executable path."
+      sif_verifier="$2"
+      shift 2
+      ;;
+      --refresh)
+      refresh=true
+      shift
+      ;;
       --default)
-      DEFAULT=YES
+      true
       shift # past argument
       ;;
       *)    # unknown option
@@ -154,59 +168,97 @@ if [ -z "$container" ]; then
       echo "-------------------------------------"
       echo "installing container ${container}"
       echo "-------------------------------------"
-
-
-      # define mount points for this system
-      echo "-------------------------------------"
-      echo 'IMPORTANT: you need to set your system specific mount points in your .bashrc!: e.g. export SINGULARITY_BINDPATH="/opt,/data"'
-      echo "-------------------------------------"
 fi
 
-containerName="$(cut -d'_' -f1 <<< ${container})"
+containerFile="${container##*/}"
+if [[ "$containerFile" == *.simg ]]; then
+   containerEnding="simg"
+   containerStem="${containerFile%.simg}"
+else
+   containerEnding="simg"
+   containerStem="$containerFile"
+fi
+
+containerDate="${containerStem##*_}"
+containerNameAndVersion="${containerStem%_*}"
+containerVersion="${containerNameAndVersion##*_}"
+containerName="${containerNameAndVersion%_*}"
 echo "containerName: ${containerName}"
 
-containerVersion="$(cut -d'_' -f2 <<< ${container})"
 echo "containerVersion: ${containerVersion}"
-
-containerDateAndFileEnding="$(cut -d'_' -f3 <<< ${container})"
-containerDate="$(cut -d'.' -f1 <<< ${containerDateAndFileEnding})"
-containerEnding="$(cut -d'.' -f2 <<< ${containerDateAndFileEnding})"
 
 echo "containerDate: ${containerDate}"
 
 # if no container extension is given, assume .simg
-if [ "$containerEnding" = "$containerDate" ]; then
-   containerEnding="simg"
-   container=${containerName}_${containerVersion}_${containerDate}.${containerEnding}
-fi
+container=${containerStem}.${containerEnding}
 echo "containerEnding: ${containerEnding}"
 
-if [[ -z "$containerName" ]] || [[ -z "$containerVersion" ]] || [[ ! "$containerDate" =~ ^[0-9]{8}$ ]]; then
+if [[ ! "$containerName" =~ ^[A-Za-z0-9][A-Za-z0-9_.+-]*$ ]] || [[ ! "$containerVersion" =~ ^[A-Za-z0-9][A-Za-z0-9_.+-]*$ ]] || [[ ! "$containerDate" =~ ^[0-9]{8}$ ]]; then
    fail "Container name must match name_version_YYYYMMDD[.simg]; got '${container}'. Parsed build date was '${containerDate:-<empty>}'."
 fi
 
 
-# echo "checking for singularity ..."
-qq=`which  singularity`
-if [[  ${#qq} -lt 1 ]]; then
-   echo "This script requires singularity or apptainer on your path. E.g. add 'module load singularity' to your .bashrc"
-   echo "If you are root try again as normal user"
-   exit 2
+if [[ ${CVMFS_VERIFY_SIGNATURES:-false} == true && -z $sif_verifier ]]; then
+   fail "Signature enforcement requires --verify-sif."
+fi
+if [[ ${refresh:-false} == true ]]; then
+   [[ -z $sif_verifier ]] || fail "--refresh cannot verify an unpacked container."
+   [[ ${unpack:-false} != true ]] || fail "--refresh cannot be combined with --unpack true."
+   bash "$_base/ts_render_artifacts.sh" "$container" || fail "Could not refresh artifacts for '${container}'."
+   exit 0
 fi
 
-# Select the container runtime for image pulls. Both apptainer and SingularityCE
-# support oras:// and docker:// pulls, so use whichever is on the PATH (prefer apptainer).
-if command -v apptainer >/dev/null 2>&1; then
-   container_runtime="apptainer"
+# This source is deployed beside the script or installed by the module engine.
+# shellcheck disable=SC1091
+source "$_base/container_runtime.sh" || exit 2
+neurodesk_runtime version >/dev/null || fail "Container runtime unavailable."
+container_runtime=neurodesk_runtime
+
+# Resolve the active runtime so bind paths are exported to the right variable.
+selected_runtime="${NEURODESK_CONTAINER_RUNTIME:-}"
+if [[ -z "$selected_runtime" ]]; then
+   if command -v apptainer >/dev/null 2>&1; then
+      selected_runtime=apptainer
+   else
+      selected_runtime=singularity
+   fi
+fi
+
+# Some clusters expose Apptainer only under its compatibility name.
+if [[ "${selected_runtime##*/}" == apptainer ]] || { [[ "${selected_runtime##*/}" == singularity ]] && [[ "$("$selected_runtime" --version 2>/dev/null || true)" == apptainer* ]]; }; then
+   bind_var=APPTAINER_BINDPATH
+   bind_paths="${APPTAINER_BINDPATH:-${SINGULARITY_BINDPATH:-}}"
+   if [[ -n "${SINGULARITY_BINDPATH:-}" ]]; then
+      echo "Apptainer gives APPTAINER_BINDPATH priority. Move any required paths there and unset SINGULARITY_BINDPATH in your shell."
+   fi
+   unset SINGULARITY_BINDPATH
 else
-   container_runtime="singularity"
+   bind_var=SINGULARITY_BINDPATH
+   bind_paths="${SINGULARITY_BINDPATH:-}"
 fi
 
+if [[ -z "$bind_paths" ]]; then
+   echo "For access to extra directories, set $bind_var in your shell or ~/.bashrc."
+   echo "  export $bind_var=/scratch,/data  # Replace with directories that exist on your system."
+fi
+
+# The binary finder runs inside the container and writes to the install directory.
+if [[ ",$bind_paths," != *",$_base,"* ]]; then
+   bind_paths="${bind_paths:+$bind_paths,}$_base"
+fi
+export "$bind_var=$bind_paths"
 echo "checking if $container exists in the cvmfs cache ..."
-if  [[ -z "$CVMFS_DISABLE" ]] && [[ -d "/cvmfs/neurodesk.ardc.edu.au/containers/${containerName}_${containerVersion}_${containerDate}/${containerName}_${containerVersion}_${containerDate}.simg" ]]; then
+if [[ -n $sif_verifier && -L $container ]]; then
+   fail "Cannot verify a symbolic link."
+fi
+if [[ -e "$container" ]]; then
+   storage="local"
+# A CVMFS sandbox has no original SIF bytes. Retrieve a fresh SIF for verification.
+elif [[ -z $sif_verifier && ${CVMFS_DISABLE:-false} == false ]] && [[ -e "${NEURODESK_CVMFS_ROOT:-/cvmfs/neurodesk.ardc.edu.au}/containers/${containerName}_${containerVersion}_${containerDate}/${containerName}_${containerVersion}_${containerDate}.simg" ]]; then
    echo "$container exists in cvmfs"
    storage="cvmfs"
-   container_pull="ln -s /cvmfs/neurodesk.ardc.edu.au/containers/${containerName}_${containerVersion}_${containerDate}/${containerName}_${containerVersion}_${containerDate}.simg $container"
+   cvmfs_image="${NEURODESK_CVMFS_ROOT:-/cvmfs/neurodesk.ardc.edu.au}/containers/${containerName}_${containerVersion}_${containerDate}/${containerName}_${containerVersion}_${containerDate}.simg"
+   container_pull="CVMFS cache"
 else
    # Pull SIF artifact from quay.io via OCI 1.1 Referrers API
    echo "checking if $container is published as v2 OCI on Quay ..."
@@ -255,7 +307,7 @@ if [ -z "$storage" ]; then
             | awk 'tolower($1)=="docker-content-digest:" {print $2}' | tr -d '\r')
          if [ -n "$ts_docker_digest" ]; then
             # GHCR exposes referrers via the OCI fallback tag: sha256-<digest>
-            ts_referrers_tag=$(echo "$ts_docker_digest" | sed 's/:/-/')
+            ts_referrers_tag=${ts_docker_digest/:/-}
             ts_sif_digest=$(curl -sL -H "Authorization: Bearer $ts_token" \
                -H "Accept: application/vnd.oci.image.index.v1+json" \
                "https://ghcr.io/v2/${ts_ghcr_repo}/manifests/${ts_referrers_tag}" 2>/dev/null \
@@ -273,7 +325,7 @@ fi
 
 if [ -z "$storage" ]; then
    echo "$container does not exist in cvmfs or v2 oras. Testing Nectar temporary Object storage next: "
-   if curl --output /dev/null --silent --head --fail "https://object-store.rc.nectar.org.au/v1/AUTH_dead991e1fa847e3afcca2d3a7041f5d/neurodesk/temporary-builds-new/$container"; then      
+   if curl --output /dev/null --silent --head --fail "https://object-store.rc.nectar.org.au/v1/AUTH_dead991e1fa847e3afcca2d3a7041f5d/neurodesk/temporary-builds-new/$container"; then
       echo "$container exists in the temporary builds nectar cache"
       url_nectar="https://object-store.rc.nectar.org.au/v1/AUTH_dead991e1fa847e3afcca2d3a7041f5d/neurodesk/temporary-builds-new/"
    fi
@@ -285,7 +337,7 @@ if [ -z "$storage" ]; then
    fi
 
    echo "Testing temporary AWS S3 Object storage next: "
-   if curl --output /dev/null --silent --head --fail "https://neurocontainers.s3.us-east-2.amazonaws.com/temporary-builds-new/$container"; then      
+   if curl --output /dev/null --silent --head --fail "https://neurocontainers.s3.us-east-2.amazonaws.com/temporary-builds-new/$container"; then
       echo "$container exists in the temporary builds cache"
       url_awss3="https://neurocontainers.s3.us-east-2.amazonaws.com/temporary-builds-new/"
    fi
@@ -298,10 +350,10 @@ if [ -z "$storage" ]; then
 
    if [[ -n "${url_awss3+x}" ]] || [[ -n "${url_nectar+x}" ]]; then
       # echo "check if aria2 is installed ..."
-      qq=`which  aria2c`
+      qq=$(which  aria2c)
       if [[  ${#qq} -lt 1 ]]; then
           echo "aria2 is not installed. Defaulting to curl."
-         
+
           urls=()
           if [[ -n "${url_awss3+x}" ]]; then
              urls+=("$url_awss3")
@@ -309,22 +361,22 @@ if [ -z "$storage" ]; then
           if [[ -n "${url_nectar+x}" ]]; then
              urls+=("$url_nectar")
           fi
-          declare -a speeds   
-              
+          declare -a speeds
+
           echo "testing which server is fastest."
-          for url in "${urls[@]}";          
-          do  
-             echo testing $url
-             if avg_speed=$(curl -s -w %{time_total}\\n -o /dev/null "$url")
-                then          
+          for url in "${urls[@]}";
+          do
+             echo testing "$url"
+             if avg_speed=$(curl -s -w '%{time_total}\n' -o /dev/null "$url")
+                then
                    echo ResponseTime: "$avg_speed"
-                   speeds+=($avg_speed)     
-             fi  # of speed test            
+                   speeds+=("$avg_speed")
+             fi  # of speed test
           done # end of URL for loop
-              
-          count=0             
-          for speed in "${speeds[@]}";      
-          do 
+
+          count=0
+          for speed in "${speeds[@]}";
+          do
              #echo comparing $speed with $avg_speed
              #echo currently fastest server is: $url
              #echo count: $count
@@ -334,12 +386,12 @@ if [ -z "$storage" ]; then
                 url=${urls[$count]}
                 #echo setting URL to $url
              fi
-             count=$((count+1))                                                                                                                                  
+             count=$((count+1))
           done  # ed of Speed for loop
-          echo using server $url
-              
+          echo using server "$url"
+
           container_pull="curl -X GET ${url}${container} -O"
-       else 
+       else
           aria_args=""
           if [[ -n "${url_awss3+x}" ]]; then
              aria_args="${aria_args} ${url_awss3}${container}"
@@ -350,6 +402,7 @@ if [ -z "$storage" ]; then
           container_pull="aria2c $aria_args"
        fi # end of aria2c check
    else # end of check if files exist in object storage
+      [[ -z $sif_verifier ]] || fail "No original SIF available for verification. Cannot convert a Docker image."
       # Last resort: docker pull (apptainer converts to SIF on the fly). Prefer Quay, then GHCR.
       echo "$container not in cvmfs / referrers / object storage - falling back to docker pull"
       ts_docker_tag="${containerVersion}_${containerDate}"
@@ -369,14 +422,13 @@ if [ -z "$storage" ]; then
    fi
 fi
 
-
 echo "deploying in $_base"
 # echo "checking if container needs to be downloaded"
 if  [[ -e $container ]]; then
    echo "container downloaded already. Remove to re-download!"
 else
    echo "pulling image now ..."
-   echo "where am I: $PWD"
+   echo "where am I: $_base"
    if ! run_container_pull_with_fallback; then
       fail "Failed to retrieve container '${container}'."
    fi
@@ -386,140 +438,66 @@ if [[ ! -e "$container" ]]; then
    fail "Container '${container}' was not created by the retrieval step."
 fi
 
+# Every retrieval backend and local cache hit converges here. The publisher
+# supplies the verifier and binds this name to its requested catalog entry.
+if [[ -n $sif_verifier ]]; then
+   [[ -f $container && ! -L $container ]] || fail "Expected a regular SIF for verification."
+   "$sif_verifier" "$containerStem" "$_base/$container" || fail "SIF verification failed for '${container}'."
+fi
+
 if [[ ${unpack:-} = "true" ]]
 then
    echo "unpacking singularity file to sandbox directory:"
-   if ! singularity build --sandbox temp $container; then
+   if ! neurodesk_runtime build --sandbox temp "$container"; then
       fail "Failed to unpack container '${container}'."
    fi
-    rm -rf $container
-    mv temp $container
+   if ! rm -rf -- "$container" || ! mv temp "$container"; then
+      fail "Could not install the unpacked sandbox."
+   fi
+fi
+
+# Unpacking is architecture-neutral, so it can succeed even when the host is
+# unable to execute the image. Fail here with an actionable QEMU/binfmt error
+# before attempting metadata and executable discovery.
+# Legacy container options are a whitespace-separated argument list.
+# shellcheck disable=SC2086
+if ! neurodesk_runtime exec $singularity_opts "$container" /bin/true; then
+   fail "Container '${container}' unpacked but could not execute. Verify that QEMU and an enabled binfmt_misc handler with the F flag are installed for foreign-architecture images."
 fi
 
 rm -f README.md commands.txt commands_raw.txt env.txt
 
 echo "checking if there is a README.md file in the container"
-echo "executing: singularity exec $singularity_opts --pwd $_base $container cat /README.md"
-if ! singularity exec $singularity_opts --pwd $_base $container cat /README.md > README.md; then
+echo "executing: neurodesk_runtime exec $singularity_opts --pwd $_base $container cat /README.md"
+# Legacy container options are a whitespace-separated argument list.
+# shellcheck disable=SC2086
+if ! neurodesk_runtime exec $singularity_opts --pwd "$_base" "$container" cat /README.md > README.md; then
    echo "[WARN] run_transparent_singularity.sh: Could not read /README.md from container '${container}'. Continuing with empty module help." >&2
    : > README.md
 fi
 
 echo "checking which executables exist inside container"
-echo "executing: singularity exec $singularity_opts --pwd $_base $container $_base/ts_binaryFinder.sh"
-if ! singularity exec $singularity_opts --pwd $_base $container $_base/ts_binaryFinder.sh; then
+echo "executing: neurodesk_runtime exec $singularity_opts --pwd $_base $container $_base/ts_binaryFinder.sh"
+# Legacy container options are a whitespace-separated argument list.
+# shellcheck disable=SC2086
+if ! neurodesk_runtime exec $singularity_opts --pwd "$_base" "$container" "$_base/ts_binaryFinder.sh"; then
    fail "Could not inspect executables in container '${container}'. Not creating wrapper or module files."
 fi
 
-if [[ ! -f "$_base/commands.txt" ]]; then
-   fail "ts_binaryFinder.sh did not create commands.txt for '${container}'. Not creating wrapper or module files."
+if [[ ! -s "$_base/commands.txt" ]]; then
+   fail "ts_binaryFinder.sh did not create a non-empty commands.txt for '${container}'. Not creating wrapper or module files."
 fi
 
 if [[ ! -f "$_base/env.txt" ]]; then
    fail "ts_binaryFinder.sh did not create env.txt for '${container}'. Not creating wrapper or module files."
 fi
 
-echo "create singularity executable for each regular executable in commands.txt"
-# $@ parses command line options.
-#test   executable="fslmaths"
-
-# The --env option requires singularity > 3.6 or apptainer. Test here:
-required_version="3.6"
-if which apptainer >/dev/null 2>&1; then
-    echo "Apptainer is installed."
-    singularity_version=3.6
-else
-    echo "Apptainer is not installed. Testing for singularity version."
-    singularity_version=$(singularity version | cut -d'-' -f1)
-fi
-
-while read executable; do \
-   echo $executable > $_base/${executable}; \
-   echo "#!/usr/bin/env bash" > $executable
-   echo "export PWD=\`pwd -P\`" >> $executable
-   echo 'xauthority_opts=()' >> $executable
-   echo 'if [[ -n "${XAUTHORITY:-}" && -f "$XAUTHORITY" ]]; then' >> $executable
-   echo '  xauthority_opts=(--bind "$XAUTHORITY:$XAUTHORITY:ro" --env "XAUTHORITY=$XAUTHORITY")' >> $executable
-   echo 'fi' >> $executable
-
-   # neurodesk_singularity_opts is a global variable that can be set in neurodesk for example --nv for gpu support
-   # --silent is required to suppress bind mound warnings (e.g. for /etc/localtime)
-   # --cleanenv is required to prevent environment variables on the host to affect the containers (e.g. Julia and R packages), but to work 
-   # correctly with GUIs, the DISPLAY variable needs to be set as well. This only works in singularity >= 3.6.0
-   # --bind is needed to handle non-default temp directories (Github issue #11)
-   for customtmp in TMP TMPDIR TEMP TEMPDIR; do
-      eval tmpvar=\$$customtmp
-      if [[ -n $tmpvar ]]; then
-         bindtmpdir="--bind \$$customtmp:/tmp"
-      fi
-   done
-   if printf '%s\n' "$required_version" "$singularity_version" | sort -V | head -n1 | grep -q "$required_version"; then
-      echo "singularity --silent exec --cleanenv --env DISPLAY=\$DISPLAY \"\${xauthority_opts[@]}\" $bindtmpdir \$neurodesk_singularity_opts --pwd \"\$PWD\" $_base/$container $executable \"\$@\"" >> $executable
-   else
-      echo "Singularity version is older than $required_version. GUIs will not work correctly!"
-      echo "singularity --silent exec --cleanenv $bindtmpdir \$neurodesk_singularity_opts --pwd \"\$PWD\" $_base/$container $executable \"\$@\"" >> $executable
+wrapper_compat=modern
+if [[ ${NEURODESK_CONTAINER_RUNTIME##*/} == singularity ]] || { [[ -z ${NEURODESK_CONTAINER_RUNTIME:-} ]] && ! command -v apptainer >/dev/null 2>&1; }; then
+   singularity_version=$(neurodesk_runtime version | cut -d'-' -f1)
+   if [[ $(printf '%s\n' 3.6 "$singularity_version" | sort -V | head -n1) != 3.6 ]]; then
+      wrapper_compat=legacy
+      echo "[WARN] Singularity older than 3.6 cannot forward DISPLAY via --env." >&2
    fi
-
-   chmod a+x $executable
-done < $_base/commands.txt
-
-echo "creating activate script that runs deactivate first in case it is already there"
-echo "#!/usr/bin/env bash" > activate_${container}.sh
-echo "source deactivate_${container}.sh $_base" >> activate_${container}.sh
-echo -e "export PWD=\`pwd -P\`" >> activate_${container}.sh
-echo -e 'export PATH="$PWD:$PATH"' >> activate_${container}.sh
-echo -e 'echo "# Container in $PWD" >> ~/.bashrc' >> activate_${container}.sh
-echo -e 'echo "export PATH="$PWD:\$PATH"" >> ~/.bashrc' >> activate_${container}.sh
-chmod a+x activate_${container}.sh
-
-echo "deactivate script"
-echo  pathToRemove=$_base | cat - ts_deactivate_ > temp && mv temp deactivate_${container}.sh
-chmod a+x deactivate_${container}.sh
-
-
-# e.g. export container=matlab_2024b_20250117
-echo "create module files one directory up"
-modulePath=$_base/../modules/`echo $container | cut -d _ -f 1`
-echo $modulePath
-# e.g. ../modules/matlab
-mkdir $modulePath -p
-
-moduleSoftwareName=`echo $container | cut -d _ -f 1`
-# e.g. matlab
-
-moduleName=`echo $container | cut -d _ -f 2`
-# e.g. 2024b
-
-echo "-- -*- lua -*-" > ${modulePath}/${moduleName}.lua
-echo "help([===[" >> ${modulePath}/${moduleName}.lua 
-bash "$_base/ts_sanitize_lua_help.sh" README.md >> ${modulePath}/${moduleName}.lua
-echo "]===])" >> ${modulePath}/${moduleName}.lua
-
-echo "whatis(\"${container}\")" >> ${modulePath}/${moduleName}.lua
-echo "prepend_path(\"PATH\", \"${_base}\")" >> ${modulePath}/${moduleName}.lua
-
-echo "create environment variables for module file"
-while read envvariable; do \
-   # envvariable="DEPLOY_ENV_SPMMCRCMD=BASEPATH/opt/spm12/run_spm12.sh BASEPATH/opt/mcr/v97/ script"
-   value=${envvariable#*=}
-   # echo $value #BASEPATH/opt/spm12/run_spm12.sh BASEPATH/opt/mcr/v97/ script"
-
-   value_with_basepath="${value//BASEPATH/${_base}/${container}}"
-   # echo $value_with_basepath
-
-   completeVariableName=${envvariable%=*}
-   # echo $completeVariableName
-
-   variableName=${completeVariableName#*DEPLOY_ENV_}
-   # echo $variableName
-
-   echo "setenv(\"${variableName}\", \"${value_with_basepath}\")" >> ${modulePath}/${moduleName}.lua
-done < $_base/env.txt
-
-#check if there is a manual module file for this container and add it to the end
-if [[ -e manual_module_files/${moduleSoftwareName} ]]; then
-   echo "addming manual module file"
-   cat manual_module_files/${moduleSoftwareName} | sed "s/toolVersion/${moduleName}/g" >> ${modulePath}/${moduleName}.lua
 fi
-
-echo "rm ${modulePath}/${moduleName}" >> ts_uninstall.sh
+bash "$_base/ts_render_artifacts.sh" "$container" "$wrapper_compat" || fail "Could not generate artifacts for '${container}'."
