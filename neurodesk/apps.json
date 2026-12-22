@@ -196,6 +196,16 @@
                 "version": "20261215",
                 "exec": "suma",
                 "apptainer_args": []
+            },
+            "afni 26.3.18": {
+                "version": "20261219",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "sumaGUI-afni 26.3.18": {
+                "version": "20261219",
+                "exec": "suma",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -2048,7 +2058,7 @@
                 "exec": ""
             },
             "code 240320": {
-                "version": "20261217",
+                "version": "20261219",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2061,7 +2071,7 @@
     "code_arm64": {
         "apps": {
             "code_arm64 240320": {
-                "version": "20261217",
+                "version": "20261219",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6266,7 +6276,7 @@
                 "apptainer_args": []
             },
             "mne 1.13.2": {
-                "version": "20261218",
+                "version": "20261219",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6280,7 +6290,7 @@
     "mne_arm64": {
         "apps": {
             "mne_arm64 1.13.2": {
-                "version": "20261218",
+                "version": "20261219",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6728,7 +6738,7 @@
     "mrtrix3src": {
         "apps": {
             "mrtrix3src latest": {
-                "version": "20261218",
+                "version": "20261219",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7931,6 +7941,11 @@
             },
             "petprep 0.0.5": {
                 "version": "20260519",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "petprep 0.1.0": {
+                "version": "20261220",
                 "exec": "",
                 "apptainer_args": []
             }
