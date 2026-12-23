@@ -20,7 +20,7 @@ The `apps.json` file at `/neurodesk/apps.json` serves as the master registry con
 - **Purpose**: Generates the container inventory from `apps.json`
 - **Function**: Writes `log.txt` with one entry per primary container app, replacing any existing file, and optionally the derived `applist.json`
 - **Output Format**: `{container_name}_{version}_{date} categories:{category1,category2}`
-- **Users**: The upload workflow, the metadata publish job and the stale-object cleanup all call this generator
+- **Users**: The upload workflow and the metadata publish job call this generator (stale-object cleanup now runs in `NeuroDesk/neurocontainers`)
 
 #### `neurodesk/build_menu.py`
 - **Purpose**: Creates desktop menu entries and launcher scripts
@@ -611,19 +611,7 @@ singularity exec {container}.simg {gui_command}
 
 ### Container cleanup protection
 
-`.github/workflows/scripts/cleanup_stale_containers.py` protects every image referenced by the checked-out `cvmfs/log.txt`, the current app log, or configured neurocontainers release metadata. An advertised generation stays protected regardless of age. Cleanup deletes only unreferenced images older than the retention window in Nectar and AWS S3.
-
-The published inventory is mandatory and resolved relative to the repository, independent of the working directory and `--log-path`. Missing, empty, unreadable, or malformed published inventories stop cleanup before log generation or any remote listing or deletion, including orphaned-segment cleanup. Each nonblank row must name an image ending in a valid `_YYYYMMDD` date, optionally followed by `.simg` and `categories:` metadata. Category values may contain spaces and trailing commas.
-
-A manual invocation defaults to a dry run:
-
-```bash
-python3 .github/workflows/scripts/cleanup_stale_containers.py --s3-bucket neurocontainers
-```
-
-`--skip-log-generation --log-path PATH` supplies an existing current app log while retaining mandatory published protection. `--releases-dir PATH` adds release references; invalid configured release metadata aborts cleanup. Review the source counts and deletion candidates before using `--apply`.
-
-The cleanup workflow supplies release metadata and runs after a successful uploader completion or an explicit manual dispatch. Failed, cancelled, and skipped uploader runs do not trigger cleanup.
+Stale-container cleanup has been retired from `neurocommand` (`cleanup_neurocontainers.yml` and `.github/workflows/scripts/cleanup_stale_containers.py` were removed) and is now managed by `NeuroDesk/neurocontainers`'s `.github/workflows/cleanup-stale-containers.yml`.
 
 ### Emergency Procedures
 - Rollback apps.json changes if builds fail
