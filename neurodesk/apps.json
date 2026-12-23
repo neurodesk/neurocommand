@@ -1767,6 +1767,21 @@
                 "version": "20261124",
                 "exec": "cellpose-3d",
                 "apptainer_args": []
+            },
+            "cellpose 4.3.0": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "Cellpose-cellpose 4.3.0": {
+                "version": "20261223",
+                "exec": "cellpose",
+                "apptainer_args": []
+            },
+            "Cellpose 3D-cellpose 4.3.0": {
+                "version": "20261223",
+                "exec": "cellpose-3d",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1791,6 +1806,21 @@
             },
             "Cellpose 3D-cellpose_arm64 4.2.1.1": {
                 "version": "20261124",
+                "exec": "cellpose-3d",
+                "apptainer_args": []
+            },
+            "cellpose_arm64 4.3.0": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "Cellpose-cellpose_arm64 4.3.0": {
+                "version": "20261223",
+                "exec": "cellpose",
+                "apptainer_args": []
+            },
+            "Cellpose 3D-cellpose_arm64 4.3.0": {
+                "version": "20261223",
                 "exec": "cellpose-3d",
                 "apptainer_args": []
             }
@@ -2326,7 +2356,7 @@
     "cryosparc": {
         "apps": {
             "cryosparc 1.0.0": {
-                "version": "20261217",
+                "version": "20261221",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7151,7 +7181,7 @@
                 "apptainer_args": []
             },
             "neurodesktop-lite 20260428.1.0": {
-                "version": "20261222",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7173,7 +7203,7 @@
                 "apptainer_args": []
             },
             "neurodesktop-lite_arm64 20260428.1.0": {
-                "version": "20261222",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7236,6 +7266,11 @@
                 "version": "20261212",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "nextflow 26.10.9": {
+                "version": "20261222",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -7254,6 +7289,11 @@
             },
             "nextflow_arm64 26.10.8": {
                 "version": "20261212",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "nextflow_arm64 26.10.9": {
+                "version": "20261222",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8218,6 +8258,16 @@
                 "version": "20261127",
                 "exec": "plantseg-gui",
                 "apptainer_args": []
+            },
+            "plantseg 2.4.0": {
+                "version": "20261221",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "PlantSeg (PanSeg)-plantseg 2.4.0": {
+                "version": "20261221",
+                "exec": "plantseg-gui",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -8310,7 +8360,7 @@
                 "apptainer_args": []
             },
             "protoqc 0.2.0": {
-                "version": "20261202",
+                "version": "20261221",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8328,7 +8378,7 @@
                 "apptainer_args": []
             },
             "protoqc_arm64 0.2.0": {
-                "version": "20261202",
+                "version": "20261221",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9348,6 +9398,16 @@
             },
             "rstudioGUI-rstudio 2026.11.1": {
                 "version": "20261125",
+                "exec": "rstudio",
+                "apptainer_args": []
+            },
+            "rstudio 2026.12.1": {
+                "version": "20261222",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "rstudioGUI-rstudio 2026.12.1": {
+                "version": "20261222",
                 "exec": "rstudio",
                 "apptainer_args": []
             }
@@ -10946,6 +11006,11 @@
             },
             "whitematterlesions 0.6.20261218": {
                 "version": "20261218",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "whitematterlesions 0.7.20261219": {
+                "version": "20261222",
                 "exec": "",
                 "apptainer_args": []
             }
