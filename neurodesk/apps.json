@@ -6858,7 +6858,7 @@
                 "exec": ""
             },
             "mrtrix3tissue 5.2.9": {
-                "version": "20261222",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6872,7 +6872,7 @@
     "mrtrix3tissue_arm64": {
         "apps": {
             "mrtrix3tissue_arm64 5.2.9": {
-                "version": "20261222",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             }
