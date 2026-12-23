@@ -1091,6 +1091,46 @@
         ],
         "description": "BIDSvue is a cross-platform desktop UI for creating, inspecting, and modifying BIDS neuroimaging datasets."
     },
+    "biodiverse": {
+        "apps": {
+            "biodiverse 6.0.0": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "Biodiverse-biodiverse 6.0.0": {
+                "version": "20261223",
+                "exec": "biodiverse",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "geospatial",
+            "statistics",
+            "visualization"
+        ],
+        "description": "Biodiverse analyses the spatial patterns of biological diversity. It calculates species richness, endemism, turnover, and phylogenetic and trait diversity from occurrence records, and it shows linked maps, trees and matrices. Start the graphical interface:"
+    },
+    "biodiverse_arm64": {
+        "apps": {
+            "biodiverse_arm64 6.0.0": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "Biodiverse-biodiverse_arm64 6.0.0": {
+                "version": "20261223",
+                "exec": "biodiverse",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "geospatial",
+            "statistics",
+            "visualization"
+        ],
+        "description": "Biodiverse analyses the spatial patterns of biological diversity. It calculates species richness, endemism, turnover, and phylogenetic and trait diversity from occurrence records, and it shows linked maps, trees and matrices. Start the graphical interface:"
+    },
     "bioformats2raw": {
         "apps": {
             "bioformats2raw 0.14.0": {
@@ -2044,12 +2084,12 @@
     "cloudcompare": {
         "apps": {
             "cloudcompare 2.13.2": {
-                "version": "20261125",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             },
             "CloudCompare-cloudcompare 2.13.2": {
-                "version": "20261125",
+                "version": "20261223",
                 "exec": "CloudCompare",
                 "apptainer_args": []
             }
@@ -2065,12 +2105,12 @@
     "cloudcompare_arm64": {
         "apps": {
             "cloudcompare_arm64 2.13.2": {
-                "version": "20261125",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             },
             "CloudCompare-cloudcompare_arm64 2.13.2": {
-                "version": "20261125",
+                "version": "20261223",
                 "exec": "CloudCompare",
                 "apptainer_args": []
             }
@@ -6042,7 +6082,7 @@
     "meica-rs": {
         "apps": {
             "meica-rs 0.1.20261021": {
-                "version": "20261027",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6057,7 +6097,7 @@
     "meica-rs_arm64": {
         "apps": {
             "meica-rs_arm64 0.1.20261021": {
-                "version": "20261027",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6072,12 +6112,12 @@
     "meshlab": {
         "apps": {
             "meshlab 2025.07.0": {
-                "version": "20261125",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             },
             "MeshLab-meshlab 2025.07.0": {
-                "version": "20261125",
+                "version": "20261223",
                 "exec": "meshlab",
                 "apptainer_args": []
             }
@@ -6092,12 +6132,12 @@
     "meshlab_arm64": {
         "apps": {
             "meshlab_arm64 2025.07.0": {
-                "version": "20261125",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             },
             "MeshLab-meshlab_arm64 2025.07.0": {
-                "version": "20261125",
+                "version": "20261223",
                 "exec": "meshlab",
                 "apptainer_args": []
             }
@@ -7646,6 +7686,44 @@
         "citation": "Zhang, H., Schneider, T., Wheeler-Kingshott, C. A., & Alexander, D. C. (2012).\nNODDI: practical in vivo neurite orientation dispersion and density imaging of\nthe human brain. NeuroImage, 61(4), 1000-1016.\nSherif, S., Grignard, M., & Phillips, C. (July 12, 2021).\nnoddi-singularity Zenodo doi:10.5281/zenodo.5093701",
         "description": "This MATLAB toolbox implements a data fitting routine for Neurite Orientation Dispersion and Density Imaging (NODDI). NODDI is a new diffusion MRI technique for imaging brain tissue microstructure. Compared to DTI, it provides measures of tissue microstructure that are more direct and specific, by adopting a model-based strategy that relates diffusion MRI signals to geometric models of tissue microstructure."
     },
+    "nodeodm": {
+        "apps": {
+            "nodeodm 3.6.2": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "NodeODM-nodeodm 3.6.2": {
+                "version": "20261223",
+                "exec": "nodeodm",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image reconstruction",
+            "image registration"
+        ],
+        "description": "OpenDroneMap (ODM) turns overlapping drone photos into orthophotos, elevation models, point clouds and textured 3D models. This container has the ODM command line and NodeODM, its web interface. It runs on the CPU. No GPU is needed. Start the web interface and open it in a browser:"
+    },
+    "nodeodm_arm64": {
+        "apps": {
+            "nodeodm_arm64 3.6.2": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "NodeODM-nodeodm_arm64 3.6.2": {
+                "version": "20261223",
+                "exec": "nodeodm",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image reconstruction",
+            "image registration"
+        ],
+        "description": "OpenDroneMap (ODM) turns overlapping drone photos into orthophotos, elevation models, point clouds and textured 3D models. This container has the ODM command line and NodeODM, its web interface. It runs on the CPU. No GPU is needed. Start the web interface and open it in a browser:"
+    },
     "nomis": {
         "apps": {
             "nomis 20220225": {
@@ -7875,8 +7953,31 @@
     "openrefine": {
         "apps": {
             "openrefine 3.10.1": {
-                "version": "20260601",
+                "version": "20261223",
                 "exec": "",
+                "apptainer_args": []
+            },
+            "OpenRefine-openrefine 3.10.1": {
+                "version": "20261223",
+                "exec": "openrefine-desktop",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "data organisation"
+        ],
+        "description": "OpenRefine is a tool for working with messy data: cleaning it, transforming it from one format into another, and extending it with web services and external data."
+    },
+    "openrefine_arm64": {
+        "apps": {
+            "openrefine_arm64 3.10.1": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "OpenRefine-openrefine_arm64 3.10.1": {
+                "version": "20261223",
+                "exec": "openrefine-desktop",
                 "apptainer_args": []
             }
         },
@@ -8464,6 +8565,48 @@
         ],
         "citation": "Asarnow D, Palovcak E, Cheng Y. UCSF pyem v0.5 (Zenodo). 2019. doi:10.5281/zenodo.3576630"
     },
+    "pyfluxpro": {
+        "apps": {
+            "pyfluxpro 3.4.24": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "PyFluxPro-pyfluxpro 3.4.24": {
+                "version": "20261223",
+                "exec": "pyfluxpro",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "climate data",
+            "quality control",
+            "statistics"
+        ],
+        "citation": "Isaac P., Cleverly J., McHugh I., et al. (2017) OzFlux data: network\nintegration from collection to curation. Biogeosciences 14, 2903-2928.\nhttps://doi.org/10.5194/bg-14-2903-2017",
+        "description": "PyFluxPro quality controls, gap fills and partitions data from eddy covariance flux towers. It was developed by the OzFlux community. This container includes the compiled SOLO neural network, the MPT u* threshold detection and the MDS gap filling programs."
+    },
+    "pyfluxpro_arm64": {
+        "apps": {
+            "pyfluxpro_arm64 3.4.24": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "PyFluxPro-pyfluxpro_arm64 3.4.24": {
+                "version": "20261223",
+                "exec": "pyfluxpro",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "climate data",
+            "quality control",
+            "statistics"
+        ],
+        "citation": "Isaac P., Cleverly J., McHugh I., et al. (2017) OzFlux data: network\nintegration from collection to curation. Biogeosciences 14, 2903-2928.\nhttps://doi.org/10.5194/bg-14-2903-2017",
+        "description": "PyFluxPro quality controls, gap fills and partitions data from eddy covariance flux towers. It was developed by the OzFlux community. This container includes the compiled SOLO neural network, the MPT u* threshold detection and the MDS gap filling programs."
+    },
     "pymol": {
         "apps": {
             "pymol 3.1.0": {
@@ -8537,6 +8680,30 @@
         ],
         "citation": "Galassi A, Norgaard M, Thomas AG, Gonzalez-Escamilla G, Svarer C, Rorden C, Matheson GJ, Knudsen GM, Innis RB, Ganz M, Eierud C, Bilgel M, Pernet C. PET2BIDS: a library for converting Positron Emission Tomography data to BIDS. Journal of Open Source Software. 2024;9(100):6067. doi:10.21105/joss.06067\n\nLi X, Morgan PS, Ashburner J, Smith J, Rorden C. The first step for neuroimaging data analysis: DICOM to NIfTI conversion. J Neurosci Methods. 2016;264:47-56. doi:10.1016/j.jneumeth.2016.03.001",
         "description": "pypet2bids (OpenNeuroPET/PET2BIDS) converts source Positron Emission Tomography (PET) imaging data (DICOM and ECAT) and blood radioactivity measurements into the Brain Imaging Data Structure (BIDS). It bundles a modern `dcm2niix` (v1.0.20261029) so DICOM-to-BIDS conversion works out of the box."
+    },
+    "qgis": {
+        "apps": {
+            "qgis 3.44.17": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qgisGUI-qgis 3.44.17": {
+                "version": "20261224",
+                "exec": "qgis",
+                "apptainer_args": []
+            },
+            "grassGUI-qgis 3.44.17": {
+                "version": "20261224",
+                "exec": "grass --gui",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "geospatial",
+            "visualization"
+        ],
+        "description": "QGIS is a desktop geographic information system for viewing, editing, analysing and mapping raster and vector data. This container has the QGIS Long Term Release with the GRASS GIS plugin and processing provider."
     },
     "qmrlab": {
         "apps": {
@@ -9402,12 +9569,12 @@
                 "apptainer_args": []
             },
             "rstudio 2026.12.1": {
-                "version": "20261222",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             },
             "rstudioGUI-rstudio 2026.12.1": {
-                "version": "20261222",
+                "version": "20261223",
                 "exec": "rstudio",
                 "apptainer_args": []
             }
@@ -9913,7 +10080,7 @@
                 "apptainer_args": []
             },
             "spinalcordtoolbox 7.3.0": {
-                "version": "20261222",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -9937,7 +10104,7 @@
     "spinalcordtoolbox_arm64": {
         "apps": {
             "spinalcordtoolbox_arm64 7.3.0": {
-                "version": "20261222",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9951,7 +10118,7 @@
     "spinalcordtoolbox_lite": {
         "apps": {
             "spinalcordtoolbox_lite 7.3.0": {
-                "version": "20261222",
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             }
