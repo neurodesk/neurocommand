@@ -127,6 +127,12 @@
             ]
         },
         {
+            "application": "afni_26.3.18_20261219",
+            "categories": [
+                "functional imaging"
+            ]
+        },
+        {
             "application": "aidamri_1.1_20210708",
             "categories": [
                 "diffusion imaging",
@@ -1159,6 +1165,20 @@
             ]
         },
         {
+            "application": "carrottransform_0.9.0_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
+            "application": "carrottransform_arm64_0.9.0_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
             "application": "cartool_5.06.04_20260605",
             "categories": [
                 "electrophysiology",
@@ -1444,13 +1464,13 @@
             ]
         },
         {
-            "application": "code_240320_20261217",
+            "application": "code_240320_20261219",
             "categories": [
                 "programming"
             ]
         },
         {
-            "application": "code_arm64_240320_20261217",
+            "application": "code_arm64_240320_20261219",
             "categories": [
                 "programming"
             ]
@@ -1762,6 +1782,22 @@
             ]
         },
         {
+            "application": "dbt_1.12.8_20261220",
+            "categories": [
+                "data organisation",
+                "quality control",
+                "workflows"
+            ]
+        },
+        {
+            "application": "dbt_arm64_1.12.8_20261220",
+            "categories": [
+                "data organisation",
+                "quality control",
+                "workflows"
+            ]
+        },
+        {
             "application": "dcm2bids_3.2.0_20260527",
             "categories": [
                 "data organisation"
@@ -1889,6 +1925,14 @@
             "application": "deeplabcut_arm64_3.0.3_20261128",
             "categories": [
                 "machine learning"
+            ]
+        },
+        {
+            "application": "deepplp_2.4.0_20261220",
+            "categories": [
+                "machine learning",
+                "statistics",
+                "workflows"
             ]
         },
         {
@@ -2928,6 +2972,20 @@
             ]
         },
         {
+            "application": "groundworkers_0.19.1_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
+            "application": "groundworkers_arm64_0.19.1_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
             "application": "halfpipe_1.2.3_20250623",
             "categories": [
                 "functional imaging",
@@ -3946,13 +4004,13 @@
             ]
         },
         {
-            "application": "mne_1.13.2_20261218",
+            "application": "mne_1.13.2_20261219",
             "categories": [
                 "electrophysiology"
             ]
         },
         {
-            "application": "mne_arm64_1.13.2_20261218",
+            "application": "mne_arm64_1.13.2_20261219",
             "categories": [
                 "electrophysiology"
             ]
@@ -4266,7 +4324,7 @@
             ]
         },
         {
-            "application": "mrtrix3src_latest_20261218",
+            "application": "mrtrix3src_latest_20261219",
             "categories": [
                 "diffusion imaging"
             ]
@@ -4304,6 +4362,14 @@
             ]
         },
         {
+            "application": "napari_0.10.1_20261219",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "visualization"
+            ]
+        },
+        {
             "application": "napari_0.8.0_20260814",
             "categories": [
                 "image segmentation",
@@ -4321,6 +4387,14 @@
         },
         {
             "application": "napari_arm64_0.10.0_20261202",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "visualization"
+            ]
+        },
+        {
+            "application": "napari_arm64_0.10.1_20261219",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -4385,6 +4459,12 @@
         },
         {
             "application": "neurovue_0.2.15_20261216",
+            "categories": [
+                "visualization"
+            ]
+        },
+        {
+            "application": "neurovue_0.2.16_20261220",
             "categories": [
                 "visualization"
             ]
@@ -4477,6 +4557,12 @@
             ]
         },
         {
+            "application": "niftyreg_2.1.4_20261220",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
             "application": "niftyreg_arm64_2.1.2_20261003",
             "categories": [
                 "image registration"
@@ -4484,6 +4570,12 @@
         },
         {
             "application": "niftyreg_arm64_2.1.3_20261215",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
+            "application": "niftyreg_arm64_2.1.4_20261220",
             "categories": [
                 "image registration"
             ]
@@ -4600,7 +4692,25 @@
             ]
         },
         {
+            "application": "nnunetv2_2.9.0_20261220",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning",
+                "optical imaging"
+            ]
+        },
+        {
             "application": "nnunetv2_arm64_2.8.1_20261125",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning",
+                "optical imaging"
+            ]
+        },
+        {
+            "application": "nnunetv2_arm64_2.9.0_20261220",
             "categories": [
                 "digital pathology",
                 "image segmentation",
@@ -4640,6 +4750,14 @@
                 "image reconstruction",
                 "optical imaging",
                 "visualization"
+            ]
+        },
+        {
+            "application": "ohdsihades_1.23.0_20261220",
+            "categories": [
+                "quality control",
+                "statistics",
+                "workflows"
             ]
         },
         {
@@ -4833,6 +4951,12 @@
             ]
         },
         {
+            "application": "pcntoolkit_1.4.1_20261220",
+            "categories": [
+                "statistics"
+            ]
+        },
+        {
             "application": "pcntoolkit_arm64_1.3.0_20261024",
             "categories": [
                 "statistics"
@@ -4840,6 +4964,12 @@
         },
         {
             "application": "pcntoolkit_arm64_1.4.0_20261029",
+            "categories": [
+                "statistics"
+            ]
+        },
+        {
+            "application": "pcntoolkit_arm64_1.4.1_20261220",
             "categories": [
                 "statistics"
             ]
@@ -4863,6 +4993,14 @@
         },
         {
             "application": "petprep_0.0.5_20260519",
+            "categories": [
+                "molecular imaging",
+                "quantitative imaging",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "petprep_0.1.0_20261220",
             "categories": [
                 "molecular imaging",
                 "quantitative imaging",
@@ -6343,6 +6481,20 @@
             ]
         },
         {
+            "application": "synthea_4.0.0_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
+            "application": "synthea_arm64_4.0.0_20261220",
+            "categories": [
+                "data organisation",
+                "workflows"
+            ]
+        },
+        {
             "application": "synthseg_8.2.0_20261216",
             "categories": [
                 "image segmentation",
@@ -6643,6 +6795,18 @@
             ]
         },
         {
+            "application": "usagi_1.4.3_20261220",
+            "categories": [
+                "data organisation"
+            ]
+        },
+        {
+            "application": "usagi_arm64_1.4.3_20261220",
+            "categories": [
+                "data organisation"
+            ]
+        },
+        {
             "application": "valis_1.2.0_20261125",
             "categories": [
                 "digital pathology",
@@ -6911,6 +7075,20 @@
             "categories": [
                 "image segmentation",
                 "machine learning"
+            ]
+        },
+        {
+            "application": "whiterabbit_1.0.0_20261220",
+            "categories": [
+                "data organisation",
+                "quality control"
+            ]
+        },
+        {
+            "application": "whiterabbit_arm64_1.0.0_20261220",
+            "categories": [
+                "data organisation",
+                "quality control"
             ]
         },
         {

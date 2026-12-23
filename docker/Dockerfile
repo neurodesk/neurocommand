@@ -107,8 +107,8 @@ RUN mkdir -p /data /neurodesktop-storage \
 # jupyter kernel subshells see MODULEPATH too).
 COPY environment_variables.sh /etc/profile.d/neurodesk.sh
 RUN chmod 0644 /etc/profile.d/neurodesk.sh \
-    && printf '\n# neurodesk env (MODULEPATH, APPTAINER_BINDPATH, etc.)\nif [ -f /etc/profile.d/neurodesk.sh ]; then . /etc/profile.d/neurodesk.sh; fi\n' >> /etc/bash.bashrc \
-    && printf '\n# Lmod init\nif [ -f /usr/share/lmod/lmod/init/profile ]; then . /usr/share/lmod/lmod/init/profile; fi\n' >> /etc/bash.bashrc
+    && printf '\n# Lmod init\nif [ -f /usr/share/lmod/lmod/init/profile ]; then . /usr/share/lmod/lmod/init/profile; fi\n' >> /etc/bash.bashrc \
+    && printf '\n# neurodesk env (MODULEPATH, LMOD_RC, APPTAINER_BINDPATH, etc.)\nif [ -f /etc/profile.d/neurodesk.sh ]; then . /etc/profile.d/neurodesk.sh; fi\n' >> /etc/bash.bashrc
 
 # Cache-bust the neurocommand layer when upstream changes (mirrors neurodesktop's pattern).
 ADD https://api.github.com/repos/neurodesk/neurocommand/git/refs/heads/main /tmp/neurocommand-skipcache

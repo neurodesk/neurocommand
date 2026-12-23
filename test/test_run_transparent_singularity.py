@@ -13,7 +13,8 @@ TRANSPARENT_SINGULARITY = ROOT / "neurodesk" / "transparent-singularity"
 
 
 @pytest.mark.parametrize(
-    "fallback_source", ["nectar", "aws-temporary", "aws-final", None]
+    "fallback_source",
+    ["nectar", "aws-temporary", "aws-final", "registry-rejected", None],
 )
 def test_oras_pull_failure_falls_back_to_object_storage(tmp_path, fallback_source):
     workdir = tmp_path / "demo_arm64_1.0_20260629"
@@ -34,6 +35,10 @@ def test_oras_pull_failure_falls_back_to_object_storage(tmp_path, fallback_sourc
         if [[ "$1" == --silent ]]; then shift; fi
         echo "apptainer $*" >> {calls}
         if [[ "$1" = "pull" ]]; then
+            if [[ $FALLBACK_SOURCE == registry-rejected ]]; then
+                echo "invalid" > "$3"
+                exit 0
+            fi
             exit 42
         fi
         singularity "$@"
@@ -158,11 +163,21 @@ def test_oras_pull_failure_falls_back_to_object_storage(tmp_path, fallback_sourc
     env = os.environ.copy()
     env["PATH"] = f"{bin_dir}:{env['PATH']}"
     env["FALLBACK_SOURCE"] = fallback_source or "unavailable"
+    verifier = tmp_path / "verifier"
+    write_executable(
+        verifier,
+        f"""#!/bin/bash
+        echo "verify $1 $2" >> {calls}
+        [[ $(cat "$2") == sif ]]
+        """,
+    )
 
     result = subprocess.run(
         [
             "bash",
             str(workdir / "run_transparent_singularity.sh"),
+            "--verify-sif",
+            str(verifier),
             container.removesuffix(".simg"),
             "--unpack",
             "true",
@@ -174,6 +189,13 @@ def test_oras_pull_failure_falls_back_to_object_storage(tmp_path, fallback_sourc
     )
 
     call_log = calls.read_text()
+    if fallback_source == "registry-rejected":
+        assert result.returncode != 0
+        assert "SIF verification failed" in result.stderr
+        assert "object-download" not in call_log
+        assert "apptainer build" not in call_log
+        assert "apptainer exec" not in call_log
+        return
     if fallback_source is None:
         assert result.returncode != 0
         assert not (workdir / container).exists()
@@ -191,7 +213,13 @@ def test_oras_pull_failure_falls_back_to_object_storage(tmp_path, fallback_sourc
         "aws-temporary": "https://neurocontainers.s3.us-east-2.amazonaws.com/temporary-builds-new/",
         "aws-final": "https://neurocontainers.s3.us-east-2.amazonaws.com/",
     }[fallback_source]
-    assert f"object-download {container} {fallback_url}" in call_log
+    verified = (
+        f"verify {container.removesuffix('.simg')} {(workdir / container).resolve()}"
+    )
+    assert call_log.index(
+        f"object-download {container} {fallback_url}"
+    ) < call_log.index(verified)
+    assert call_log.index(verified) < call_log.index("singularity build")
     assert (workdir / "demo_arm64_1.0_20260629.simg").is_dir()
     assert "singularity exec demo_arm64_1.0_20260629.simg /bin/true" in call_log
     wrapper = workdir / "demo"
@@ -268,3 +296,58 @@ esac
     assert (workdir / cached_image.name).is_symlink()
     assert (workdir / cached_image.name).resolve() == cached_image
     assert "unexpected-download" not in result.stderr
+
+
+@pytest.mark.parametrize(
+    "cached", ["valid", "rejected", "symlink", "sandbox", "no-hook"]
+)
+def test_publisher_verifies_cached_file_before_use(tmp_path, cached):
+    name = "demo_1.0_20260629"
+    workdir = tmp_path / name
+    shutil.copytree(TRANSPARENT_SINGULARITY, workdir)
+    image = workdir / f"{name}.simg"
+    if cached == "sandbox":
+        image.mkdir()
+    elif cached == "symlink":
+        image.symlink_to(tmp_path / "missing")
+    else:
+        image.write_text("sif")
+    calls = tmp_path / "calls"
+    runtime = tmp_path / "runtime"
+    write_executable(
+        runtime,
+        f"""#!/bin/bash
+        if [[ $1 == --silent ]]; then shift; fi
+        if [[ $1 == version ]]; then exit 0; fi
+        echo "$1" >> "{calls}"
+        exit 1
+        """,
+    )
+    verifier = tmp_path / "verify image"
+    write_executable(
+        verifier,
+        f"""#!/bin/bash
+        echo "verify $1 $2" >> "{calls}"
+        [[ $(cat "$2") == sif && {cached} == valid ]]
+        """,
+    )
+    options = [] if cached == "no-hook" else ["--verify-sif", str(verifier)]
+    result = subprocess.run(
+        ["bash", "run_transparent_singularity.sh", *options, name, "--unpack", "true"],
+        cwd=workdir,
+        env={
+            **os.environ,
+            "CVMFS_VERIFY_SIGNATURES": "true",
+            "NEURODESK_CONTAINER_RUNTIME": str(runtime),
+        },
+        capture_output=True,
+        text=True,
+    )
+    # The stub stops at the first build, which only the accepted SIF can reach.
+    assert result.returncode != 0
+    expected = []
+    if cached in ("valid", "rejected"):
+        expected.append(f"verify {name} {image.resolve()}")
+    if cached == "valid":
+        expected.append("build")
+    assert (calls.read_text().splitlines() if calls.exists() else []) == expected

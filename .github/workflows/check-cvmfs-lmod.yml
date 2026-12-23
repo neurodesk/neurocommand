@@ -1,0 +1,155 @@
+name: Check CVMFS Lmod cache
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-cvmfs-lmod
+  cancel-in-progress: true
+
+jobs:
+  check_system_cache:
+    name: verify live CVMFS system cache (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: lmod-6.6
+            image: ubuntu:22.04
+            expect_major: "6"
+          - name: lmod-8.6.19
+            image: ubuntu:24.04
+            expect_major: "8"
+          - name: lmod-8.7.60
+            image: ubuntu:26.04
+            expect_major: "8"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install the CVMFS client
+        uses: cvmfs-contrib/github-action-cvmfs@d705955b32075b4b0178f3a0160b6fe527483cf8
+        with:
+          cvmfs_repositories: ''
+          cvmfs_public_key: ${{ github.workspace }}/cvmfs/neurodesk.ardc.edu.au.pub
+          cvmfs_server_url: http://stratum0.neurodesk.cloud.edu.au/cvmfs/@fqrn@
+          cvmfs_auto_update: 'no'
+      - name: Mount cold CVMFS and verify published Lmod system cache
+        env:
+          CONTAINER_IMAGE: ${{ matrix.image }}
+          EXPECT_MAJOR: ${{ matrix.expect_major }}
+        run: |
+          set -euo pipefail
+          scratch="$(mktemp -d)"
+          mount_dir="${scratch}/mount"
+          cache_dir="${scratch}/cache"
+          key_file="${scratch}/neurodesk.ardc.edu.au.pub"
+          conf_file="${scratch}/client.conf"
+          mkdir -p "$mount_dir" "$cache_dir"
+          cp cvmfs/neurodesk.ardc.edu.au.pub "$key_file"
+          chmod 755 "$scratch" "$mount_dir" "$cache_dir"
+          chmod 644 "$key_file"
+          cat > "$conf_file" <<EOF
+          CVMFS_SERVER_URL="http://cvmfs-geoproximity.neurodesk.org/cvmfs/neurodesk.ardc.edu.au;http://stratum0.neurodesk.cloud.edu.au/cvmfs/neurodesk.ardc.edu.au"
+          CVMFS_HTTP_PROXY=DIRECT
+          CVMFS_PUBLIC_KEY=${key_file}
+          CVMFS_CACHE_BASE=${cache_dir}
+          CVMFS_WORKSPACE=${cache_dir}
+          CVMFS_RELOAD_SOCKETS=${scratch}
+          CVMFS_SHARED_CACHE=no
+          CVMFS_CLIENT_PROFILE=single
+          CVMFS_USE_GEOAPI=no
+          CVMFS_AUTO_UPDATE=no
+          CVMFS_IGNORE_SIGNATURE=no
+          CVMFS_QUOTA_LIMIT=1024
+          EOF
+          cleanup() {
+            sudo fusermount -u "$mount_dir" >/dev/null 2>&1 || true
+            sudo rm -rf "$scratch"
+          }
+          trap cleanup EXIT
+          sudo cvmfs2 -o "config=${conf_file},allow_other" neurodesk.ardc.edu.au "$mount_dir"
+          ls "${mount_dir}/neurodesk-modules" >/dev/null
+          if [ ! -f "${mount_dir}/lmod-cache/lmodrc.lua" ]; then
+            echo "[ERROR] Published /cvmfs/neurodesk.ardc.edu.au/lmod-cache/lmodrc.lua is missing." >&2
+            exit 1
+          fi
+          docker run --rm -i \
+            -e EXPECT_MAJOR \
+            -v "${mount_dir}:/cvmfs/neurodesk.ardc.edu.au:ro" \
+            -v "${{ github.workspace }}:/work:ro" -w /work \
+            "$CONTAINER_IMAGE" bash -s <<'CONTAINER'
+          set -euo pipefail
+          bash .github/workflows/scripts/install_apt_packages.sh lmod python3
+          python3 cvmfs/check_lmod_cache.py \
+            --modules-root /cvmfs/neurodesk.ardc.edu.au/neurodesk-modules \
+            --system-cache-rc /cvmfs/neurodesk.ardc.edu.au/lmod-cache/lmodrc.lua \
+            --cvmfs-root /cvmfs/neurodesk.ardc.edu.au \
+            --expect-lmod-major "$EXPECT_MAJOR" \
+            --max-cvmfs-downloads 10 \
+            --max-avail-seconds 15 \
+            --timeout 180
+          CONTAINER
+
+  check_lmod66_cvmfs:
+    name: verify live CVMFS uncached build with Lmod 6.6
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install the CVMFS client
+        uses: cvmfs-contrib/github-action-cvmfs@d705955b32075b4b0178f3a0160b6fe527483cf8
+        with:
+          cvmfs_repositories: ''
+          cvmfs_public_key: ${{ github.workspace }}/cvmfs/neurodesk.ardc.edu.au.pub
+          cvmfs_server_url: http://stratum0.neurodesk.cloud.edu.au/cvmfs/@fqrn@
+          cvmfs_auto_update: 'no'
+      - name: Mount live CVMFS and verify Lmod 6.6 cache
+        run: |
+          set -euo pipefail
+          scratch="$(mktemp -d)"
+          mount_dir="${scratch}/mount"
+          cache_dir="${scratch}/cache"
+          key_file="${scratch}/neurodesk.ardc.edu.au.pub"
+          conf_file="${scratch}/client.conf"
+          mkdir -p "$mount_dir" "$cache_dir"
+          cp cvmfs/neurodesk.ardc.edu.au.pub "$key_file"
+          chmod 755 "$scratch" "$mount_dir" "$cache_dir"
+          chmod 644 "$key_file"
+          cat > "$conf_file" <<EOF
+          CVMFS_SERVER_URL="http://cvmfs-geoproximity.neurodesk.org/cvmfs/neurodesk.ardc.edu.au;http://stratum0.neurodesk.cloud.edu.au/cvmfs/neurodesk.ardc.edu.au"
+          CVMFS_HTTP_PROXY=DIRECT
+          CVMFS_PUBLIC_KEY=${key_file}
+          CVMFS_CACHE_BASE=${cache_dir}
+          CVMFS_WORKSPACE=${cache_dir}
+          CVMFS_RELOAD_SOCKETS=${scratch}
+          CVMFS_SHARED_CACHE=no
+          CVMFS_CLIENT_PROFILE=single
+          CVMFS_USE_GEOAPI=no
+          CVMFS_AUTO_UPDATE=no
+          CVMFS_IGNORE_SIGNATURE=no
+          CVMFS_QUOTA_LIMIT=1024
+          EOF
+          cleanup() {
+            sudo fusermount -u "$mount_dir" >/dev/null 2>&1 || true
+            sudo rm -rf "$scratch"
+          }
+          trap cleanup EXIT
+          sudo cvmfs2 -o "config=${conf_file},allow_other" neurodesk.ardc.edu.au "$mount_dir"
+          ls "${mount_dir}/neurodesk-modules" >/dev/null
+          docker run --rm -i \
+            -v "${mount_dir}:/cvmfs/neurodesk.ardc.edu.au:ro" \
+            -v "${{ github.workspace }}:/work:ro" -w /work \
+            ubuntu:22.04 bash -s <<'CONTAINER'
+          set -euo pipefail
+          bash .github/workflows/scripts/install_apt_packages.sh lmod python3
+          python3 cvmfs/check_lmod_cache.py \
+            --modules-root /cvmfs/neurodesk.ardc.edu.au/neurodesk-modules \
+            --expect-lmod-major 6 \
+            --timeout 600
+          CONTAINER

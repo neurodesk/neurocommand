@@ -94,10 +94,15 @@ cvmfs_talk -i neurodesk.ardc.edu.au host info
 # the values as JSON so the notebook only needs to import them after setup.
 "$PYTHON" - <<'PYENV'
 import json
+import os
 from pathlib import Path
 
 module_root = Path("/cvmfs/neurodesk.ardc.edu.au/neurodesk-modules")
-module_paths = sorted(str(path) for path in module_root.iterdir() if path.is_dir())
+module_paths = sorted(
+    str(path)
+    for path in module_root.iterdir()
+    if path.is_dir() and not path.name.startswith(".")
+)
 if not module_paths:
     raise RuntimeError("CVMFS mounted but no Neurodesk module directories were found")
 lmod_cmd = Path("/usr/share/lmod/lmod/libexec/lmod")
@@ -109,6 +114,9 @@ environment = {
     "LMOD_CMD": str(lmod_cmd),
     "MODULEPATH": ":".join(module_paths),
 }
+lmod_rc = Path("/cvmfs/neurodesk.ardc.edu.au/lmod-cache/lmodrc.lua")
+if os.environ.get("NEURODESK_LMOD_SYSTEM_CACHE", "1") != "0" and lmod_rc.is_file():
+    environment["LMOD_RC"] = str(lmod_rc)
 Path("/content/neurodesk-colab-env.json").write_text(json.dumps(environment, indent=2) + "\n")
 print("Neurodesk setup complete. Environment saved to /content/neurodesk-colab-env.json")
 PYENV

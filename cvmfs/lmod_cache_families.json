@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "cache_dir_name": "lmod-cache",
+  "families": [
+    {
+      "name": "lmod-6.6",
+      "lmod_version": "6.6",
+      "table": "moduleT",
+      "filename": "moduleT.lua",
+      "base_image": "ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f",
+      "image": "docker://ghcr.io/neurodesk/lmod-cache-builder@sha256:53f588e4c3ec62e2092aea8fdf35d4c8c257dacce8a6df00e7b95a5f1d73778d",
+      "readers_lua": "a == 6 and b == 6"
+    },
+    {
+      "name": "lmod-8.6.19",
+      "lmod_version": "8.6.19",
+      "table": "spiderT",
+      "filename": "spiderT.lua",
+      "base_image": "ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09",
+      "image": "docker://ghcr.io/neurodesk/lmod-cache-builder@sha256:7cb578c6ee8ce5f4c406daf77c9d121d1821207d937eb8014ee9a47f4c68a5c5",
+      "readers_lua": "a == 8 and (b == 6 or (b == 7 and c < 50))"
+    },
+    {
+      "name": "lmod-8.7.60",
+      "lmod_version": "8.7.60",
+      "table": "spiderT",
+      "filename": "spiderT.lua",
+      "base_image": "ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd",
+      "image": "docker://ghcr.io/neurodesk/lmod-cache-builder@sha256:70221c64f0437f984ba6512af291ab2d2e8184af6fe5f3b1c036d6a3746c6659",
+      "readers_lua": "a == 8 and b == 7 and c >= 50"
+    }
+  ]
+}

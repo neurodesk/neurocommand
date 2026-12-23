@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #Deploy script for singularity Containers "Transparent Singularity"
 #Creates wrapper scripts for all executables in a container's $DEPLOY_PATH
-# singularity needs to be available
+# Apptainer or Singularity needs to be available
 # for downloading images from nectar it needs curl installed
 #11/07/2018
 #by Steffen Bollmann <Steffen.Bollmann@cai.uq.edu.au> & Tom Shaw <t.shaw@uq.edu.au>
@@ -86,8 +86,6 @@ run_container_pull_with_fallback() {
    return "$pull_status"
 }
 
-export SINGULARITY_BINDPATH=$SINGULARITY_BINDPATH,$PWD
-
 _script="$(readlink -f "${BASH_SOURCE[0]}")"
 _base="$(dirname "$_script")"
 
@@ -97,6 +95,7 @@ cd "$_base" || fail "Could not enter installation directory."
 _base=$(pwd -P)
 # echo "corrected path: $_base"
 
+sif_verifier=''
 POSITIONAL=()
 while [[ $# -gt 0 ]]
    do
@@ -122,6 +121,11 @@ while [[ $# -gt 0 ]]
       singularity_opts="$2"
       shift # past argument
       shift # past value
+      ;;
+      --verify-sif)
+      [[ ${2:-} == /* && -f $2 && -x $2 ]] || fail "--verify-sif requires an absolute executable path."
+      sif_verifier="$2"
+      shift 2
       ;;
       --refresh)
       refresh=true
@@ -164,12 +168,6 @@ if [ -z "$container" ]; then
       echo "-------------------------------------"
       echo "installing container ${container}"
       echo "-------------------------------------"
-
-
-      # define mount points for this system
-      echo "-------------------------------------"
-      echo 'IMPORTANT: you need to set your system specific mount points in your .bashrc!: e.g. export SINGULARITY_BINDPATH="/opt,/data"'
-      echo "-------------------------------------"
 fi
 
 containerFile="${container##*/}"
@@ -200,7 +198,11 @@ if [[ ! "$containerName" =~ ^[A-Za-z0-9][A-Za-z0-9_.+-]*$ ]] || [[ ! "$container
 fi
 
 
+if [[ ${CVMFS_VERIFY_SIGNATURES:-false} == true && -z $sif_verifier ]]; then
+   fail "Signature enforcement requires --verify-sif."
+fi
 if [[ ${refresh:-false} == true ]]; then
+   [[ -z $sif_verifier ]] || fail "--refresh cannot verify an unpacked container."
    [[ ${unpack:-false} != true ]] || fail "--refresh cannot be combined with --unpack true."
    bash "$_base/ts_render_artifacts.sh" "$container" || fail "Could not refresh artifacts for '${container}'."
    exit 0
@@ -211,10 +213,48 @@ fi
 source "$_base/container_runtime.sh" || exit 2
 neurodesk_runtime version >/dev/null || fail "Container runtime unavailable."
 container_runtime=neurodesk_runtime
+
+# Resolve the active runtime so bind paths are exported to the right variable.
+selected_runtime="${NEURODESK_CONTAINER_RUNTIME:-}"
+if [[ -z "$selected_runtime" ]]; then
+   if command -v apptainer >/dev/null 2>&1; then
+      selected_runtime=apptainer
+   else
+      selected_runtime=singularity
+   fi
+fi
+
+# Some clusters expose Apptainer only under its compatibility name.
+if [[ "${selected_runtime##*/}" == apptainer ]] || { [[ "${selected_runtime##*/}" == singularity ]] && [[ "$("$selected_runtime" --version 2>/dev/null || true)" == apptainer* ]]; }; then
+   bind_var=APPTAINER_BINDPATH
+   bind_paths="${APPTAINER_BINDPATH:-${SINGULARITY_BINDPATH:-}}"
+   if [[ -n "${SINGULARITY_BINDPATH:-}" ]]; then
+      echo "Apptainer gives APPTAINER_BINDPATH priority. Move any required paths there and unset SINGULARITY_BINDPATH in your shell."
+   fi
+   unset SINGULARITY_BINDPATH
+else
+   bind_var=SINGULARITY_BINDPATH
+   bind_paths="${SINGULARITY_BINDPATH:-}"
+fi
+
+if [[ -z "$bind_paths" ]]; then
+   echo "For access to extra directories, set $bind_var in your shell or ~/.bashrc."
+   echo "  export $bind_var=/scratch,/data  # Replace with directories that exist on your system."
+fi
+
+# The binary finder runs inside the container and writes to the install directory.
+if [[ ",$bind_paths," != *",$_base,"* ]]; then
+   bind_paths="${bind_paths:+$bind_paths,}$_base"
+fi
+export "$bind_var=$bind_paths"
 echo "checking if $container exists in the cvmfs cache ..."
+if [[ -n $sif_verifier && -L $container ]]; then
+   fail "Cannot verify a symbolic link."
+fi
 if [[ -e "$container" ]]; then
    storage="local"
-elif [[ ${CVMFS_DISABLE:-false} == false ]] && [[ -e "${NEURODESK_CVMFS_ROOT:-/cvmfs/neurodesk.ardc.edu.au}/containers/${containerName}_${containerVersion}_${containerDate}/${containerName}_${containerVersion}_${containerDate}.simg" ]]; then
+# A CVMFS sandbox has no original SIF bytes. Retrieve a fresh SIF for verification.
+elif [[ -z $sif_verifier && ${CVMFS_DISABLE:-false} == false ]] && [[ -e "${NEURODESK_CVMFS_ROOT:-/cvmfs/neurodesk.ardc.edu.au}/containers/${containerName}_${containerVersion}_${containerDate}/${containerName}_${containerVersion}_${containerDate}.simg" ]]; then
    echo "$container exists in cvmfs"
    storage="cvmfs"
    cvmfs_image="${NEURODESK_CVMFS_ROOT:-/cvmfs/neurodesk.ardc.edu.au}/containers/${containerName}_${containerVersion}_${containerDate}/${containerName}_${containerVersion}_${containerDate}.simg"
@@ -362,6 +402,7 @@ if [ -z "$storage" ]; then
           container_pull="aria2c $aria_args"
        fi # end of aria2c check
    else # end of check if files exist in object storage
+      [[ -z $sif_verifier ]] || fail "No original SIF available for verification. Cannot convert a Docker image."
       # Last resort: docker pull (apptainer converts to SIF on the fly). Prefer Quay, then GHCR.
       echo "$container not in cvmfs / referrers / object storage - falling back to docker pull"
       ts_docker_tag="${containerVersion}_${containerDate}"
@@ -387,7 +428,7 @@ if  [[ -e $container ]]; then
    echo "container downloaded already. Remove to re-download!"
 else
    echo "pulling image now ..."
-   echo "where am I: $PWD"
+   echo "where am I: $_base"
    if ! run_container_pull_with_fallback; then
       fail "Failed to retrieve container '${container}'."
    fi
@@ -397,14 +438,22 @@ if [[ ! -e "$container" ]]; then
    fail "Container '${container}' was not created by the retrieval step."
 fi
 
+# Every retrieval backend and local cache hit converges here. The publisher
+# supplies the verifier and binds this name to its requested catalog entry.
+if [[ -n $sif_verifier ]]; then
+   [[ -f $container && ! -L $container ]] || fail "Expected a regular SIF for verification."
+   "$sif_verifier" "$containerStem" "$_base/$container" || fail "SIF verification failed for '${container}'."
+fi
+
 if [[ ${unpack:-} = "true" ]]
 then
    echo "unpacking singularity file to sandbox directory:"
    if ! neurodesk_runtime build --sandbox temp "$container"; then
       fail "Failed to unpack container '${container}'."
    fi
-    rm -rf "$container"
-    mv temp "$container"
+   if ! rm -rf -- "$container" || ! mv temp "$container"; then
+      fail "Could not install the unpacked sandbox."
+   fi
 fi
 
 # Unpacking is architecture-neutral, so it can succeed even when the host is

@@ -5,7 +5,7 @@ import pytest
 
 from artifact_renderer import BundleSpec, ModuleId, publish_bundles
 from test.support.artifacts import installed, refresh
-from test.support.module_engines import module_init
+from test.support.module_engines import lmod_major_version, module_init
 from test.support.shell import clean_env
 
 
@@ -60,14 +60,8 @@ def bundle_tree(tmp_path, engine):
 def run_engine(engine, root, commands):
     init = module_init(engine)
     if engine.startswith("lmod"):
-        probe = subprocess.run(
-            ["bash", "-c", init + '; echo "$LMOD_VERSION"'],
-            env=clean_env(),
-            capture_output=True,
-            text=True,
-        )
-        version = probe.stdout.strip().split(".")
-        if version and version[0].isdigit() and int(version[0]) < 7:
+        major = lmod_major_version(init)
+        if major is not None and major < 7:
             pytest.skip(
                 "Bundle lifetime requires Lmod depends_on; old Lmod tested separately"
             )
