@@ -636,7 +636,7 @@ main
 
 def test_scheduled_metadata_retry_skips_upload_and_installs_signed_client():
     workflow_text = WORKFLOW.read_text(encoding="utf-8")
-    assert "cron: '*/30 * * * *'" in workflow_text
+    assert "cron: '17 */2 * * *'" in workflow_text
     assert "if: github.event_name != 'schedule'" in workflow_text
     assert (
         "if: always() && (github.event_name == 'schedule' || needs.upload_containers_simg.result == 'success')"
@@ -655,6 +655,10 @@ def test_scheduled_metadata_retry_skips_upload_and_installs_signed_client():
     ]
     assert len(cvmfs_steps) == 1
     cvmfs_step = cvmfs_steps[0]
+    assert (
+        cvmfs_step["if"]
+        == "github.event_name != 'schedule' || steps.check_pending.outputs.needs_publish == 'true'"
+    )
     assert re.fullmatch(
         r"cvmfs-contrib/github-action-cvmfs@[0-9a-f]{40}",
         cvmfs_step["uses"],
