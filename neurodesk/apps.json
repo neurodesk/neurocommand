@@ -1271,6 +1271,22 @@
         "citation": "- Gao et al. \"Brain age identification from diffusion MRI synergistically predicts neurodegenerative disease.\" Imaging Neuroscience (2025) https://doi.org/10.1162/imag_a_00552\n- Gao et al. \"Predicting age from white matter diffusivity with residual learning.\" Medical Imaging 2024: Image Processing. (2024) https://doi.org/10.1117/12.3006525",
         "description": "BRAID: Brain Age Identification from Diffusion MRI BRAID estimates brain age from diffusion MRI. Unlike its counterparts, which typically use anatomical features (such as volume and shape of brain regions) to assist in the estimation, BRAID deliberately destroys anatomical information. Through non-rigid transformations, BRAID minimizes anatomical information to better focus on subtle microstructural changes that predate apparent anatomical changes in neurodegeneration."
     },
+    "brain-extraction": {
+        "apps": {
+            "brain-extraction 0.7.20261219": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image reconstruction",
+            "image segmentation",
+            "structural imaging"
+        ],
+        "citation": "@article{Hoopes2022,\nauthor = {Hoopes, Andrew and Mora, Jocelyn S. and Dalca, Adrian V. and Fischl, Bruce and Hoffmann, Malte},\ntitle = {{SynthStrip: skull-stripping for any brain image}},\njournal = {NeuroImage},\nvolume = {260},\npages = {119474},\nyear = {2022},\ndoi = {10.1016/j.neuroimage.2022.119474}\n}\n@article{Smith2002,\nauthor = {Smith, Stephen M.},\ntitle = {{Fast robust automated brain extraction}},\njournal = {Human Brain Mapping},\nvolume = {17},\nnumber = {3},\npages = {143--155},\nyear = {2002},\ndoi = {10.1002/hbm.10062}\n}",
+        "description": "Offline skull stripping and brain mask extraction (SynthStrip ONNX, BET WASM, and MindGrab WASM), packaged from the Neurodesk web app's portable command-line release for standalone NeuroDesk CLI use and inline Siemens OpenRecon image-to-image execution via `macros/openrecon_webapp`."
+    },
     "brainager": {
         "apps": {
             "brainager 2.1.0": {
@@ -1289,6 +1305,23 @@
         ],
         "citation": "Clausen AN, Fercho KA, Monsour M, et al. Assessment of brain age in posttraumatic stress disorder: Findings from the ENIGMA PTSD and brain age working groups. Brain Behav. 2022;12(1):e2413. doi:10.1002/brb3.2413\n\nHobday H, Cole JH, Stanyard RA, et al. Tissue volume estimation and age prediction using rapid structural brain scans. Sci Rep. 2022;12(1):12005. doi:10.1038/s41598-022-14904-5\n\nBiondo F, Jewell A, Pritchard M, et al. Brain-age is associated with progression to dementia in memory clinic patients. Neuroimage Clin. 2022;36:103175. doi:10.1016/j.nicl.2022.103175",
         "description": "Software for generating a brain-predicted age value from a raw T1-weighted MRI scan. This uses a Gaussian Processes regression, implemented in R, using the kernlab package."
+    },
+    "brainchop": {
+        "apps": {
+            "brainchop 0.2.20261219": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image reconstruction",
+            "image segmentation",
+            "machine learning",
+            "structural imaging"
+        ],
+        "citation": "@article{Masoud2023,\nauthor = {Masoud, Mohamed and Hu, Farfalla and Plis, Sergey},\ntitle = {{Brainchop: In-browser MRI volumetric segmentation and rendering}},\njournal = {Journal of Open Source Software},\nvolume = {8},\nnumber = {83},\npages = {5098},\nyear = {2023},\ndoi = {10.21105/joss.05098}\n}",
+        "description": "Whole-brain T1-weighted MRI tissue and 104-region parcellation using `@brainchop/core` threaded CPU WebAssembly models (MindMap-24, MindMap-16, MindSnap-104), packaged from the Neurodesk web app's portable command-line release for standalone NeuroDesk CLI use and inline Siemens OpenRecon image-to-image execution via `macros/openrecon_webapp`."
     },
     "brainles-aurora": {
         "apps": {
@@ -3054,6 +3087,22 @@
         ],
         "citation": "Liu C, Zhuo Z, Qu L, Jin Y, Hua T, Xu J, Tan G, Li Y, Duan Y, Wang T, Zhang Z,\nZhang Y, Chen R, Yu P, Zhang P, Shi Y, Zhang J, Tian D, Li R, Zhang X, Shi F,\nWang Y, Jiang J, Carass A, Liu Y, Ye C. (2024) DeepWMH: a deep learning tool\nfor accurate white matter hyperintensity segmentation without requiring manual\nannotations for training. Science Bulletin 69(7):872-875.\ndoi:10.1016/j.scib.2024.01.034",
         "description": "DeepWMH is an annotation-free white matter hyperintensity (WMH) segmentation\ntool. It segments WMH lesions from a single T2-FLAIR image without requiring\nmanually labelled training data, using multi-atlas registration and a\nnegative log-likelihood formulation to bootstrap an nnU-Net. The container\nbundles the authors' pre-trained model, ROBEX and ANTs."
+    },
+    "degibbs": {
+        "apps": {
+            "degibbs 0.5.20261219": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "diffusion imaging",
+            "image reconstruction",
+            "structural imaging"
+        ],
+        "citation": "@article{Kellner2016,\nauthor = {Kellner, Elias and Dhital, Bibek and Kiselev, Valerij G. and Reisert, Marco},\ntitle = {{Gibbs-ringing artifact removal based on local subvoxel-shifts}},\njournal = {Magnetic Resonance in Medicine},\nvolume = {76},\nnumber = {5},\npages = {1574--1581},\nyear = {2016},\ndoi = {10.1002/mrm.26054}\n}",
+        "description": "Gibbs-ringing artifact removal by local subvoxel shifts (Kellner et al., 2016), packaged from the Neurodesk web app's portable MRtrix3 3.0.8 `mrdegibbs` WASM command-line release for both standalone NeuroDesk CLI use and inline Siemens OpenRecon image-to-image execution via `macros/openrecon_webapp`."
     },
     "dentateseg": {
         "apps": {
@@ -7023,6 +7072,21 @@
         "citation": "McKay MJ, Weber KA, Wesselink EO, et al. MuscleMap: An Open-Source, Community-Supported Consortium for Whole-Body Quantitative MRI of Muscle. J Imaging. 2024;10(11):262. doi:10.3390/jimaging10110262",
         "description": "An open-source quantitative MRI toolbox for muscle segmentation and analysis. This image packages MuscleMap software 2.0 from commit 35a2138a4a3a63be713bae5584632ffc6433b960, whole-body model v1.4, regional model v0.0, and the abdomen registration template. All model and template assets are available offline at runtime."
     },
+    "n4": {
+        "apps": {
+            "n4 0.8.20261219": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image reconstruction",
+            "structural imaging"
+        ],
+        "citation": "@article{Tustison2010,\nauthor = {Tustison, Nicholas J. and Avants, Brian B. and Cook, Philip A. and Zheng, Yuanjie and Egan, Alexander and Yushkevich, Paul A. and Gee, James C.},\ntitle = {{N4ITK: improved N3 bias correction}},\njournal = {IEEE Transactions on Medical Imaging},\nvolume = {29},\nnumber = {6},\npages = {1310--1320},\nyear = {2010},\ndoi = {10.1109/TMI.2010.2046908}\n}",
+        "description": "N4ITK MRI intensity bias-field correction (Tustison et al., 2010), packaged from the Neurodesk web app's portable ANTs `N4BiasFieldCorrection` WebAssembly command-line release for standalone NeuroDesk CLI use and inline Siemens OpenRecon image-to-image execution via `macros/openrecon_webapp`."
+    },
     "napari": {
         "apps": {
             "napari 0.10.0": {
@@ -7735,12 +7799,12 @@
     "nodeodm": {
         "apps": {
             "nodeodm 3.6.2": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             },
             "NodeODM-nodeodm 3.6.2": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "nodeodm",
                 "apptainer_args": []
             }
@@ -7755,12 +7819,12 @@
     "nodeodm_arm64": {
         "apps": {
             "nodeodm_arm64 3.6.2": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             },
             "NodeODM-nodeodm_arm64 3.6.2": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "nodeodm",
                 "apptainer_args": []
             }
@@ -8616,12 +8680,12 @@
     "pyfluxpro": {
         "apps": {
             "pyfluxpro 3.4.24": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             },
             "PyFluxPro-pyfluxpro 3.4.24": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "pyfluxpro",
                 "apptainer_args": []
             }
@@ -8637,12 +8701,12 @@
     "pyfluxpro_arm64": {
         "apps": {
             "pyfluxpro_arm64 3.4.24": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             },
             "PyFluxPro-pyfluxpro_arm64 3.4.24": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "pyfluxpro",
                 "apptainer_args": []
             }
