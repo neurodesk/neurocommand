@@ -1094,12 +1094,12 @@
     "biodiverse": {
         "apps": {
             "biodiverse 6.0.0": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             },
             "Biodiverse-biodiverse 6.0.0": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "biodiverse",
                 "apptainer_args": []
             }
@@ -1114,12 +1114,12 @@
     "biodiverse_arm64": {
         "apps": {
             "biodiverse_arm64 6.0.0": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             },
             "Biodiverse-biodiverse_arm64 6.0.0": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "biodiverse",
                 "apptainer_args": []
             }
@@ -2092,6 +2092,16 @@
                 "version": "20261223",
                 "exec": "CloudCompare",
                 "apptainer_args": []
+            },
+            "cloudcompare 2.14.0": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "CloudCompare-cloudcompare 2.14.0": {
+                "version": "20261224",
+                "exec": "CloudCompare",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -2113,6 +2123,16 @@
                 "version": "20261223",
                 "exec": "CloudCompare",
                 "apptainer_args": []
+            },
+            "cloudcompare_arm64 2.14.0": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "CloudCompare-cloudcompare_arm64 2.14.0": {
+                "version": "20261224",
+                "exec": "CloudCompare",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -2122,6 +2142,32 @@
             "visualization"
         ],
         "description": "CloudCompare is a 3D point-cloud and triangular mesh processing suite supporting ICP registration, cloud-to-mesh distance mapping, and headless batch operations (`-SILENT`) for longitudinal 3D total-body photography (3D-TBP) and 3D wound surface tracking."
+    },
+    "clowder": {
+        "apps": {
+            "clowder 0.1.0": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "data organisation"
+        ],
+        "description": "Pull and push datasets with Clowder v1 and v2 servers."
+    },
+    "clowder_arm64": {
+        "apps": {
+            "clowder_arm64 0.1.0": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "data organisation"
+        ],
+        "description": "Pull and push datasets with Clowder v1 and v2 servers."
     },
     "cmtk": {
         "apps": {
@@ -7955,12 +8001,12 @@
     "openrefine": {
         "apps": {
             "openrefine 3.10.1": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             },
             "OpenRefine-openrefine 3.10.1": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "openrefine-desktop",
                 "apptainer_args": []
             }
@@ -7973,12 +8019,12 @@
     "openrefine_arm64": {
         "apps": {
             "openrefine_arm64 3.10.1": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             },
             "OpenRefine-openrefine_arm64 3.10.1": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "openrefine-desktop",
                 "apptainer_args": []
             }
