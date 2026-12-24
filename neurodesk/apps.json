@@ -1094,12 +1094,12 @@
     "biodiverse": {
         "apps": {
             "biodiverse 6.0.0": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             },
             "Biodiverse-biodiverse 6.0.0": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "biodiverse",
                 "apptainer_args": []
             }
@@ -1114,12 +1114,12 @@
     "biodiverse_arm64": {
         "apps": {
             "biodiverse_arm64 6.0.0": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             },
             "Biodiverse-biodiverse_arm64 6.0.0": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "biodiverse",
                 "apptainer_args": []
             }
@@ -1578,6 +1578,21 @@
             },
             "anatomistGUI-brainvisa 6.0.40": {
                 "version": "20260913",
+                "exec": "anatomist",
+                "apptainer_args": []
+            },
+            "brainvisa 6.0.41": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "brainvisaGUI-brainvisa 6.0.41": {
+                "version": "20261224",
+                "exec": "brainvisa",
+                "apptainer_args": []
+            },
+            "anatomistGUI-brainvisa 6.0.41": {
+                "version": "20261224",
                 "exec": "anatomist",
                 "apptainer_args": []
             }
@@ -2127,12 +2142,12 @@
                 "apptainer_args": []
             },
             "cloudcompare 2.14.0": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             },
             "CloudCompare-cloudcompare 2.14.0": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "CloudCompare",
                 "apptainer_args": []
             }
@@ -2143,7 +2158,7 @@
             "shape analysis",
             "visualization"
         ],
-        "description": "CloudCompare is a 3D point-cloud and triangular mesh processing suite supporting ICP registration, cloud-to-mesh distance mapping, and headless batch operations (`-SILENT`) for longitudinal 3D total-body photography (3D-TBP) and 3D wound surface tracking."
+        "description": "CloudCompare shows, edits and compares 3D point clouds and triangular meshes, for example from lidar, photogrammetry or 3D body scans. It aligns scans (ICP registration), measures distances between clouds and meshes to show what changed, and runs batch jobs without a window (`-SILENT`)."
     },
     "cloudcompare_arm64": {
         "apps": {
@@ -2158,12 +2173,12 @@
                 "apptainer_args": []
             },
             "cloudcompare_arm64 2.14.0": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             },
             "CloudCompare-cloudcompare_arm64 2.14.0": {
-                "version": "20261224",
+                "version": "20261225",
                 "exec": "CloudCompare",
                 "apptainer_args": []
             }
@@ -2174,7 +2189,7 @@
             "shape analysis",
             "visualization"
         ],
-        "description": "CloudCompare is a 3D point-cloud and triangular mesh processing suite supporting ICP registration, cloud-to-mesh distance mapping, and headless batch operations (`-SILENT`) for longitudinal 3D total-body photography (3D-TBP) and 3D wound surface tracking."
+        "description": "CloudCompare shows, edits and compares 3D point clouds and triangular meshes, for example from lidar, photogrammetry or 3D body scans. It aligns scans (ICP registration), measures distances between clouds and meshes to show what changed, and runs batch jobs without a window (`-SILENT`)."
     },
     "clowder": {
         "apps": {
@@ -5508,6 +5523,11 @@
                 "version": "20261206",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "lazyslide 0.14.1": {
+                "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -5527,6 +5547,11 @@
             },
             "lazyslide_arm64 0.14.0": {
                 "version": "20261206",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "lazyslide_arm64 0.14.1": {
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -5726,6 +5751,46 @@
                 "version": "20261113",
                 "exec": "lomath",
                 "apptainer_args": []
+            },
+            "libreoffice 26.8.4.1": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "libreofficeGUI-libreoffice 26.8.4.1": {
+                "version": "20261223",
+                "exec": "libreoffice",
+                "apptainer_args": []
+            },
+            "libreofficeWriterGUI-libreoffice 26.8.4.1": {
+                "version": "20261223",
+                "exec": "lowriter",
+                "apptainer_args": []
+            },
+            "libreofficeCalcGUI-libreoffice 26.8.4.1": {
+                "version": "20261223",
+                "exec": "localc",
+                "apptainer_args": []
+            },
+            "libreofficeImpressGUI-libreoffice 26.8.4.1": {
+                "version": "20261223",
+                "exec": "loimpress",
+                "apptainer_args": []
+            },
+            "libreofficeDrawGUI-libreoffice 26.8.4.1": {
+                "version": "20261223",
+                "exec": "lodraw",
+                "apptainer_args": []
+            },
+            "libreofficeBaseGUI-libreoffice 26.8.4.1": {
+                "version": "20261223",
+                "exec": "lobase",
+                "apptainer_args": []
+            },
+            "libreofficeMathGUI-libreoffice 26.8.4.1": {
+                "version": "20261223",
+                "exec": "lomath",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -5812,6 +5877,46 @@
             },
             "libreofficeMathGUI-libreoffice_arm64 26.8.3.1": {
                 "version": "20261113",
+                "exec": "lomath",
+                "apptainer_args": []
+            },
+            "libreoffice_arm64 26.8.4.1": {
+                "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "libreofficeGUI-libreoffice_arm64 26.8.4.1": {
+                "version": "20261223",
+                "exec": "libreoffice",
+                "apptainer_args": []
+            },
+            "libreofficeWriterGUI-libreoffice_arm64 26.8.4.1": {
+                "version": "20261223",
+                "exec": "lowriter",
+                "apptainer_args": []
+            },
+            "libreofficeCalcGUI-libreoffice_arm64 26.8.4.1": {
+                "version": "20261223",
+                "exec": "localc",
+                "apptainer_args": []
+            },
+            "libreofficeImpressGUI-libreoffice_arm64 26.8.4.1": {
+                "version": "20261223",
+                "exec": "loimpress",
+                "apptainer_args": []
+            },
+            "libreofficeDrawGUI-libreoffice_arm64 26.8.4.1": {
+                "version": "20261223",
+                "exec": "lodraw",
+                "apptainer_args": []
+            },
+            "libreofficeBaseGUI-libreoffice_arm64 26.8.4.1": {
+                "version": "20261223",
+                "exec": "lobase",
+                "apptainer_args": []
+            },
+            "libreofficeMathGUI-libreoffice_arm64 26.8.4.1": {
+                "version": "20261223",
                 "exec": "lomath",
                 "apptainer_args": []
             }
@@ -7732,6 +7837,11 @@
                 "version": "20261220",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "nnunetv2 2.9.2": {
+                "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -7751,6 +7861,11 @@
             },
             "nnunetv2_arm64 2.9.0": {
                 "version": "20261220",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "nnunetv2_arm64 2.9.2": {
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8573,7 +8688,7 @@
                 "apptainer_args": []
             },
             "protoqc 0.2.0": {
-                "version": "20261221",
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8591,7 +8706,7 @@
                 "apptainer_args": []
             },
             "protoqc_arm64 0.2.0": {
-                "version": "20261221",
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8896,6 +9011,11 @@
             },
             "qsirecon 26.0.1": {
                 "version": "20261006",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qsirecon 26.1.0": {
+                "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
             }
