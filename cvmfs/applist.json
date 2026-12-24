@@ -127,7 +127,13 @@
             ]
         },
         {
-            "application": "afni_26.3.18_20261219",
+            "application": "afni_26.3.18_20261222",
+            "categories": [
+                "functional imaging"
+            ]
+        },
+        {
+            "application": "afni_arm64_26.3.18_20261222",
             "categories": [
                 "functional imaging"
             ]
@@ -856,6 +862,22 @@
             ]
         },
         {
+            "application": "biodiverse_6.0.0_20261224",
+            "categories": [
+                "geospatial",
+                "statistics",
+                "visualization"
+            ]
+        },
+        {
+            "application": "biodiverse_arm64_6.0.0_20261224",
+            "categories": [
+                "geospatial",
+                "statistics",
+                "visualization"
+            ]
+        },
+        {
             "application": "bioformats2raw_0.14.0_20261125",
             "categories": [
                 "data organisation",
@@ -1165,14 +1187,14 @@
             ]
         },
         {
-            "application": "carrottransform_0.9.0_20261220",
+            "application": "carrottransform_0.9.0_20261222",
             "categories": [
                 "data organisation",
                 "workflows"
             ]
         },
         {
-            "application": "carrottransform_arm64_0.9.0_20261220",
+            "application": "carrottransform_arm64_0.9.0_20261222",
             "categories": [
                 "data organisation",
                 "workflows"
@@ -1271,7 +1293,23 @@
             ]
         },
         {
+            "application": "cellpose_4.3.0_20261223",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "visualization"
+            ]
+        },
+        {
             "application": "cellpose_arm64_4.2.1.1_20261124",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "visualization"
+            ]
+        },
+        {
+            "application": "cellpose_arm64_4.3.0_20261223",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -1433,7 +1471,7 @@
             ]
         },
         {
-            "application": "cloudcompare_2.13.2_20261125",
+            "application": "cloudcompare_2.13.2_20261223",
             "categories": [
                 "body",
                 "image registration",
@@ -1442,12 +1480,42 @@
             ]
         },
         {
-            "application": "cloudcompare_arm64_2.13.2_20261125",
+            "application": "cloudcompare_2.14.0_20261224",
             "categories": [
                 "body",
                 "image registration",
                 "shape analysis",
                 "visualization"
+            ]
+        },
+        {
+            "application": "cloudcompare_arm64_2.13.2_20261223",
+            "categories": [
+                "body",
+                "image registration",
+                "shape analysis",
+                "visualization"
+            ]
+        },
+        {
+            "application": "cloudcompare_arm64_2.14.0_20261224",
+            "categories": [
+                "body",
+                "image registration",
+                "shape analysis",
+                "visualization"
+            ]
+        },
+        {
+            "application": "clowder_0.1.0_20261224",
+            "categories": [
+                "data organisation"
+            ]
+        },
+        {
+            "application": "clowder_arm64_0.1.0_20261224",
+            "categories": [
+                "data organisation"
             ]
         },
         {
@@ -1555,7 +1623,14 @@
             ]
         },
         {
-            "application": "connectomeworkbench_2.1.0_20251212",
+            "application": "connectomeworkbench_2.1.0_20261222",
+            "categories": [
+                "data organisation",
+                "functional imaging"
+            ]
+        },
+        {
+            "application": "connectomeworkbench_arm64_2.1.0_20261222",
             "categories": [
                 "data organisation",
                 "functional imaging"
@@ -1588,7 +1663,7 @@
             ]
         },
         {
-            "application": "cryosparc_1.0.0_20261217",
+            "application": "cryosparc_1.0.0_20261221",
             "categories": [
                 "cryo EM"
             ]
@@ -1928,7 +2003,15 @@
             ]
         },
         {
-            "application": "deepplp_2.4.0_20261220",
+            "application": "deepplp_2.4.0_20261222",
+            "categories": [
+                "machine learning",
+                "statistics",
+                "workflows"
+            ]
+        },
+        {
+            "application": "deepplp_arm64_2.4.0_20261222",
             "categories": [
                 "machine learning",
                 "statistics",
@@ -2972,14 +3055,14 @@
             ]
         },
         {
-            "application": "groundworkers_0.19.1_20261220",
+            "application": "groundworkers_0.19.1_20261222",
             "categories": [
                 "data organisation",
                 "workflows"
             ]
         },
         {
-            "application": "groundworkers_arm64_0.19.1_20261220",
+            "application": "groundworkers_arm64_0.19.1_20261222",
             "categories": [
                 "data organisation",
                 "workflows"
@@ -3400,7 +3483,16 @@
             ]
         },
         {
-            "application": "kinfitr_0.9.3_20261124",
+            "application": "kinfitr_0.9.3_20261222",
+            "categories": [
+                "molecular imaging",
+                "preclinical imaging",
+                "quantitative imaging",
+                "statistics"
+            ]
+        },
+        {
+            "application": "kinfitr_arm64_0.9.3_20261222",
             "categories": [
                 "molecular imaging",
                 "preclinical imaging",
@@ -3832,21 +3924,21 @@
             ]
         },
         {
-            "application": "meica-rs_0.1.20261021_20261027",
+            "application": "meica-rs_0.1.20261021_20261223",
             "categories": [
                 "functional imaging",
                 "quality control"
             ]
         },
         {
-            "application": "meica-rs_arm64_0.1.20261021_20261027",
+            "application": "meica-rs_arm64_0.1.20261021_20261223",
             "categories": [
                 "functional imaging",
                 "quality control"
             ]
         },
         {
-            "application": "meshlab_2025.07.0_20261125",
+            "application": "meshlab_2025.07.0_20261223",
             "categories": [
                 "body",
                 "shape analysis",
@@ -3854,7 +3946,7 @@
             ]
         },
         {
-            "application": "meshlab_arm64_2025.07.0_20261125",
+            "application": "meshlab_arm64_2025.07.0_20261223",
             "categories": [
                 "body",
                 "shape analysis",
@@ -4186,7 +4278,16 @@
             ]
         },
         {
-            "application": "mriqc_26.1.1_20261202",
+            "application": "mriqc_26.1.1_20261222",
+            "categories": [
+                "data organisation",
+                "functional imaging",
+                "quality control",
+                "workflows"
+            ]
+        },
+        {
+            "application": "mriqc_arm64_26.1.1_20261222",
             "categories": [
                 "data organisation",
                 "functional imaging",
@@ -4318,7 +4419,13 @@
             ]
         },
         {
-            "application": "mrtrix3_3.0.8_20260107",
+            "application": "mrtrix3_3.0.8_20261222",
+            "categories": [
+                "diffusion imaging"
+            ]
+        },
+        {
+            "application": "mrtrix3_arm64_3.0.8_20261222",
             "categories": [
                 "diffusion imaging"
             ]
@@ -4336,6 +4443,18 @@
             ]
         },
         {
+            "application": "mrtrix3tissue_5.2.9_20261223",
+            "categories": [
+                "diffusion imaging"
+            ]
+        },
+        {
+            "application": "mrtrix3tissue_arm64_5.2.9_20261223",
+            "categories": [
+                "diffusion imaging"
+            ]
+        },
+        {
             "application": "musclemap_1.2.8_20260402",
             "categories": [
                 "body"
@@ -4348,7 +4467,7 @@
             ]
         },
         {
-            "application": "musclemap_1.4.0_20261217",
+            "application": "musclemap_1.4.0_20261222",
             "categories": [
                 "body"
             ]
@@ -4470,6 +4589,12 @@
             ]
         },
         {
+            "application": "neurovue_0.2.17_20261221",
+            "categories": [
+                "visualization"
+            ]
+        },
+        {
             "application": "nextflow_26.10.7_20261124",
             "categories": [
                 "programming",
@@ -4484,6 +4609,13 @@
             ]
         },
         {
+            "application": "nextflow_26.10.9_20261222",
+            "categories": [
+                "programming",
+                "workflows"
+            ]
+        },
+        {
             "application": "nextflow_arm64_26.10.7_20261124",
             "categories": [
                 "programming",
@@ -4492,6 +4624,13 @@
         },
         {
             "application": "nextflow_arm64_26.10.8_20261212",
+            "categories": [
+                "programming",
+                "workflows"
+            ]
+        },
+        {
+            "application": "nextflow_arm64_26.10.9_20261222",
             "categories": [
                 "programming",
                 "workflows"
@@ -4738,6 +4877,22 @@
             ]
         },
         {
+            "application": "nodeodm_3.6.2_20261224",
+            "categories": [
+                "geospatial",
+                "image reconstruction",
+                "image registration"
+            ]
+        },
+        {
+            "application": "nodeodm_arm64_3.6.2_20261224",
+            "categories": [
+                "geospatial",
+                "image reconstruction",
+                "image registration"
+            ]
+        },
+        {
             "application": "nomis_20220225_20261012",
             "categories": [
                 "statistics",
@@ -4753,7 +4908,15 @@
             ]
         },
         {
-            "application": "ohdsihades_1.23.0_20261220",
+            "application": "ohdsihades_1.23.0_20261222",
+            "categories": [
+                "quality control",
+                "statistics",
+                "workflows"
+            ]
+        },
+        {
+            "application": "ohdsihades_arm64_1.23.0_20261222",
             "categories": [
                 "quality control",
                 "statistics",
@@ -4850,7 +5013,13 @@
             ]
         },
         {
-            "application": "openrefine_3.10.1_20260601",
+            "application": "openrefine_3.10.1_20261224",
+            "categories": [
+                "data organisation"
+            ]
+        },
+        {
+            "application": "openrefine_arm64_3.10.1_20261224",
             "categories": [
                 "data organisation"
             ]
@@ -5070,6 +5239,14 @@
             ]
         },
         {
+            "application": "plantseg_2.4.0_20261221",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "visualization"
+            ]
+        },
+        {
             "application": "postgresanalytics_18.7.0_20261212",
             "categories": [
                 "data organisation",
@@ -5127,7 +5304,7 @@
             ]
         },
         {
-            "application": "protoqc_0.2.0_20261202",
+            "application": "protoqc_0.2.0_20261221",
             "categories": [
                 "quality control"
             ]
@@ -5139,7 +5316,7 @@
             ]
         },
         {
-            "application": "protoqc_arm64_0.2.0_20261202",
+            "application": "protoqc_arm64_0.2.0_20261221",
             "categories": [
                 "quality control"
             ]
@@ -5183,6 +5360,22 @@
             ]
         },
         {
+            "application": "pyfluxpro_3.4.24_20261224",
+            "categories": [
+                "climate data",
+                "quality control",
+                "statistics"
+            ]
+        },
+        {
+            "application": "pyfluxpro_arm64_3.4.24_20261224",
+            "categories": [
+                "climate data",
+                "quality control",
+                "statistics"
+            ]
+        },
+        {
             "application": "pymol_3.1.0_20261123",
             "categories": [
                 "cryo EM",
@@ -5212,6 +5405,13 @@
                 "bids apps",
                 "data organisation",
                 "molecular imaging"
+            ]
+        },
+        {
+            "application": "qgis_3.44.17_20261224",
+            "categories": [
+                "geospatial",
+                "visualization"
             ]
         },
         {
@@ -6040,6 +6240,12 @@
             ]
         },
         {
+            "application": "rstudio_2026.12.1_20261223",
+            "categories": [
+                "statistics"
+            ]
+        },
+        {
             "application": "samri_0.5_20260608",
             "categories": [
                 "functional imaging",
@@ -6332,7 +6538,7 @@
             ]
         },
         {
-            "application": "spinalcordtoolbox_7.3.0_20260605",
+            "application": "spinalcordtoolbox_7.3.0_20261223",
             "categories": [
                 "spine"
             ]
@@ -6345,6 +6551,18 @@
         },
         {
             "application": "spinalcordtoolbox_7.3.4_20260916",
+            "categories": [
+                "spine"
+            ]
+        },
+        {
+            "application": "spinalcordtoolbox_arm64_7.3.0_20261223",
+            "categories": [
+                "spine"
+            ]
+        },
+        {
+            "application": "spinalcordtoolbox_lite_7.3.0_20261223",
             "categories": [
                 "spine"
             ]
@@ -6511,7 +6729,7 @@
             ]
         },
         {
-            "application": "synthseg_8.3.0_20261217",
+            "application": "synthseg_8.3.0_20261222",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -7072,6 +7290,13 @@
         },
         {
             "application": "whitematterlesions_0.6.20261218_20261218",
+            "categories": [
+                "image segmentation",
+                "machine learning"
+            ]
+        },
+        {
+            "application": "whitematterlesions_0.7.20261219_20261222",
             "categories": [
                 "image segmentation",
                 "machine learning"
