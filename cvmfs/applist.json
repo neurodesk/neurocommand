@@ -949,6 +949,14 @@
             ]
         },
         {
+            "application": "brain-extraction_0.7.20261219_20261224",
+            "categories": [
+                "image reconstruction",
+                "image segmentation",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "brainager_2.1.0_20251220",
             "categories": [
                 "structural imaging"
@@ -957,6 +965,15 @@
         {
             "application": "brainager_2.3.0_20260915",
             "categories": [
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "brainchop_0.2.20261219_20261224",
+            "categories": [
+                "image reconstruction",
+                "image segmentation",
+                "machine learning",
                 "structural imaging"
             ]
         },
@@ -2066,6 +2083,14 @@
             "categories": [
                 "image segmentation",
                 "machine learning",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "degibbs_0.5.20261219_20261224",
+            "categories": [
+                "diffusion imaging",
+                "image reconstruction",
                 "structural imaging"
             ]
         },
@@ -4473,6 +4498,13 @@
             ]
         },
         {
+            "application": "n4_0.8.20261219_20261224",
+            "categories": [
+                "image reconstruction",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "napari_0.10.0_20261202",
             "categories": [
                 "image segmentation",
@@ -4877,7 +4909,7 @@
             ]
         },
         {
-            "application": "nodeodm_3.6.2_20261224",
+            "application": "nodeodm_3.6.2_20261225",
             "categories": [
                 "geospatial",
                 "image reconstruction",
@@ -4885,7 +4917,7 @@
             ]
         },
         {
-            "application": "nodeodm_arm64_3.6.2_20261224",
+            "application": "nodeodm_arm64_3.6.2_20261225",
             "categories": [
                 "geospatial",
                 "image reconstruction",
@@ -5360,7 +5392,7 @@
             ]
         },
         {
-            "application": "pyfluxpro_3.4.24_20261224",
+            "application": "pyfluxpro_3.4.24_20261225",
             "categories": [
                 "climate data",
                 "quality control",
@@ -5368,7 +5400,7 @@
             ]
         },
         {
-            "application": "pyfluxpro_arm64_3.4.24_20261224",
+            "application": "pyfluxpro_arm64_3.4.24_20261225",
             "categories": [
                 "climate data",
                 "quality control",
