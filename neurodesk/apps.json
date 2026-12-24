@@ -7689,40 +7689,42 @@
     "nodeodm": {
         "apps": {
             "nodeodm 3.6.2": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             },
             "NodeODM-nodeodm 3.6.2": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "nodeodm",
                 "apptainer_args": []
             }
         },
         "categories": [
+            "geospatial",
             "image reconstruction",
             "image registration"
         ],
-        "description": "OpenDroneMap (ODM) turns overlapping drone photos into orthophotos, elevation models, point clouds and textured 3D models. This container has the ODM command line and NodeODM, its web interface. It runs on the CPU. No GPU is needed. Start the web interface and open it in a browser:"
+        "description": "OpenDroneMap (ODM) turns overlapping drone photos into orthophotos, elevation models, point clouds and textured 3D models. This container has the ODM command line and NodeODM, its web interface. It runs on the CPU. No GPU is needed."
     },
     "nodeodm_arm64": {
         "apps": {
             "nodeodm_arm64 3.6.2": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             },
             "NodeODM-nodeodm_arm64 3.6.2": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "nodeodm",
                 "apptainer_args": []
             }
         },
         "categories": [
+            "geospatial",
             "image reconstruction",
             "image registration"
         ],
-        "description": "OpenDroneMap (ODM) turns overlapping drone photos into orthophotos, elevation models, point clouds and textured 3D models. This container has the ODM command line and NodeODM, its web interface. It runs on the CPU. No GPU is needed. Start the web interface and open it in a browser:"
+        "description": "OpenDroneMap (ODM) turns overlapping drone photos into orthophotos, elevation models, point clouds and textured 3D models. This container has the ODM command line and NodeODM, its web interface. It runs on the CPU. No GPU is needed."
     },
     "nomis": {
         "apps": {
@@ -8568,12 +8570,12 @@
     "pyfluxpro": {
         "apps": {
             "pyfluxpro 3.4.24": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             },
             "PyFluxPro-pyfluxpro 3.4.24": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "pyfluxpro",
                 "apptainer_args": []
             }
@@ -8589,12 +8591,12 @@
     "pyfluxpro_arm64": {
         "apps": {
             "pyfluxpro_arm64 3.4.24": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
             },
             "PyFluxPro-pyfluxpro_arm64 3.4.24": {
-                "version": "20261223",
+                "version": "20261224",
                 "exec": "pyfluxpro",
                 "apptainer_args": []
             }
