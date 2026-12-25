@@ -10365,6 +10365,22 @@
         "citation": "de la Rosa-Trevin JM, et al. Scipion: A software framework toward\nintegration, reproducibility and validation in 3D electron microscopy.\nJ Struct Biol. 2016;195(1):93-99. doi:10.1016/j.jsb.2016.04.010",
         "description": "Scipion is an image processing framework for cryo-electron microscopy that integrates cryo-EM packages into reproducible, traceable workflows via a graphical project manager or Python."
     },
+    "sdc": {
+        "apps": {
+            "sdc 0.9.20261225": {
+                "version": "20261226",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "diffusion imaging",
+            "functional imaging",
+            "image registration"
+        ],
+        "citation": "Julian A, Ruthotto L. PyHySCO: GPU-enabled susceptibility artifact distortion correction\nin seconds. Front Neurosci 18, 1406821 (2024). https://doi.org/10.3389/fnins.2024.1406821",
+        "description": "Corrects susceptibility distortions in EPI from two images with opposite phase encoding, with the PyHySCO method. Packaged from the Neurodesk web app's portable command-line release for standalone NeuroDesk CLI use and inline Siemens OpenRecon execution via `macros/openrecon_webapp`."
+    },
     "segmentator": {
         "apps": {
             "segmentator 1.6.1": {
