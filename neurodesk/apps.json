@@ -1508,7 +1508,7 @@
                 "apptainer_args": []
             },
             "brainlesion 1.1.0": {
-                "version": "20261016",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -1770,6 +1770,11 @@
                 "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "brkraw 0.6.2": {
+                "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1790,6 +1795,11 @@
                 "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "brkraw_arm64 0.6.2": {
+                "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1798,6 +1808,21 @@
         ],
         "citation": "Lee SH, Devenyi GA, Ban W, Shih YYI. BrkRaw: A modular toolkit for Bruker MRI raw-data handling (Zenodo). 2026. doi:10.5281/zenodo.3818614",
         "description": "[![DOI](https://zenodo.org/badge/245546149.svg)](https://zenodo.org/badge/latestdoi/245546149) [![made-with-python](https://img.shields.io/badge/Made%20with-Python-1f425f.svg)](https://www.python.org/) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/BrkRaw/tutorials/master)"
+    },
+    "browserqc": {
+        "apps": {
+            "browserqc 1.8.20261225": {
+                "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image segmentation",
+            "quality control"
+        ],
+        "citation": "@article{Esteban2017,\nauthor  = {Esteban, Oscar and Birman, Daniel and Schaer, Marie and Koyejo, Oluwasanmi O. and Poldrack, Russell A. and Gorgolewski, Krzysztof J.},\ntitle   = {MRIQC: Advancing the automatic prediction of image quality in MRI from unseen sites},\njournal = {PLoS ONE},\nvolume  = {12},\nnumber  = {9},\npages   = {e0184661},\nyear    = {2017},\ndoi     = {10.1371/journal.pone.0184661}\n}",
+        "description": "Computes image quality metrics, a brain mask and a tissue segmentation of a T1-weighted brain scan. This is the command line of the Neurodesk web app, which also runs as a Siemens OpenRecon reconstruction. For research use only."
     },
     "calmar": {
         "apps": {
@@ -7492,7 +7517,7 @@
     "mrtrix3src": {
         "apps": {
             "mrtrix3src latest": {
-                "version": "20261219",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7912,6 +7937,11 @@
             },
             "neurovue 0.2.17": {
                 "version": "20261221",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "neurovue 0.2.19": {
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9051,7 +9081,7 @@
     "postgresanalytics": {
         "apps": {
             "postgresanalytics 18.7.0": {
-                "version": "20261212",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9066,7 +9096,7 @@
     "postgresanalytics_arm64": {
         "apps": {
             "postgresanalytics_arm64 18.7.0": {
-                "version": "20261212",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9435,6 +9465,11 @@
             },
             "qsiprep 26.2.0": {
                 "version": "20261115",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qsiprep 26.3.0": {
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
