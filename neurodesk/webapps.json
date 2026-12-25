@@ -46,7 +46,7 @@
       "description": "View NIfTI brain volumes and BIDS datasets in the browser",
       "port": 8090,
       "module": "neurovue",
-      "version": "0.2.17"
+      "version": "0.2.19"
     },
     "openrefine": {
       "title": "OpenRefine",
