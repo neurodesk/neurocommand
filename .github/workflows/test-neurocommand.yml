@@ -17,6 +17,63 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  detect_changes:
+    name: detect changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      code_changed: ${{ steps.changes.outputs.code_changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Classify changed files
+        id: changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+
+          event = os.environ["EVENT_NAME"]
+          head = os.environ["HEAD_SHA"]
+          base = os.environ["PR_BASE"] if event == "pull_request" else os.environ["PUSH_BEFORE"]
+
+          def is_data_only(path: str) -> bool:
+              return (
+                  path in {
+                      "neurodesk/apps.json",
+                      "neurodesk/webapps.json",
+                      "cvmfs/log.txt",
+                      "cvmfs/applist.json",
+                  }
+                  or path.startswith(("neurodesk/icons/", "docs/"))
+                  or path.endswith(".md")
+              )
+
+          code_changed = True
+          if event in {"pull_request", "push"} and base and set(base) != {"0"}:
+              exists = subprocess.run(
+                  ["git", "cat-file", "-e", f"{base}^{{commit}}"],
+                  stdout=subprocess.DEVNULL,
+                  stderr=subprocess.DEVNULL,
+              ).returncode == 0
+              if exists:
+                  diff_spec = f"{base}...{head}" if event == "pull_request" else f"{base}..{head}"
+                  raw = subprocess.check_output(["git", "diff", "--name-only", "-z", diff_spec])
+                  paths = [os.fsdecode(p) for p in raw.split(b"\0") if p]
+                  code_changed = bool(paths) and any(not is_data_only(p) for p in paths)
+
+          value = "true" if code_changed else "false"
+          print(f"code_changed={value}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"code_changed={value}\n")
+          PY
+
   quality:
     uses: ./.github/workflows/quality.yml
 
@@ -40,6 +97,8 @@ jobs:
 
   module_engines:
     name: module integration (${{ matrix.package }})
+    needs: detect_changes
+    if: needs.detect_changes.outputs.code_changed == 'true'
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -50,6 +109,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: test/requirements.txt
       - name: Install module engine and test dependencies
         env:
           MODULE_ENGINE_PACKAGE: ${{ matrix.package }}
@@ -70,6 +131,8 @@ jobs:
 
   lmod_legacy:
     name: module integration (lmod 6.6)
+    needs: detect_changes
+    if: needs.detect_changes.outputs.code_changed == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -108,6 +171,8 @@ jobs:
 
   slim_image:
     name: build slim image
+    needs: detect_changes
+    if: needs.detect_changes.outputs.code_changed == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -116,6 +181,8 @@ jobs:
 
   test_neurocommand:
     name: test (CVMFS=${{ matrix.cvmfs }})
+    needs: detect_changes
+    if: needs.detect_changes.outputs.code_changed == 'true'
     runs-on: ubuntu-24.04
     env:
       # This repository's Jupyter-based image, built by build-image.yml.
@@ -176,7 +243,7 @@ jobs:
   required:
     name: quality required
     if: ${{ always() }}
-    needs: [quality, unit_tests, module_engines, lmod_legacy, slim_image, test_neurocommand]
+    needs: [detect_changes, quality, unit_tests, module_engines, lmod_legacy, slim_image, test_neurocommand]
     runs-on: ubuntu-24.04
     steps:
       - name: Require successful checks
@@ -189,7 +256,22 @@ jobs:
           import sys
 
           results = json.loads(os.environ["CHECK_RESULTS"])
-          failures = {name: job["result"] for name, job in results.items() if job["result"] != "success"}
+          always_required = ("detect_changes", "quality", "unit_tests")
+          code_jobs = ("module_engines", "lmod_legacy", "slim_image", "test_neurocommand")
+          failures = {}
+          for name in always_required:
+              res = results.get(name, {}).get("result")
+              if res != "success":
+                  failures[name] = res
+          code_changed = results.get("detect_changes", {}).get("outputs", {}).get("code_changed")
+          if code_changed not in {"true", "false"}:
+              failures["detect_changes.outputs.code_changed"] = code_changed
+          else:
+              expected = "success" if code_changed == "true" else "skipped"
+              for name in code_jobs:
+                  res = results.get(name, {}).get("result")
+                  if res != expected:
+                      failures[name] = f"{res} (expected {expected})"
           if failures:
               print(f"Required quality jobs did not succeed: {failures}")
               sys.exit(1)
