@@ -9,13 +9,19 @@ on:
       - 'cvmfs/applist.json'
       - 'cvmfs/log.txt'
 
+permissions: {}
+
 jobs:
   dispatch_update:
     runs-on: ubuntu-22.04
     steps:
     - name: Notify neurodesk.github.io
+      env:
+        ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
       run: |
-        curl -X POST https://api.github.com/repos/NeuroDesk/neurodesk.github.io/dispatches \
-        -H 'Accept: application/vnd.github.v3+json' \
-        -u ${{ secrets.ACCESS_TOKEN }} \
-        --data '{"event_type": "NeuroDesk/neurocommand applist.json update"}'
+        set -euo pipefail
+        printf 'header = "Authorization: Bearer %s"\n' "$ACCESS_TOKEN" \
+          | curl --fail --show-error --silent --config - \
+            -X POST https://api.github.com/repos/NeuroDesk/neurodesk.github.io/dispatches \
+            -H 'Accept: application/vnd.github.v3+json' \
+            --data '{"event_type": "NeuroDesk/neurocommand applist.json update"}'
