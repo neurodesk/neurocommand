@@ -307,7 +307,7 @@
             "structural imaging"
         ],
         "citation": "Hu F, Ren Z, Chen L, Valcarcel AM, Dworkin J, et al., Shinohara RT. Automated\nsegmentation of multiple sclerosis lesions, paramagnetic rims, and central vein\nsign on MRI provides reliable diagnostic biomarkers. Imaging Neuroscience. 2025;3.\nhttps://doi.org/10.1162/IMAG.a.932",
-        "description": "ALPaCA (Automated Lesion, PRL, and CVS Analysis) segments multiple sclerosis lesions and classifies each lesion candidate for a paramagnetic rim (PRL) and a central vein sign (CVS). It uses a multi-contrast 3D convolutional neural network on T1-weighted, FLAIR, T2*-weighted EPI magnitude and phase images. Lesion candidates come from MIMoSA. The container runs on CPU. Run the full pipeline:"
+        "description": "ALPaCA (Automated Lesion, PRL, and CVS Analysis) segments multiple sclerosis lesions and classifies each lesion candidate for a paramagnetic rim (PRL) and a central vein sign (CVS). It uses a multi-contrast 3D convolutional neural network on T1-weighted, FLAIR, T2*-weighted EPI magnitude and phase images. Lesion candidates come from MIMoSA. The container runs on CPU."
     },
     "amico": {
         "apps": {
@@ -432,6 +432,21 @@
         ],
         "citation": "Avants BB, Tustison NJ, Song G, Cook PA, Klein A, Gee JC. A reproducible evaluation of ANTs similarity metric performance in brain image registration. Neuroimage. 2011 Feb 1;54(3):2033-44. doi: 10.1016/j.neuroimage.2010.09.025. Epub 2010 Sep 17. PMID: 20851191; PMCID: PMC3065962.",
         "description": "ANTs extracts information from complex datasets that include imaging. Paired with ANTsR, ANTs is useful for managing, interpreting and visualizing multidimensional data. ANTs is popularly considered a state-of-the-art medical image registration and segmentation toolkit. ANTsR is an emerging tool supporting standardized multimodality image analysis. ANTs depends on the Insight ToolKit (ITK), a widely used medical image processing library to which ANTs developers contribute. A summary of some ANTs findings and tutorial material (most of which is on this page) is here.\\"
+    },
+    "ants-denoise": {
+        "apps": {
+            "ants-denoise 0.5.20261225": {
+                "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image reconstruction",
+            "structural imaging"
+        ],
+        "citation": "Manj\u00f3n JV, Coup\u00e9 P, Mart\u00ed-Bonmat\u00ed L, Collins DL, Robles M. Adaptive non-local means denoising of MR images with spatially varying noise levels. Journal of Magnetic Resonance Imaging. 2010;31(1):192-203. doi:10.1002/jmri.22003",
+        "description": "ANTs DenoiseImage: adaptive non-local means denoising of a 3D MR image (Manj\u00f3n et al., 2010). This is the portable neurodesk/webapps command line, a WebAssembly build of the ANTs algorithm. The container is also a Siemens OpenRecon image-to-image application. For the full ANTs toolbox, use the `ants` container."
     },
     "ants_arm64": {
         "apps": {
@@ -866,7 +881,7 @@
             "data organisation"
         ],
         "citation": "Zwiers MP, Moia S, Oostenveld R. BIDScoin: A User-Friendly Application to Convert Source Data to Brain Imaging Data Structure. Front Neuroinform. 2022 Jan 13;15:770608. doi: 10.3389/fninf.2021.770608. PMID: 35095452; PMCID: PMC8792932.",
-        "description": ",-----. ,--.,------. ,---. ,--. | |) /_ | || .-. \\ ' .-' ,---. ,---. `--',--,--, | .-. \\| || | \\ :`. `-. | .--'| .-. |,--.| \\ | '--' /| || '--' /.-' |\\ `--.' '-' '| || || | `------' `--'`-------' `-----' `---' `---' `--'`--''--' Contains a GUI and CLI tools needed for DICOM to BIDS conversion, as well as MRS spectroscopy and physiological data to BIDS conversion Tools included:"
+        "description": ",-----. ,--.,------. ,---. ,--. | |) /_ | || .-. \\ ' .-' ,---. ,---. `--',--,--, | .-. \\| || | \\ :`. `-. | .--'| .-. |,--.| \\ | '--' /| || '--' /.-' |\\ `--.' '-' '| || || | `------' `--'`-------' `-----' `---' `---' `--'`--''--' Contains a GUI and CLI tools needed for DICOM to BIDS conversion, as well as MRS spectroscopy and physiological data to BIDS conversion"
     },
     "bidsmanager": {
         "apps": {
@@ -916,7 +931,7 @@
             "data organisation"
         ],
         "citation": "L\u00f3pez Vilaret KM, Rieger J. BIDS Manager (version 1.5.2). 2026. https://github.com/ANCPLabOldenburg/BIDS-Manager",
-        "description": "BIDS Manager is a GUI and command-line tool for converting, curating, editing, and validating MRI, EEG, MEG, and physiological recordings in BIDS datasets. Tools included:"
+        "description": "BIDS Manager is a GUI and command-line tool for converting, curating, editing, and validating MRI, EEG, MEG, and physiological recordings in BIDS datasets."
     },
     "bidsmanager_arm64": {
         "apps": {
@@ -961,7 +976,7 @@
             "data organisation"
         ],
         "citation": "L\u00f3pez Vilaret KM, Rieger J. BIDS Manager (version 1.5.2). 2026. https://github.com/ANCPLabOldenburg/BIDS-Manager",
-        "description": "BIDS Manager is a GUI and command-line tool for converting, curating, editing, and validating MRI, EEG, MEG, and physiological recordings in BIDS datasets. Tools included:"
+        "description": "BIDS Manager is a GUI and command-line tool for converting, curating, editing, and validating MRI, EEG, MEG, and physiological recordings in BIDS datasets."
     },
     "bidsme": {
         "apps": {
@@ -1030,7 +1045,7 @@
             "preclinical imaging"
         ],
         "citation": "Halchenko YO, Goncalves M, Ghosh S, et al. HeuDiConv: flexible DICOM conversion into structured directory layouts (Zenodo). 2026. doi:10.5281/zenodo.1012598\n\nLi X, Morgan PS, Ashburner J, Smith J, Rorden C. The first step for neuroimaging data analysis: DICOM to NIfTI conversion. J Neurosci Methods. 2016;264:47-56. doi:10.1016/j.jneumeth.2016.03.001",
-        "description": "Contains a collection of tools useful for DICOM to BIDS conversion Tools included:"
+        "description": "Contains a collection of tools useful for DICOM to BIDS conversion"
     },
     "bidstools_arm64": {
         "apps": {
@@ -1051,7 +1066,7 @@
             "preclinical imaging"
         ],
         "citation": "Halchenko YO, Goncalves M, Ghosh S, et al. HeuDiConv: flexible DICOM conversion into structured directory layouts (Zenodo). 2026. doi:10.5281/zenodo.1012598\n\nLi X, Morgan PS, Ashburner J, Smith J, Rorden C. The first step for neuroimaging data analysis: DICOM to NIfTI conversion. J Neurosci Methods. 2016;264:47-56. doi:10.1016/j.jneumeth.2016.03.001",
-        "description": "Contains a collection of tools useful for DICOM to BIDS conversion Tools included:"
+        "description": "Contains a collection of tools useful for DICOM to BIDS conversion"
     },
     "bidsvue": {
         "apps": {
@@ -1109,7 +1124,7 @@
             "statistics",
             "visualization"
         ],
-        "description": "Biodiverse analyses the spatial patterns of biological diversity. It calculates species richness, endemism, turnover, and phylogenetic and trait diversity from occurrence records, and it shows linked maps, trees and matrices. Start the graphical interface:"
+        "description": "Biodiverse analyses the spatial patterns of biological diversity. It calculates species richness, endemism, turnover, and phylogenetic and trait diversity from occurrence records, and it shows linked maps, trees and matrices."
     },
     "biodiverse_arm64": {
         "apps": {
@@ -1129,7 +1144,7 @@
             "statistics",
             "visualization"
         ],
-        "description": "Biodiverse analyses the spatial patterns of biological diversity. It calculates species richness, endemism, turnover, and phylogenetic and trait diversity from occurrence records, and it shows linked maps, trees and matrices. Start the graphical interface:"
+        "description": "Biodiverse analyses the spatial patterns of biological diversity. It calculates species richness, endemism, turnover, and phylogenetic and trait diversity from occurrence records, and it shows linked maps, trees and matrices."
     },
     "bioformats2raw": {
         "apps": {
@@ -1305,6 +1320,23 @@
         ],
         "citation": "Clausen AN, Fercho KA, Monsour M, et al. Assessment of brain age in posttraumatic stress disorder: Findings from the ENIGMA PTSD and brain age working groups. Brain Behav. 2022;12(1):e2413. doi:10.1002/brb3.2413\n\nHobday H, Cole JH, Stanyard RA, et al. Tissue volume estimation and age prediction using rapid structural brain scans. Sci Rep. 2022;12(1):12005. doi:10.1038/s41598-022-14904-5\n\nBiondo F, Jewell A, Pritchard M, et al. Brain-age is associated with progression to dementia in memory clinic patients. Neuroimage Clin. 2022;36:103175. doi:10.1016/j.nicl.2022.103175",
         "description": "Software for generating a brain-predicted age value from a raw T1-weighted MRI scan. This uses a Gaussian Processes regression, implemented in R, using the kernlab package."
+    },
+    "brainchomp": {
+        "apps": {
+            "brainchomp 0.3.20261219": {
+                "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image segmentation",
+            "machine learning",
+            "preclinical imaging",
+            "rodent imaging"
+        ],
+        "citation": "Brainchomp: https://github.com/neuroneural/brainchomp",
+        "description": "Brain extraction for mouse and rat MRI with the Brainchomp MeshNet network on CPU WebAssembly, packaged from the Neurodesk web app's portable command-line release for standalone NeuroDesk CLI use and inline Siemens OpenRecon image-to-image execution via `macros/openrecon_webapp`."
     },
     "brainchop": {
         "apps": {
@@ -1482,7 +1514,8 @@
             "quality control",
             "structural imaging"
         ],
-        "citation": "Garcia M, Dosenbach N, Kelly C. BrainQCNet: A Deep Learning\nattention-based model for the automated detection of artifacts in brain\nstructural MRI scans. Imaging Neuroscience 2024; 2: 1-16.\nhttps://doi.org/10.1162/imag_a_00300\n\nUpstream: https://github.com/garciaml/BrainQCNet"
+        "citation": "Garcia M, Dosenbach N, Kelly C. BrainQCNet: A Deep Learning\nattention-based model for the automated detection of artifacts in brain\nstructural MRI scans. Imaging Neuroscience 2024; 2: 1-16.\nhttps://doi.org/10.1162/imag_a_00300\n\nUpstream: https://github.com/garciaml/BrainQCNet",
+        "description": "BrainQCNet detects artifacts in brain T1-weighted MRI scans. An interpretable ProtoPNet with a ResNet152 backbone scores about 450 to 600 2D slices along all three axes and reports the probability that the scan fails quality control. This container runs the CPU BIDS app at upstream commit a1c01c004cfb02384cad43067fd2c80891500bae with the published checkpoint `saved_models/resnet152/19112020/10push0.8167.pth`."
     },
     "brainstemnavigator": {
         "apps": {
@@ -1693,6 +1726,22 @@
         "citation": "Lee SH, Devenyi GA, Ban W, Shih YYI. BrkRaw: A modular toolkit for Bruker MRI raw-data handling (Zenodo). 2026. doi:10.5281/zenodo.3818614",
         "description": "[![DOI](https://zenodo.org/badge/245546149.svg)](https://zenodo.org/badge/latestdoi/245546149) [![made-with-python](https://img.shields.io/badge/Made%20with-Python-1f425f.svg)](https://www.python.org/) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/BrkRaw/tutorials/master)"
     },
+    "calmar": {
+        "apps": {
+            "calmar 0.13.20261219": {
+                "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image segmentation",
+            "machine learning",
+            "structural imaging"
+        ],
+        "citation": "Hoopes A, Mora JS, Dalca AV, Fischl B, Hoffmann M. SynthStrip: skull-stripping\nfor any brain image. NeuroImage 260, 119474 (2022).\nhttps://doi.org/10.1016/j.neuroimage.2022.119474\n\nSynthStroke baseline model (Chalcroft et al.):\nhttps://huggingface.co/liamchalcroft/synthstroke-baseline",
+        "description": "Stroke lesion candidate segmentation on a structural T1-weighted head MRI (SynthStrip brain extraction and the SynthStroke baseline network), packaged from the Neurodesk CALMaR web app's portable command-line release for standalone NeuroDesk CLI use and inline Siemens OpenRecon image-to-image execution via `macros/openrecon_webapp`. The mask is a candidate: a person must review and correct it. Lesion network mapping needs that reviewed mask and does not run on the scanner."
+    },
     "carrottransform": {
         "apps": {
             "carrottransform 0.9.0": {
@@ -1837,7 +1886,7 @@
         "categories": [
             "functional imaging"
         ],
-        "description": "This open recon tool will compute a b0 map based on two magnitude images and one phasediff image from a gradien echo field mapping sequence. you can setup the builder environment with:"
+        "description": "This open recon tool will compute a b0 map based on two magnitude images and one phasediff image from a gradien echo field mapping sequence."
     },
     "cellpose": {
         "apps": {
@@ -2228,7 +2277,8 @@
         "categories": [
             "image registration",
             "structural imaging"
-        ]
+        ],
+        "description": "Computational Morphometry Toolkit provides CPU registration and image resampling. Run `cmtk registration --help`, `cmtk warp --help`, or `cmtk reformatx --help` for the affine, nonrigid, and resampling commands. Installed from the official CMTK 3.4.0 source release. This build supports NIfTI, Analyze, and NRRD images. DICOM support uses the bundled DCMTK library. Optional CUDA and Qt viewers are disabled. License texts are in `/opt/cmtk/share/licenses/cmtk`. [Upstream documentation](https://www.nitrc.org/projects/cmtk/)"
     },
     "code": {
         "apps": {
@@ -2512,7 +2562,8 @@
         "categories": [
             "cryo EM"
         ],
-        "citation": "Rohou A, Grigorieff N. CTFFIND4: Fast and accurate defocus\nestimation from electron micrographs. J Struct Biol. 2015;192(2):216-221.\nhttps://doi.org/10.1016/j.jsb.2015.08.008"
+        "citation": "Rohou A, Grigorieff N. CTFFIND4: Fast and accurate defocus\nestimation from electron micrographs. J Struct Biol. 2015;192(2):216-221.\nhttps://doi.org/10.1016/j.jsb.2015.08.008",
+        "description": "CTFFIND estimates the defocus, astigmatism and optional phase shift of electron micrographs by fitting the contrast transfer function (CTF) to their amplitude spectra. This container builds CTFFIND 4.1.14 from the official source release with FFTW and OpenMP threading. It runs on the CPU and needs no GPU. CTFFIND 4.1.14 is the release that RELION drives through its \"Use CTFFIND-4.1?\" option. CTFFIND 5 adds an extra \"Determine sample thickness?\" prompt that RELION does not answer, so RELION jobs stop at the expert-options prompt."
     },
     "dafne": {
         "apps": {
@@ -3297,7 +3348,7 @@
             "molecular imaging"
         ],
         "citation": "Li X, Morgan PS, Ashburner J, Smith J, Rorden C. The first step for neuroimaging data analysis: DICOM to NIfTI conversion. J Neurosci Methods. 2016;264:47-56. doi:10.1016/j.jneumeth.2016.03.001",
-        "description": "Contains a collection of tools useful for DICOM to BIDS conversion Tools included:"
+        "description": "Contains a collection of tools useful for DICOM to BIDS conversion"
     },
     "dicomtools_arm64": {
         "apps": {
@@ -3312,7 +3363,7 @@
             "molecular imaging"
         ],
         "citation": "Li X, Morgan PS, Ashburner J, Smith J, Rorden C. The first step for neuroimaging data analysis: DICOM to NIfTI conversion. J Neurosci Methods. 2016;264:47-56. doi:10.1016/j.jneumeth.2016.03.001",
-        "description": "Contains a collection of tools useful for DICOM to BIDS conversion Tools included:"
+        "description": "Contains a collection of tools useful for DICOM to BIDS conversion"
     },
     "diffusiontoolkit": {
         "apps": {
@@ -3537,7 +3588,8 @@
         "categories": [
             "cryo EM"
         ],
-        "citation": "Tang G, Peng L, Baldwin PR, Mann DS, Jiang W, Rees I, Ludtke SJ.\nEMAN2: an extensible image processing suite for electron microscopy.\nJ Struct Biol. 2007;157(1):38-46. doi:10.1016/j.jsb.2006.05.009"
+        "citation": "Tang G, Peng L, Baldwin PR, Mann DS, Jiang W, Rees I, Ludtke SJ.\nEMAN2: an extensible image processing suite for electron microscopy.\nJ Struct Biol. 2007;157(1):38-46. doi:10.1016/j.jsb.2006.05.009",
+        "description": "EMAN2 is a scientific image processing suite for single particle cryo-EM reconstruction, subtomogram averaging and related electron microscopy workflows. Release 2.99.86 of the official `eman-dev` conda package (cryoem and conda-forge channels, Qt GUI build) is installed in /opt/eman2. All `e2*.py` programs are on the PATH."
     },
     "emuses": {
         "apps": {
@@ -3587,7 +3639,7 @@
             "structural imaging"
         ],
         "citation": "Park, G., Hong, J., Duffy, B. A., Lee, J. M., & Kim, H. (2021). White matter\nhyperintensities segmentation using the ensemble U-Net with multi-scale highlighting\nforegrounds. NeuroImage, 237, 118140.\n\nM. Jenkinson, C.F. Beckmann, T.E. Behrens, M.W. Woolrich, S.M. Smith. FSL.\nNeuroImage, 62:782-90, 2012.",
-        "description": "Enigma-PD-WML segments White Matter Lesions (WML) from a subject's T1-weighted and FLAIR MRI images acquired in the same scanning session. It combines FSL (fsl_anat, bet, flirt, fnirt, fast, bianca) for pre-/post-processing with UNet-pgs for the deep-learning segmentation, and expects the input data in BIDS format. Lesion maps are produced in native and MNI standard space, split into periventricular and deep white matter lesions, together with per-session zip files, lesion volume CSVs and an HTML quality-control report. The pipeline always operates on the dataset mounted at `/data`, so run it from your top-level BIDS directory with that directory bound to `/data`:"
+        "description": "Enigma-PD-WML segments White Matter Lesions (WML) from a subject's T1-weighted and FLAIR MRI images acquired in the same scanning session. It combines FSL (fsl_anat, bet, flirt, fnirt, fast, bianca) for pre-/post-processing with UNet-pgs for the deep-learning segmentation, and expects the input data in BIDS format. Lesion maps are produced in native and MNI standard space, split into periventricular and deep white matter lesions, together with per-session zip files, lesion volume CSVs and an HTML quality-control report."
     },
     "enigmatoolbox": {
         "apps": {
@@ -3629,7 +3681,7 @@
         "categories": [
             "image reconstruction"
         ],
-        "description": "This container runs a fully-sampled Cartesian 3D EPI reconstruction for OpenRecon: a per-coil 3D FFT followed by root-sum-of-squares coil combination. Build the recipe with:"
+        "description": "This container runs a fully-sampled Cartesian 3D EPI reconstruction for OpenRecon: a per-coil 3D FFT followed by root-sum-of-squares coil combination."
     },
     "epu-group-afis": {
         "apps": {
@@ -5086,6 +5138,22 @@
         "citation": "Paul A. Yushkevich, Joseph Piven, Heather Cody Hazlett, Rachel Gimpel Smith, Sean Ho, James C. Gee, and Guido Gerig. User-guided 3D active contour segmentation of anatomical structures: Significantly improved efficiency and reliability. Neuroimage 2006 Jul 1;31(3):1116-28.",
         "description": "itksnap is an image viewer for DICOM and NII files and supports manual segmentation of data."
     },
+    "ivim-dki": {
+        "apps": {
+            "ivim-dki 0.2.20261225": {
+                "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "body",
+            "diffusion imaging",
+            "quantitative imaging"
+        ],
+        "citation": "@article{LeBihan1988,\nauthor = {Le Bihan, Denis and Breton, Eric and Lallemand, Denis and Aubin, Marie-Louise and Vignaud, Jacqueline and Laval-Jeantet, Maurice},\ntitle = {{Separation of diffusion and perfusion in intravoxel incoherent motion MR imaging}},\njournal = {Radiology}, volume = {168}, number = {2}, pages = {497--505},\nyear = {1988},\ndoi = {10.1148/radiology.168.2.3393671}\n}",
+        "description": "Diffusion kurtosis (MD, FA, MK) or IVIM perfusion (D, f, D*) maps. Fits one of two voxelwise models: diffusion kurtosis for multi-shell data with gradient directions, or bi-exponential intravoxel incoherent motion for data with several low b-values. Packaged from the portable Neurodesk web app release, for the command line and for inline processing on Siemens scanners with OpenRecon."
+    },
     "jamovi": {
         "apps": {
             "jamovi 2.7.4": {
@@ -5581,7 +5649,7 @@
             "spectroscopy"
         ],
         "citation": "Provencher SW. Estimation of metabolite concentrations from localized in vivo proton NMR spectra. Magn Reson Med. 1993;30(6):672-679. doi:10.1002/mrm.1910300604",
-        "description": "Automatic quantification of in vivo proton MR spectra. When using this for the first time, run:"
+        "description": "Automatic quantification of in vivo proton MR spectra."
     },
     "lesionquantificationtoolkit": {
         "apps": {
@@ -6047,7 +6115,8 @@
             "image segmentation",
             "machine learning",
             "structural imaging"
-        ]
+        ],
+        "description": "Stroke lesion segmentation of T1-weighted MRI using the ATLAS-trained MAESTRO model and nnU-Net. Includes pretrained weights and the custom PrimusV3S trainer. Upstream source snapshot: 0940d8b402c9042e9cd7160df6b34980074d9d16. Upstream does not currently publish a software license."
     },
     "matlab": {
         "apps": {
@@ -6685,7 +6754,8 @@
             "image segmentation",
             "phase processing"
         ],
-        "citation": "G. E. Harpur et al., \"mobstr3D: Open-Source Software for Analysing Cine DENSE\nCMR to Quantify Regional Heart Motion and Strain,\" JCMR 28:102336, 2026.\nhttps://doi.org/10.1016/j.jocmr.2025.102336"
+        "citation": "G. E. Harpur et al., \"mobstr3D: Open-Source Software for Analysing Cine DENSE\nCMR to Quantify Regional Heart Motion and Strain,\" JCMR 28:102336, 2026.\nhttps://doi.org/10.1016/j.jocmr.2025.102336",
+        "description": "Single-slice preprocessing from [mobstr3D](https://github.com/UOA-Heart-Mechanics-Research/mobstr3D) (Model-based Strains in 3D) for cine DENSE CMR with 3D displacement encoding, pinned to upstream commit f2c416e9593fb829824f92311d0ec331ba9101ca. Each slice (magnitude plus x/y/z encoded phase, all frames) is processed on its own, so it can run as soon as the slice is acquired: 1. nnU-Net modelESv2 segmentation of the magnitude frames (myocardium, blood pool) 2. endocardial and epicardial contours from the labels 3. automatic seed selection and spatiotemporal quality-guided phase unwrapping 4. x/y/z displacements in mm, using the DENSE encoding frequency, scale and RCswap/RCSflip Slice correction, the pseudo-cardiac transform, model fitting and strain analysis need the whole stack and are not part of this container."
     },
     "modsort": {
         "apps": {
@@ -7446,7 +7516,7 @@
             "programming",
             "visualization"
         ],
-        "description": "Neurodesktop provides a native LXDE desktop for cc Glass with on-demand JupyterLab, CVMFS-backed NeuroDesk tooling, and workflow utilities. Snakemake runs in `/opt/snakemake` to keep its dependencies separate from Conda and Jupyter. Use `snakemake` for workflows and `/opt/snakemake/bin/python` for its Python API. JupyterLab starts only when its desktop icon is clicked. The launcher shows startup progress and opens the forwarded port in the host browser once JupyterLab is ready. The command-line launcher is:"
+        "description": "Neurodesktop provides a native LXDE desktop for cc Glass with on-demand JupyterLab, CVMFS-backed NeuroDesk tooling, and workflow utilities. Snakemake runs in `/opt/snakemake` to keep its dependencies separate from Conda and Jupyter. Use `snakemake` for workflows and `/opt/snakemake/bin/python` for its Python API. JupyterLab starts only when its desktop icon is clicked. The launcher shows startup progress and opens the forwarded port in the host browser once JupyterLab is ready."
     },
     "neurodesktop-lite_arm64": {
         "show_in_menu": false,
@@ -7576,7 +7646,8 @@
         "categories": [
             "cryo EM"
         ],
-        "citation": "Liu, H.-F., Zhou, Y., Huang, Q., Piland, J., Jin, W., Mandel, J.,\nDu, X., Martin, J., Bartesaghi, A. nextPYP: a comprehensive and scalable\nplatform for characterizing protein variability in situ using single-particle\ncryo-electron tomography. Nat Methods 20, 1909-1919 (2023).\nhttps://doi.org/10.1038/s41592-023-02045-0"
+        "citation": "Liu, H.-F., Zhou, Y., Huang, Q., Piland, J., Jin, W., Mandel, J.,\nDu, X., Martin, J., Bartesaghi, A. nextPYP: a comprehensive and scalable\nplatform for characterizing protein variability in situ using single-particle\ncryo-electron tomography. Nat Methods 20, 1909-1919 (2023).\nhttps://doi.org/10.1038/s41592-023-02045-0",
+        "description": "nextPYP (Bartesaghi lab, Duke University) is a web application for single-particle cryo-EM and cryo-electron tomography: pre-processing, particle picking, sub-tomogram averaging, constrained refinement and classification, run as projects in a browser. https://nextpyp.app nextPYP runs as two Apptainer images. This container includes the web server image (`nextPYP.sif`) and the `nextpyp` launcher. The processing image (`pyp.sif`, about 43 GB) is too large to include, so `nextpyp install` downloads it once into a directory you choose. The web server then runs from that directory in a nested Apptainer container."
     },
     "nftsim": {
         "apps": {
@@ -7751,7 +7822,7 @@
                 "apptainer_args": []
             },
             "niimath 1.0.20261016": {
-                "version": "20261018",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7760,7 +7831,7 @@
             "data organisation"
         ],
         "citation": "Rorden C, Webster M, Drake C, Jenkinson M, Clayden JD, Li N, Hanayik T (2024) niimath and fslmaths: replication as a method to enhance popular neuroimaging tools. Aperture Neuro.4. doi:10.52294/001c.94384",
-        "description": "It is said that `imitation is the sincerest form of flattery`. This project emulates the popular [fslmaths](https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro3/index.html) tool. fslmaths is advertised as a `general image calculator` and is not only one of the foundational tools for FSL's brain imaging pipelines (such as [FEAT](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT)), but has also been widely adopted by many tools. This popularity suggests that it fulfills an important niche. While scientists are often encouraged to discover novel solutions, it sometimes seems that replication is undervalued. Here are some specific reasons for creating this tool:"
+        "description": "It is said that `imitation is the sincerest form of flattery`. This project emulates the popular [fslmaths](https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro3/index.html) tool. fslmaths is advertised as a `general image calculator` and is not only one of the foundational tools for FSL's brain imaging pipelines (such as [FEAT](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT)), but has also been widely adopted by many tools. This popularity suggests that it fulfills an important niche. While scientists are often encouraged to discover novel solutions, it sometimes seems that replication is undervalued."
     },
     "niimath_arm64": {
         "apps": {
@@ -7775,7 +7846,7 @@
                 "apptainer_args": []
             },
             "niimath_arm64 1.0.20261016": {
-                "version": "20261018",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7784,7 +7855,7 @@
             "data organisation"
         ],
         "citation": "Rorden C, Webster M, Drake C, Jenkinson M, Clayden JD, Li N, Hanayik T (2024) niimath and fslmaths: replication as a method to enhance popular neuroimaging tools. Aperture Neuro.4. doi:10.52294/001c.94384",
-        "description": "It is said that `imitation is the sincerest form of flattery`. This project emulates the popular [fslmaths](https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro3/index.html) tool. fslmaths is advertised as a `general image calculator` and is not only one of the foundational tools for FSL's brain imaging pipelines (such as [FEAT](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT)), but has also been widely adopted by many tools. This popularity suggests that it fulfills an important niche. While scientists are often encouraged to discover novel solutions, it sometimes seems that replication is undervalued. Here are some specific reasons for creating this tool:"
+        "description": "It is said that `imitation is the sincerest form of flattery`. This project emulates the popular [fslmaths](https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro3/index.html) tool. fslmaths is advertised as a `general image calculator` and is not only one of the foundational tools for FSL's brain imaging pipelines (such as [FEAT](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT)), but has also been widely adopted by many tools. This popularity suggests that it fulfills an important niche. While scientists are often encouraged to discover novel solutions, it sometimes seems that replication is undervalued."
     },
     "niistat": {
         "apps": {
@@ -7824,7 +7895,7 @@
             "workflows"
         ],
         "citation": "Gorgolewski K, Burns CD, Madison C, Clark D, Halchenko YO, Waskom ML, Ghosh SS. Nipype: a flexible, lightweight and extensible neuroimaging data processing framework in Python. Front Neuroinform. 2011;5:13. doi:10.3389/fninf.2011.00013\n\nEsteban O, Markiewicz CJ, Burns C, et al. nipy/nipype (Zenodo). 2026. doi:10.5281/zenodo.596855",
-        "description": "Python environment with VScode and singularity to run Nipype workflows Setup:"
+        "description": "Python environment with VScode and singularity to run Nipype workflows"
     },
     "nnunetv2": {
         "apps": {
@@ -7890,7 +7961,8 @@
             "image segmentation",
             "machine learning"
         ],
-        "citation": "Kaczmarzyk J, McClure P, Zulfikar W, et al. neuronets/nobrainer (Zenodo). 2023. doi:10.5281/zenodo.4995077"
+        "citation": "Kaczmarzyk J, McClure P, Zulfikar W, et al. neuronets/nobrainer (Zenodo). 2023. doi:10.5281/zenodo.4995077",
+        "description": "Nobrainer is a framework for 3D neural network training and prediction. This stable TensorFlow release runs on the CPU in a Python 3.11 environment. Run `nobrainer --help` and `nobrainer predict --help` for the command line, or import `nobrainer` from `/opt/nobrainer/bin/python`. Supply your own model with `nobrainer predict --model /path/to/model input.nii.gz output.nii.gz`. The stable version accepts Keras HDF5 and TensorFlow SavedModel models. Pretrained model weights are not bundled. Consult the [upstream trained-model catalogue](https://github.com/neuronets/trained-models) and check each model's license before use. [Stable documentation](https://github.com/neuronets/nobrainer/tree/1.2.1)"
     },
     "noddi": {
         "apps": {
@@ -8149,7 +8221,7 @@
             "quantitative imaging"
         ],
         "citation": "Goyal A, Belibi F, Sahani V, et al. OpenMSK: a modular open-source framework for comprehensive analysis of imaging biomarkers in knee osteoarthritis. Osteoarthr Cartil Open. 2026;8(4):100886. doi:10.1016/j.ocarto.2026.100886",
-        "description": "OpenMSK runs KneePipeline through Siemens OpenRecon for DESS knee MRI, returning bone, cartilage, and meniscus segmentation in the source geometry. Subregion segmentation, T2 maps, and metrics reports are returned when generated. Enable `computethickness` for optional mesh and thickness analysis. Models: `goyal_sagittal`, `goyal_coronal`, `goyal_axial`, and `nnunet_knee`. Tested with Siemens DESS WIP `wip_dess_CS_260902` on a MAGNETOM 3.0T X60 running Numaris/X VA61A-092T. Protocol: [PDF](https://github.com/NeuroDesk/neurocontainers/blob/main/recipes/openmsk/wip_dess_CS_260902.pdf) / [.pro](https://github.com/NeuroDesk/neurocontainers/blob/main/recipes/openmsk/wip_dess_CS_260902.pro). See the [OpenRecon guide](https://github.com/NeuroDesk/neurocontainers/blob/main/recipes/openmsk/OpenReconREADME.md) for setup, output labels, T2 assumptions, and compatibility details. Direct DICOM usage (T2 requires DESS timing and spoiler metadata expected by DOSMA):"
+        "description": "OpenMSK runs KneePipeline through Siemens OpenRecon for DESS knee MRI, returning bone, cartilage, and meniscus segmentation in the source geometry. Subregion segmentation, T2 maps, and metrics reports are returned when generated. Enable `computethickness` for optional mesh and thickness analysis. Models: `goyal_sagittal`, `goyal_coronal`, `goyal_axial`, and `nnunet_knee`. Tested with Siemens DESS WIP `wip_dess_CS_260902` on a MAGNETOM 3.0T X60 running Numaris/X VA61A-092T. Protocol: [PDF](https://github.com/NeuroDesk/neurocontainers/blob/main/recipes/openmsk/wip_dess_CS_260902.pdf) / [.pro](https://github.com/NeuroDesk/neurocontainers/blob/main/recipes/openmsk/wip_dess_CS_260902.pro). See the [OpenRecon guide](https://github.com/NeuroDesk/neurocontainers/blob/main/recipes/openmsk/OpenReconREADME.md) for setup, output labels, T2 assumptions, and compatibility details."
     },
     "openreconexample": {
         "apps": {
@@ -10128,7 +10200,8 @@
         "categories": [
             "cryo EM"
         ],
-        "citation": "Bouvette J, Huang Q, Riccio AA, Copeland WC, Bartesaghi A,\nBorgnia MJ. Automated systematic evaluation of cryo-EM specimens with\nSmartScope. eLife 11, e80047 (2022). https://doi.org/10.7554/eLife.80047"
+        "citation": "Bouvette J, Huang Q, Riccio AA, Copeland WC, Bartesaghi A,\nBorgnia MJ. Automated systematic evaluation of cryo-EM specimens with\nSmartScope. eLife 11, e80047 (2022). https://doi.org/10.7554/eLife.80047",
+        "description": "SmartScope (NIEHS and Duke University) screens cryo-EM grids automatically. It drives the microscope through SerialEM: it acquires an atlas, finds and ranks squares and holes, collects high-magnification images and reports CTF and ice-thickness estimates in a web interface. https://smartscope.org Upstream ships SmartScope as several docker-compose services. This container runs them all from one image: MariaDB, Redis, the SmartScope web application (gunicorn behind nginx) and its Celery worker. It also includes IMOD 5.1.13 (`alignframes`) and CTFFIND 5.0.2, which SmartScope uses to process high-magnification movies."
     },
     "sodiumgridding": {
         "apps": {
@@ -10141,7 +10214,7 @@
         "categories": [
             "image reconstruction"
         ],
-        "description": "This container runs a 3D sodium Kaiser-Bessel gridding reconstruction for OpenRecon. It includes variance-based coil compression, adaptive or sum-of-squares coil combination, and optional N4 bias correction. Build the recipe with:"
+        "description": "This container runs a 3D sodium Kaiser-Bessel gridding reconstruction for OpenRecon. It includes variance-based coil compression, adaptive or sum-of-squares coil combination, and optional N4 bias correction."
     },
     "sodiumgriddingptpi": {
         "apps": {
@@ -10154,7 +10227,7 @@
         "categories": [
             "image reconstruction"
         ],
-        "description": "This container runs a multi-echo palindromic TPI Kaiser-Bessel gridding reconstruction for OpenRecon. It includes variance-based coil compression, TE1/TE2 field-map estimation, low-rank phase correction, adaptive or sum-of-squares coil combination, optional N4 bias correction, and temporal SVD denoising of the final echo volumes. Build the recipe with:"
+        "description": "This container runs a multi-echo palindromic TPI Kaiser-Bessel gridding reconstruction for OpenRecon. It includes variance-based coil compression, TE1/TE2 field-map estimation, low-rank phase correction, adaptive or sum-of-squares coil combination, optional N4 bias correction, and temporal SVD denoising of the final echo volumes."
     },
     "sodiumnufft": {
         "apps": {
@@ -10167,7 +10240,7 @@
         "categories": [
             "image reconstruction"
         ],
-        "description": "This container runs a sodium NUFFT reconstruction for OpenRecon using `sigpy` and the python-ismrmrd-server. Build the recipe with:"
+        "description": "This container runs a sodium NUFFT reconstruction for OpenRecon using `sigpy` and the python-ismrmrd-server."
     },
     "soopct": {
         "apps": {
@@ -10513,7 +10586,8 @@
             "image reconstruction",
             "molecular imaging"
         ],
-        "citation": "Thielemans K, Tsoumpas C, Mustafovic S, et al. STIR: software for tomographic image reconstruction release 2. Phys Med Biol. 2012;57(4):867-883. doi:10.1088/0031-9155/57/4/867"
+        "citation": "Thielemans K, Tsoumpas C, Mustafovic S, et al. STIR: software for tomographic image reconstruction release 2. Phys Med Biol. 2012;57(4):867-883. doi:10.1088/0031-9155/57/4/867",
+        "description": "Software for Tomographic Image Reconstruction provides CPU PET and SPECT reconstruction, including `OSMAPOSL`, `FBP2D`, `FBP3DRP`, and `generate_image`. This build uses the stable STIR 6.5.0 source release. Python bindings, ITK, ROOT, CUDA, NiftyPET, and parallelproj support are disabled. Interfile support and STIR's CPU ray-tracing projectors are included. The release's Python bindings are incompatible with Debian's SWIG 4.1; this container provides the reconstruction command-line utilities."
     },
     "surfice": {
         "apps": {
@@ -10694,6 +10768,20 @@
         ],
         "citation": "Chalcroft, L., Pappas, I., Price, C. J., & Ashburner, J. (2025). Synthetic Data for Robust Stroke Segmentation. Machine Learning for Biomedical Imaging, 3, 317-346.",
         "description": "Implementation of \"Synthetic Data for Robust Stroke Segmentation\" (MELBA 2025). Uses synthetic data to improve stroke lesion segmentation across different imaging protocols and patient populations.\nFeatures:\n- Synthetic data generation pipeline using healthy brain MRI\n- Multi-tissue segmentation (lesions and healthy brain tissue)\n- Mixed precision training with configurable loss functions\n- Test-time augmentation (TTA) for improved inference accuracy\n- 6 pre-trained models available via Hugging Face Hub"
+    },
+    "t2-mapping": {
+        "apps": {
+            "t2-mapping 0.1.20261213": {
+                "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "quantitative imaging"
+        ],
+        "citation": "@article{Milford_2015, title={Mono-Exponential Fitting in T2-Relaxometry: Relevance of Offset and First Echo}, volume={10}, ISSN={1932-6203}, url={http://dx.doi.org/10.1371/journal.pone.0145255}, DOI={10.1371/journal.pone.0145255}, number={12}, journal={PLOS ONE}, publisher={Public Library of Science (PLoS)}, author={Milford, David and Rosbach, Nicolas and Bendszus, Martin and Heiland, Sabine}, editor={Fan, Xiaobing}, year={2015}, month=Dec, pages={e0145255} }",
+        "description": "Computes T2 maps from multi-echo spin-echo images. This is the command line of the Neurodesk web app, which also runs as a Siemens OpenRecon reconstruction. For research use only."
     },
     "template": {
         "apps": {
@@ -10921,7 +11009,7 @@
             "shape analysis",
             "structural imaging"
         ],
-        "description": "This container packages BrainNet TopoFit 0.2 for fast cortical surface reconstruction. It predicts bilateral white and pial surfaces plus spherical registration without running a full FreeSurfer `recon-all` workflow. Run it on a NIfTI MPRAGE:"
+        "description": "This container packages BrainNet TopoFit 0.2 for fast cortical surface reconstruction. It predicts bilateral white and pial surfaces plus spherical registration without running a full FreeSurfer `recon-all` workflow."
     },
     "totalsegmentator": {
         "apps": {
@@ -10941,6 +11029,21 @@
         ],
         "citation": "Wasserthal, J., Breit, H.-C., Meyer, M.T., Pradella, M., Hinck, D., Sauter, A.W., Heye, T., Boll, D., Cyriac, J., Yang, S., Bach, M., Segeroth, M., 2023. TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images. Radiology: Artificial Intelligence. https://doi.org/10.1148/ryai.230024",
         "description": "Tool for segmentation of most major anatomical structures in any CT or MR image. It was trained on a wide range of different CT and MR images (different scanners, institutions, protocols,...) and therefore works well on most images. A large part of the training dataset can be downloaded here: CT dataset (1228 subjects) and MR dataset (616 subjects). You can also try the tool online at totalsegmentator.com or as 3D Slicer extension."
+    },
+    "totalsegmentator-mr": {
+        "apps": {
+            "totalsegmentator-mr 0.2.20261219": {
+                "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "body",
+            "image segmentation"
+        ],
+        "citation": "D'Antonoli TA, Berger LK, Indrakanti AK, et al. TotalSegmentator MRI: Robust Sequence-Independent Segmentation of Multiple Anatomic Structures in MRI. Radiology. 2025;314(2):e241613.\nWasserthal J, Breit HC, Meyer MT, et al. TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images. Radiology: Artificial Intelligence. 2023;5(5):e230024.",
+        "description": "TotalSegmentator for MR images: segments 50 organs, vertebrae, bones, vessels and muscles on the CPU. This is the portable neurodesk/webapps command line, with all model weights included, so it needs no network and no GPU. The container is also a Siemens OpenRecon image-to-image application. For the original Python TotalSegmentator, with GPU support and all tasks, use the `totalsegmentator` container."
     },
     "totalsegmentator_arm64": {
         "apps": {
@@ -11227,7 +11330,8 @@
         "categories": [
             "image segmentation",
             "machine learning"
-        ]
+        ],
+        "description": "Vessel segmentation with the official TOF, T2star, HiPCT, OCT, and fibers models. The container pins upstream commit 1f02f40b6d25ec062d730812073152e5f23dfc8f and packages all models under /opt/VesSynth/models. Its date-based version identifies this container bundle because upstream has no software release version."
     },
     "vina": {
         "apps": {
@@ -11419,7 +11523,7 @@
             "machine learning"
         ],
         "citation": "Dereskewicz E, La Rosa F, dos Santos Silva J, et al. FLAMeS: a robust deep\nlearning model for automated multiple sclerosis lesion segmentation. medRxiv.\n2025. doi:10.1101/2025.05.19.25327707\nHoopes A, Mora JS, Dalca AV, Fischl B, Hoffmann M. SynthStrip: skull-stripping\nfor any brain image. NeuroImage 260 (2022): 119474.",
-        "description": "FLAMeS white matter lesion segmentation from one FLAIR image, as the Neurodesk White matter lesions web app runs it. SynthStrip finds the brain, then FLAMeS (nnU-Net, converted to ONNX) segments the lesions on CPU (`flames`) or optionally on an NVIDIA GPU via CUDA 11.8 (`flames-gpu`). It needs no network connection. Segment a FLAIR:"
+        "description": "FLAMeS white matter lesion segmentation from one FLAIR image, as the Neurodesk White matter lesions web app runs it. SynthStrip finds the brain, then FLAMeS (nnU-Net, converted to ONNX) segments the lesions on CPU (`flames`) or optionally on an NVIDIA GPU via CUDA 11.8 (`flames-gpu`). It needs no network connection."
     },
     "whiterabbit": {
         "apps": {
