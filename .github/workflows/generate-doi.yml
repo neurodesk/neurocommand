@@ -7,6 +7,10 @@ on:
         - cron: '0 0 * * 0' # Every Sunday at midnight
     workflow_dispatch:
 
+concurrency:
+    group: generate-doi
+    cancel-in-progress: false
+
 jobs:
     get-updated-apps:
         runs-on: ubuntu-22.04

@@ -9,6 +9,10 @@ on:
       - 'cvmfs/applist.json'
       - 'cvmfs/log.txt'
 
+concurrency:
+  group: dispatch-applist-update
+  cancel-in-progress: false
+
 jobs:
   dispatch_update:
     runs-on: ubuntu-22.04

@@ -20,6 +20,10 @@ on:
   # schedule:
   #   - cron: "0 17 * * *"
 
+concurrency:
+  group: build-neurocommand-image-${{ github.ref }}
+  cancel-in-progress: false
+
 env:
   DOCKERHUB_ORG: ${{ vars.DOCKERHUB_ORG }}
 
