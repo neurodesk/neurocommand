@@ -3311,6 +3311,21 @@
         "citation": "Liu C, Zhuo Z, Qu L, Jin Y, Hua T, Xu J, Tan G, Li Y, Duan Y, Wang T, Zhang Z,\nZhang Y, Chen R, Yu P, Zhang P, Shi Y, Zhang J, Tian D, Li R, Zhang X, Shi F,\nWang Y, Jiang J, Carass A, Liu Y, Ye C. (2024) DeepWMH: a deep learning tool\nfor accurate white matter hyperintensity segmentation without requiring manual\nannotations for training. Science Bulletin 69(7):872-875.\ndoi:10.1016/j.scib.2024.01.034",
         "description": "DeepWMH is an annotation-free white matter hyperintensity (WMH) segmentation\ntool. It segments WMH lesions from a single T2-FLAIR image without requiring\nmanually labelled training data, using multi-atlas registration and a\nnegative log-likelihood formulation to bootstrap an nnU-Net. The container\nbundles the authors' pre-trained model, ROBEX and ANTs."
     },
+    "deface": {
+        "apps": {
+            "deface 1.7.20261224": {
+                "version": "20261226",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "data organisation",
+            "structural imaging"
+        ],
+        "citation": "Rorden C et al. (2024). niimath and fslmaths: replication as a method to enhance popular\nneuroimaging tools. Aperture Neuro 4. https://doi.org/10.52294/001c.94384\nFani A et al. (2025). MindGrab for BrainChop: fast and accurate skull stripping for command\nline and browser. https://arxiv.org/abs/2506.11860\nFonov V et al. (2011). Unbiased average age-appropriate atlases for pediatric studies.\nNeuroImage 54:313-327. https://doi.org/10.1016/j.neuroimage.2010.07.033",
+        "description": "Removes the face from a head MRI scan, so that it can be shared with less risk of recognising the person. The default method registers the MNI template to the scan and sets the voxels under its face mask to the lowest value of the scan. Packaged from the Neurodesk web app's portable command-line release for standalone NeuroDesk CLI use and inline Siemens OpenRecon execution via `macros/openrecon_webapp`."
+    },
     "degibbs": {
         "apps": {
             "degibbs 0.5.20261219": {
@@ -9267,12 +9282,12 @@
     "pyfluxpro": {
         "apps": {
             "pyfluxpro 3.4.24": {
-                "version": "20261225",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             },
             "PyFluxPro-pyfluxpro 3.4.24": {
-                "version": "20261225",
+                "version": "20261226",
                 "exec": "pyfluxpro",
                 "apptainer_args": []
             }
@@ -9288,12 +9303,12 @@
     "pyfluxpro_arm64": {
         "apps": {
             "pyfluxpro_arm64 3.4.24": {
-                "version": "20261225",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             },
             "PyFluxPro-pyfluxpro_arm64 3.4.24": {
-                "version": "20261225",
+                "version": "20261226",
                 "exec": "pyfluxpro",
                 "apptainer_args": []
             }
