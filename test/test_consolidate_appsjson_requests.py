@@ -313,6 +313,7 @@ def test_merge_pull_request_confirms_merged_after_transport_error(monkeypatch):
         token="tok",
         pr_number=739,
         merge_method="squash",
+        expected_head_sha="a" * 40,
     )
 
     assert status == "merged"
@@ -347,6 +348,7 @@ def test_merge_pull_request_reports_transport_error_when_not_merged(
         token="tok",
         pr_number=739,
         merge_method="squash",
+        expected_head_sha="a" * 40,
     )
 
     assert status == "failed (Remote end closed connection without response)"

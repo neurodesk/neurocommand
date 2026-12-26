@@ -18,6 +18,8 @@ Rules implemented:
 - Before merging, run the unit tests against the consolidated branch and skip
   the merge when they fail. The bot PAT also triggers regular PR checks,
   which GitHub requires before allowing the REST merge.
+- Merge only the tested commit. Wait for its required checks, and end the run
+  with an error when the PR was not merged.
 - Close source PRs (apps.json plus synced icons only) once their changes are
   in main — either merged in this run or already contained in the base.
 """
@@ -62,6 +64,52 @@ GITHUB_REQUEST_RETRY_DELAY_SECONDS = 1.0
 GITHUB_REQUEST_MAX_RETRY_DELAY_SECONDS = 60.0
 RETRYABLE_HTTP_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 RETRYABLE_HTTP_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "PATCH", "DELETE"})
+# The required check needs about two minutes after the queue pushes its branch.
+# Stay well below the 20-minute timeout of the job.
+MERGE_MAX_WAIT_SECONDS = 480.0
+MERGE_RETRY_DELAY_SECONDS = 10.0
+FAILED_CHECK_RESULTS = frozenset(
+    {
+        "ACTION_REQUIRED",
+        "CANCELLED",
+        "ERROR",
+        "FAILURE",
+        "STALE",
+        "STARTUP_FAILURE",
+        "TIMED_OUT",
+    }
+)
+MERGE_BLOCKER_QUERY = """
+query($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) {
+    pullRequest(number: $number) {
+      headRefOid
+      commits(last: 1) {
+        nodes {
+          commit {
+            statusCheckRollup {
+              contexts(first: 100) {
+                nodes {
+                  ... on CheckRun {
+                    name
+                    result: conclusion
+                    isRequired(pullRequestNumber: $number)
+                  }
+                  ... on StatusContext {
+                    name: context
+                    state
+                    isRequired(pullRequestNumber: $number)
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+"""
 TRANSIENT_REQUEST_ERRORS = (URLError, HTTPException, TimeoutError, ConnectionError)
 
 
@@ -874,31 +922,76 @@ def close_consolidated_source_prs(
         )
 
 
+def find_merge_blocker(
+    api_url: str, repo: str, token: str, pr_number: int, expected_head_sha: str
+) -> Optional[str]:
+    """Return why waiting cannot help this merge, or None to keep trying."""
+    owner, name = repo.split("/", 1)
+    try:
+        response = github_request(
+            "POST",
+            api_url,
+            "/graphql",
+            token,
+            payload={
+                "query": MERGE_BLOCKER_QUERY,
+                "variables": {"owner": owner, "name": name, "number": pr_number},
+            },
+        )
+        pull = response["data"]["repository"]["pullRequest"]
+        head_sha = pull["headRefOid"]
+        rollup = pull["commits"]["nodes"][0]["commit"]["statusCheckRollup"] or {}
+        checks = (rollup.get("contexts") or {}).get("nodes") or []
+        failed = sorted(
+            check["name"]
+            for check in checks
+            if check["isRequired"]
+            and (check.get("result") or check.get("state")) in FAILED_CHECK_RESULTS
+        )
+    except (
+        HTTPError,
+        *TRANSIENT_REQUEST_ERRORS,
+        KeyError,
+        IndexError,
+        TypeError,
+        ValueError,
+    ) as exc:
+        print(f"WARNING: Cannot read the required checks: {exc!r}", file=sys.stderr)
+        return None
+    if head_sha != expected_head_sha:
+        return f"head changed from {expected_head_sha} to {head_sha}"
+    if failed:
+        return f"required check failed: {', '.join(failed)}"
+    return None
+
+
 def merge_pull_request(
     api_url: str,
     repo: str,
     token: str,
     pr_number: int,
     merge_method: str,
-    attempts: int = 5,
-    retry_delay_seconds: float = 10.0,
+    expected_head_sha: str,
+    max_wait_seconds: float = MERGE_MAX_WAIT_SECONDS,
+    retry_delay_seconds: float = MERGE_RETRY_DELAY_SECONDS,
 ) -> str:
-    """Squash/merge a PR via REST, retrying while GitHub computes mergeability.
+    """Merge the tested commit of a PR via REST, waiting for its required checks.
 
-    The consolidated branch is force-pushed moments before this call, so the
-    first attempts can fail with 405 (mergeability not yet computed) or 409
-    (head moved). Anything still failing after the retries is reported as a
-    status string rather than raised, so consolidation output is preserved.
+    The consolidated branch is force-pushed moments before this call, so GitHub
+    answers 405 while a required check runs or mergeability is not computed yet.
+    Retry until ``max_wait_seconds``, but stop at once when a required check
+    failed or the head is no longer ``expected_head_sha``. Failures are reported
+    as a status string rather than raised, so consolidation output is preserved.
     """
-    last_error = "unknown error"
-    for attempt in range(1, attempts + 1):
+    deadline = time.monotonic() + max_wait_seconds
+    while True:
         try:
             result = github_request(
                 "PUT",
                 api_url,
                 f"/repos/{repo}/pulls/{pr_number}/merge",
                 token,
-                payload={"merge_method": merge_method},
+                payload={"merge_method": merge_method, "sha": expected_head_sha},
             )
             if not result.get("merged"):
                 return f"failed ({result.get('message', 'merge was declined')})"
@@ -910,8 +1003,17 @@ def merge_pull_request(
             except Exception:  # noqa: BLE001 - diagnostics only
                 pass
             last_error = f"HTTP {exc.code} {detail}".strip()
-            if exc.code not in (405, 409) or attempt == attempts:
+            if exc.code not in (405, 409):
                 break
+            blocker = find_merge_blocker(
+                api_url, repo, token, pr_number, expected_head_sha
+            )
+            if blocker is not None:
+                return f"failed ({blocker})"
+            if time.monotonic() + retry_delay_seconds > deadline:
+                last_error = f"gave up after {max_wait_seconds:.0f}s: {last_error}"
+                break
+            print(f"Waiting to merge PR #{pr_number}: {last_error}", flush=True)
             time.sleep(retry_delay_seconds)
         except TRANSIENT_REQUEST_ERRORS as exc:
             last_error = str(exc) or exc.__class__.__name__
@@ -1202,6 +1304,7 @@ def main() -> int:
                 f"+refs/heads/{args.consolidated_branch}:{consolidated_ref}",
             ]
         )
+        consolidated_sha = run_git(["rev-parse", consolidated_ref]).stdout.strip()
         unit_test_failure = run_unit_tests_on_ref(consolidated_ref)
 
     if unit_test_failure is not None:
@@ -1228,12 +1331,8 @@ def main() -> int:
             token=merge_token,
             pr_number=consolidated_pr_number,
             merge_method=args.merge_method,
+            expected_head_sha=consolidated_sha,
         )
-        if merge_status != "merged":
-            print(
-                f"WARNING: Failed to merge consolidated PR #{consolidated_pr_number}: {merge_status}",
-                file=sys.stderr,
-            )
 
     # Only close source PRs once their changes have actually landed on main:
     # either the consolidated PR merged in this run, or the queue output
@@ -1266,7 +1365,14 @@ def main() -> int:
     if args.merge_consolidated:
         print(f"- Consolidated PR merge: {merge_status or 'n/a'}")
 
-    return 1 if unit_test_failure is not None else 0
+    if merge_status not in (None, "merged"):
+        message = " ".join(
+            f"PR #{consolidated_pr_number} was not merged: {merge_status}".split()
+        )
+        # A workflow command ends at the line end and decodes "%" sequences.
+        print(f"::error::{message.replace('%', '%25')}")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
