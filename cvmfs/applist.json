@@ -319,6 +319,19 @@
             ]
         },
         {
+            "application": "ants-denoise_0.5.20261225_20261225",
+            "categories": [
+                "image reconstruction",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "ants-webapp_0.7.20261219_20261225",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
             "application": "ants_arm64_2.6.5_20261012",
             "categories": [
                 "image registration",
@@ -339,9 +352,23 @@
             ]
         },
         {
+            "application": "aria-report_0.2.20261219_20261225",
+            "categories": [
+                "image segmentation",
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "ashs_2.0.0_20210105",
             "categories": [
                 "image segmentation"
+            ]
+        },
+        {
+            "application": "asl-perfusion_0.1.20261213_20261225",
+            "categories": [
+                "arterial spin labelling",
+                "quantitative imaging"
             ]
         },
         {
@@ -477,6 +504,12 @@
             "categories": [
                 "image reconstruction",
                 "phase processing",
+                "quantitative imaging"
+            ]
+        },
+        {
+            "application": "b1-b0-mapping_0.2.20261225_20261225",
+            "categories": [
                 "quantitative imaging"
             ]
         },
@@ -862,7 +895,7 @@
             ]
         },
         {
-            "application": "biodiverse_6.0.0_20261224",
+            "application": "biodiverse_6.0.0_20261225",
             "categories": [
                 "geospatial",
                 "statistics",
@@ -870,7 +903,7 @@
             ]
         },
         {
-            "application": "biodiverse_arm64_6.0.0_20261224",
+            "application": "biodiverse_arm64_6.0.0_20261225",
             "categories": [
                 "geospatial",
                 "statistics",
@@ -891,6 +924,13 @@
                 "data organisation",
                 "digital pathology",
                 "optical imaging"
+            ]
+        },
+        {
+            "application": "bison_0.3.20261219_20261225",
+            "categories": [
+                "image segmentation",
+                "structural imaging"
             ]
         },
         {
@@ -969,6 +1009,15 @@
             ]
         },
         {
+            "application": "brainchomp_0.3.20261219_20261225",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "preclinical imaging",
+                "rodent imaging"
+            ]
+        },
+        {
             "application": "brainchop_0.2.20261219_20261224",
             "categories": [
                 "image reconstruction",
@@ -1032,7 +1081,7 @@
             ]
         },
         {
-            "application": "brainlesion_1.1.0_20261016",
+            "application": "brainlesion_1.1.0_20261225",
             "categories": [
                 "data organisation",
                 "image segmentation",
@@ -1129,6 +1178,16 @@
             ]
         },
         {
+            "application": "brainvisa_6.0.41_20261224",
+            "categories": [
+                "image registration",
+                "image segmentation",
+                "structural imaging",
+                "visualization",
+                "workflows"
+            ]
+        },
+        {
             "application": "brats_0.1.11_20260914",
             "categories": [
                 "image segmentation",
@@ -1190,6 +1249,13 @@
             ]
         },
         {
+            "application": "brkraw_0.6.2_20261225",
+            "categories": [
+                "data organisation",
+                "preclinical imaging"
+            ]
+        },
+        {
             "application": "brkraw_arm64_0.5.7_20261012",
             "categories": [
                 "data organisation",
@@ -1204,6 +1270,35 @@
             ]
         },
         {
+            "application": "brkraw_arm64_0.6.2_20261225",
+            "categories": [
+                "data organisation",
+                "preclinical imaging"
+            ]
+        },
+        {
+            "application": "browserqc_1.8.20261225_20261225",
+            "categories": [
+                "image segmentation",
+                "quality control"
+            ]
+        },
+        {
+            "application": "calmar_0.13.20261219_20261225",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "carotid-flow_0.5.20261225_20261225",
+            "categories": [
+                "image segmentation",
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "carrottransform_0.9.0_20261222",
             "categories": [
                 "data organisation",
@@ -1215,6 +1310,13 @@
             "categories": [
                 "data organisation",
                 "workflows"
+            ]
+        },
+        {
+            "application": "cartilage-t1rho_0.2.20261225_20261225",
+            "categories": [
+                "body",
+                "quantitative imaging"
             ]
         },
         {
@@ -1347,6 +1449,13 @@
                 "image segmentation",
                 "visualization",
                 "workflows"
+            ]
+        },
+        {
+            "application": "cest-mri_0.2.20261225_20261225",
+            "categories": [
+                "molecular imaging",
+                "quantitative imaging"
             ]
         },
         {
@@ -1497,7 +1606,7 @@
             ]
         },
         {
-            "application": "cloudcompare_2.14.0_20261224",
+            "application": "cloudcompare_2.14.0_20261225",
             "categories": [
                 "body",
                 "image registration",
@@ -1515,7 +1624,7 @@
             ]
         },
         {
-            "application": "cloudcompare_arm64_2.14.0_20261224",
+            "application": "cloudcompare_arm64_2.14.0_20261225",
             "categories": [
                 "body",
                 "image registration",
@@ -1890,6 +1999,12 @@
             ]
         },
         {
+            "application": "dce-mri_0.2.20261225_20261225",
+            "categories": [
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "dcm2bids_3.2.0_20260527",
             "categories": [
                 "data organisation"
@@ -2087,6 +2202,13 @@
             ]
         },
         {
+            "application": "deface_1.7.20261224_20261226",
+            "categories": [
+                "data organisation",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "degibbs_0.5.20261219_20261224",
             "categories": [
                 "diffusion imaging",
@@ -2269,6 +2391,20 @@
             ]
         },
         {
+            "application": "dixon-fat_0.2.20261225_20261225",
+            "categories": [
+                "body",
+                "quantitative imaging"
+            ]
+        },
+        {
+            "application": "dsc-mri_0.2.20261225_20261225",
+            "categories": [
+                "functional imaging",
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "dsistudio_2020.10_20210109",
             "categories": [
                 "diffusion imaging",
@@ -2294,6 +2430,28 @@
             "categories": [
                 "diffusion imaging",
                 "preclinical imaging"
+            ]
+        },
+        {
+            "application": "dwi2trx_0.11.20261220_20261225",
+            "categories": [
+                "diffusion imaging",
+                "quantitative imaging"
+            ]
+        },
+        {
+            "application": "dwicorrect_0.3.20261222_20261225",
+            "categories": [
+                "diffusion imaging",
+                "image reconstruction",
+                "image registration"
+            ]
+        },
+        {
+            "application": "dwidenoise_0.5.20261219_20261225",
+            "categories": [
+                "diffusion imaging",
+                "image reconstruction"
             ]
         },
         {
@@ -2331,6 +2489,12 @@
             ]
         },
         {
+            "application": "edgereg_0.6.20261219_20261225",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
             "application": "eeglab_2020.0_20211026",
             "categories": [
                 "electrophysiology"
@@ -2356,6 +2520,12 @@
         },
         {
             "application": "elastix_5.3.1_20261121",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
+            "application": "elastix-webapp_0.6.20261219_20261225",
             "categories": [
                 "image registration"
             ]
@@ -3080,6 +3250,12 @@
             ]
         },
         {
+            "application": "greedy_0.10.20261124_20261225",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
             "application": "groundworkers_0.19.1_20261222",
             "categories": [
                 "data organisation",
@@ -3176,6 +3352,14 @@
             ]
         },
         {
+            "application": "hippunfold_0.2.20261219_20261225",
+            "categories": [
+                "hippocampus",
+                "image segmentation",
+                "shape analysis"
+            ]
+        },
+        {
             "application": "histo2mri_0.1.0_20261201",
             "categories": [
                 "bids apps",
@@ -3221,6 +3405,13 @@
                 "digital pathology",
                 "optical imaging",
                 "quality control"
+            ]
+        },
+        {
+            "application": "hmc_0.7.20261219_20261225",
+            "categories": [
+                "diffusion imaging",
+                "image registration"
             ]
         },
         {
@@ -3399,6 +3590,14 @@
             "application": "itksnap_4.6.0_20261202",
             "categories": [
                 "visualization"
+            ]
+        },
+        {
+            "application": "ivim-dki_0.2.20261225_20261225",
+            "categories": [
+                "body",
+                "diffusion imaging",
+                "quantitative imaging"
             ]
         },
         {
@@ -3631,6 +3830,15 @@
             ]
         },
         {
+            "application": "lazyslide_0.14.1_20261225",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning",
+                "optical imaging"
+            ]
+        },
+        {
             "application": "lazyslide_arm64_0.13.0_20261125",
             "categories": [
                 "digital pathology",
@@ -3641,6 +3849,15 @@
         },
         {
             "application": "lazyslide_arm64_0.14.0_20261206",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning",
+                "optical imaging"
+            ]
+        },
+        {
+            "application": "lazyslide_arm64_0.14.1_20261225",
             "categories": [
                 "digital pathology",
                 "image segmentation",
@@ -3707,6 +3924,12 @@
             ]
         },
         {
+            "application": "libreoffice_26.8.4.1_20261223",
+            "categories": [
+                "data organisation"
+            ]
+        },
+        {
             "application": "libreoffice_arm64_26.8.2.2_20261031",
             "categories": [
                 "data organisation"
@@ -3716,6 +3939,19 @@
             "application": "libreoffice_arm64_26.8.3.1_20261113",
             "categories": [
                 "data organisation"
+            ]
+        },
+        {
+            "application": "libreoffice_arm64_26.8.4.1_20261223",
+            "categories": [
+                "data organisation"
+            ]
+        },
+        {
+            "application": "limbstack_0.2.20261223_20261225",
+            "categories": [
+                "body",
+                "image reconstruction"
             ]
         },
         {
@@ -3762,6 +3998,14 @@
         {
             "application": "lqt_arm64_0.1.0_20261013",
             "categories": [
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "lst-ai_0.3.20261219_20261225",
+            "categories": [
+                "image segmentation",
+                "machine learning",
                 "structural imaging"
             ]
         },
@@ -4456,7 +4700,7 @@
             ]
         },
         {
-            "application": "mrtrix3src_latest_20261219",
+            "application": "mrtrix3src_latest_20261225",
             "categories": [
                 "diffusion imaging"
             ]
@@ -4480,6 +4724,12 @@
             ]
         },
         {
+            "application": "mt-mri_0.2.20261225_20261225",
+            "categories": [
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "musclemap_1.2.8_20260402",
             "categories": [
                 "body"
@@ -4495,6 +4745,13 @@
             "application": "musclemap_1.4.0_20261222",
             "categories": [
                 "body"
+            ]
+        },
+        {
+            "application": "myelin-water_0.2.20261225_20261225",
+            "categories": [
+                "quantitative imaging",
+                "structural imaging"
             ]
         },
         {
@@ -4622,6 +4879,12 @@
         },
         {
             "application": "neurovue_0.2.17_20261221",
+            "categories": [
+                "visualization"
+            ]
+        },
+        {
+            "application": "neurovue_0.2.19_20261225",
             "categories": [
                 "visualization"
             ]
@@ -4806,7 +5069,7 @@
             ]
         },
         {
-            "application": "niimath_1.0.20261016_20261018",
+            "application": "niimath_1.0.20261016_20261225",
             "categories": [
                 "data organisation"
             ]
@@ -4824,7 +5087,7 @@
             ]
         },
         {
-            "application": "niimath_arm64_1.0.20261016_20261018",
+            "application": "niimath_arm64_1.0.20261016_20261225",
             "categories": [
                 "data organisation"
             ]
@@ -4872,6 +5135,15 @@
             ]
         },
         {
+            "application": "nnunetv2_2.9.2_20261224",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning",
+                "optical imaging"
+            ]
+        },
+        {
             "application": "nnunetv2_arm64_2.8.1_20261125",
             "categories": [
                 "digital pathology",
@@ -4882,6 +5154,15 @@
         },
         {
             "application": "nnunetv2_arm64_2.9.0_20261220",
+            "categories": [
+                "digital pathology",
+                "image segmentation",
+                "machine learning",
+                "optical imaging"
+            ]
+        },
+        {
+            "application": "nnunetv2_arm64_2.9.2_20261224",
             "categories": [
                 "digital pathology",
                 "image segmentation",
@@ -4906,6 +5187,13 @@
             "application": "noddi_1.0.0_20261115",
             "categories": [
                 "diffusion imaging"
+            ]
+        },
+        {
+            "application": "noddi-webapp_0.10.20261220_20261225",
+            "categories": [
+                "diffusion imaging",
+                "quantitative imaging"
             ]
         },
         {
@@ -5134,6 +5422,12 @@
             ]
         },
         {
+            "application": "pc-flow_0.2.20261225_20261225",
+            "categories": [
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "pcntoolkit_0.35_20250628",
             "categories": [
                 "statistics"
@@ -5279,7 +5573,7 @@
             ]
         },
         {
-            "application": "postgresanalytics_18.7.0_20261212",
+            "application": "postgresanalytics_18.7.0_20261225",
             "categories": [
                 "data organisation",
                 "programming",
@@ -5287,7 +5581,7 @@
             ]
         },
         {
-            "application": "postgresanalytics_arm64_18.7.0_20261212",
+            "application": "postgresanalytics_arm64_18.7.0_20261225",
             "categories": [
                 "data organisation",
                 "programming",
@@ -5336,7 +5630,7 @@
             ]
         },
         {
-            "application": "protoqc_0.2.0_20261221",
+            "application": "protoqc_0.2.0_20261224",
             "categories": [
                 "quality control"
             ]
@@ -5348,7 +5642,7 @@
             ]
         },
         {
-            "application": "protoqc_arm64_0.2.0_20261221",
+            "application": "protoqc_arm64_0.2.0_20261224",
             "categories": [
                 "quality control"
             ]
@@ -5392,7 +5686,7 @@
             ]
         },
         {
-            "application": "pyfluxpro_3.4.24_20261225",
+            "application": "pyfluxpro_3.4.24_20261226",
             "categories": [
                 "climate data",
                 "quality control",
@@ -5400,7 +5694,7 @@
             ]
         },
         {
-            "application": "pyfluxpro_arm64_3.4.24_20261225",
+            "application": "pyfluxpro_arm64_3.4.24_20261226",
             "categories": [
                 "climate data",
                 "quality control",
@@ -5504,6 +5798,12 @@
             ]
         },
         {
+            "application": "qsiprep_26.3.0_20261225",
+            "categories": [
+                "diffusion imaging"
+            ]
+        },
+        {
             "application": "qsirecon_1.1.0_20250423",
             "categories": [
                 "diffusion imaging"
@@ -5511,6 +5811,12 @@
         },
         {
             "application": "qsirecon_26.0.1_20261006",
+            "categories": [
+                "diffusion imaging"
+            ]
+        },
+        {
+            "application": "qsirecon_26.1.0_20261223",
             "categories": [
                 "diffusion imaging"
             ]
@@ -5995,6 +6301,13 @@
             ]
         },
         {
+            "application": "r2star-iron_0.2.20261225_20261225",
+            "categories": [
+                "body",
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "rabies_0.3.5_20220111",
             "categories": [
                 "preclinical imaging",
@@ -6313,6 +6626,14 @@
             "categories": [
                 "cryo EM",
                 "workflows"
+            ]
+        },
+        {
+            "application": "sdc_0.9.20261225_20261226",
+            "categories": [
+                "diffusion imaging",
+                "functional imaging",
+                "image registration"
             ]
         },
         {
@@ -6725,6 +7046,13 @@
             ]
         },
         {
+            "application": "syncro-webapp_1.0.20261222_20261225",
+            "categories": [
+                "image registration",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "syncro_arm64_0.2.0_20261014",
             "categories": [
                 "structural imaging"
@@ -6769,6 +7097,13 @@
             ]
         },
         {
+            "application": "synthsr_0.7.20261219_20261225",
+            "categories": [
+                "image reconstruction",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "synthstrip_7.4.1_20260514",
             "categories": [
                 "image segmentation",
@@ -6807,6 +7142,18 @@
             "application": "synthstroke_0.0.0_20261214",
             "categories": [
                 "image segmentation"
+            ]
+        },
+        {
+            "application": "t1-mapping_0.2.20261225_20261225",
+            "categories": [
+                "quantitative imaging"
+            ]
+        },
+        {
+            "application": "t2-mapping_0.1.20261213_20261225",
+            "categories": [
+                "quantitative imaging"
             ]
         },
         {
@@ -6999,6 +7346,13 @@
             ]
         },
         {
+            "application": "totalsegmentator-mr_0.2.20261219_20261225",
+            "categories": [
+                "body",
+                "image segmentation"
+            ]
+        },
+        {
             "application": "totalsegmentator_arm64_2.18.0_20261012",
             "categories": [
                 "image segmentation"
@@ -7042,6 +7396,13 @@
             "application": "tractseg_arm64_2.10.0_20261016",
             "categories": [
                 "diffusion imaging"
+            ]
+        },
+        {
+            "application": "tumour-report_0.2.20261220_20261225",
+            "categories": [
+                "image segmentation",
+                "quantitative imaging"
             ]
         },
         {
