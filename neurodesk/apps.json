@@ -525,8 +525,7 @@
         },
         "categories": [
             "image reconstruction"
-        ],
-        "description": "OpenRecon Bloch-Siegert B1 mapping from reconstructed magnitude and phase image messages. The runtime implements the workflow from `Read_7T_all_rev_openRecon.m`: detects 1Tx versus 8Tx from the frame count, uses the revised four-echo calculation, dedicated transmit-phase frames, and pre/post reference frames, builds an optional QC magnitude mask, converts phase counts to radians, corrects the scanner DICOM BSp polarity, computes BSp, measured B1, phase, and B0, then sends selected maps as explicit MRD volume images."
+        ]
     },
     "arfirecon": {
         "apps": {
@@ -790,9 +789,7 @@
         },
         "categories": [
             "bids apps"
-        ],
-        "citation": "Cusack R, Vicente-Grabovetsky A, Mitchell DJ, Wild CJ, Auer T, Linke AC, Peelle JE (2015) Automatic analysis (aa): Efficient neuroimaging workflows and parallel processing using Matlab and XML. Frontiers in Neuroinformatics 8:90.",
-        "description": "BIDS App containing an instance of Automatic Analysis. Automatic Analysis software was originally developed by Dr Rhodri Cusack for supporting research at the MRC Cognition and Brain Science Unit. It is made available to the academic community in the hope that it may prove useful. Definitions: aa means the Automatic Analysis software package and any associated documentation whether electronic or printed. aa is a pipeline system for neuroimaging written primarily in Matlab. It robustly supports recent versions of SPM, as well as selected functions from other software packages. The goal is to facilitate automatic, flexible, and replicable neuroimaging analyses through a comprehensive pipeline system."
+        ]
     },
     "bidsappbaracus": {
         "apps": {
@@ -822,9 +819,7 @@
         },
         "categories": [
             "bids apps"
-        ],
-        "citation": "Shattuck DW, Leahy RM. BrainSuite: an automated cortical surface identification tool. Med Image Anal. 2002;6(2):129-142. doi:10.1016/S1361-8415(02)00054-3",
-        "description": "The BrainSuite BIDS App provides a portable, streamlined method for applying BrainSuite workflows to process and analyze anatomical, diffusion, and functional MRI data. This release of BrainSuite BIDS-App is based on version 21a of BrainSuite. The BrainSuite BIDS-App implements three major BrainSuite pipelines for subject-level analysis, as well as corresponding group-level analysis functionality."
+        ]
     },
     "bidsapphcppipelines": {
         "apps": {
@@ -4057,11 +4052,8 @@
             }
         },
         "categories": [
-            "image segmentation",
-            "machine learning"
-        ],
-        "citation": "Estrada S, Lu R, Conjeti S, et al. FatSegNet: A fully automated deep learning pipeline for adipose tissue segmentation on abdominal dixon MRI. Magnetic Resonance in Medicine. 2020;83(4):1471-1483. doi:10.1002/mrm.28022",
-        "description": "This contains the tool designed for the Rhineland Study for segmenting visceral and subcuteneous adipose tissue on fat images from a two-point Dixon sequence. If you use this tool please cite: Estrada, Santiago, et al. \"FatSegNet: A fully automated deep learning pipeline for adipose tissue segmentation on abdominal dixon MRI.\" Magnetic resonance in medicine 83.4 (2020): 1471-1483. https:// doi.org/10.1002/mrm.28022"
+            "body"
+        ]
     },
     "fetalsegmentation": {
         "apps": {
@@ -6401,9 +6393,7 @@
         },
         "categories": [
             "structural imaging"
-        ],
-        "citation": "Please cite the original authors of the LQT package when using this container. Repository: https://github.com/jdwor/LQT",
-        "description": "R implementation of the Lesion Quantification Toolkit (LQT) for quantifying grey matter damage, white matter tract and parcel disconnection, and structural network topology changes from MNI-registered focal brain lesion maps."
+        ]
     },
     "lqt_arm64": {
         "apps": {
@@ -6415,9 +6405,7 @@
         },
         "categories": [
             "structural imaging"
-        ],
-        "citation": "Please cite the original authors of the LQT package when using this container. Repository: https://github.com/jdwor/LQT",
-        "description": "R implementation of the Lesion Quantification Toolkit (LQT) for quantifying grey matter damage, white matter tract and parcel disconnection, and structural network topology changes from MNI-registered focal brain lesion maps."
+        ]
     },
     "lst-ai": {
         "apps": {
@@ -8877,7 +8865,7 @@
                 "apptainer_args": []
             },
             "pcntoolkit 1.4.1": {
-                "version": "20261220",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8901,7 +8889,7 @@
                 "apptainer_args": []
             },
             "pcntoolkit_arm64 1.4.1": {
-                "version": "20261220",
+                "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -10116,9 +10104,7 @@
         },
         "categories": [
             "phase processing"
-        ],
-        "citation": "ROMEO: Dymerska, B., Eckstein, K., Bachrata, B., Siow, B., Trattnig, S., Shmueli, K., Robinson, S.D., 2020. Phase Unwrapping with a Rapid Opensource Minimum Spanning TreE AlgOrithm (ROMEO). Magnetic Resonance in Medicine. https://doi.org/10.1002/mrm.28563\n\nMCPC-3D-S Coil Combination: Eckstein, K., Dymerska, B., Bachrata, B., Bogner, W., Poljanc, K., Trattnig, S., Robinson, S.D., 2018. Computationally Efficient Combination of Multi-channel Phase Data From Multi-echo Acquisitions (ASPIRE). Magnetic Resonance in Medicine 79, 2996\\u20133006. https://doi.org/10.1002/mrm.26963",
-        "description": "Unwrapping of 3D and 4D datasets. Coil combination of 5D datasets."
+        ]
     },
     "romeo_arm64": {
         "apps": {
@@ -10145,9 +10131,7 @@
         },
         "categories": [
             "phase processing"
-        ],
-        "citation": "ROMEO: Dymerska, B., Eckstein, K., Bachrata, B., Siow, B., Trattnig, S., Shmueli, K., Robinson, S.D., 2020. Phase Unwrapping with a Rapid Opensource Minimum Spanning TreE AlgOrithm (ROMEO). Magnetic Resonance in Medicine. https://doi.org/10.1002/mrm.28563\n\nMCPC-3D-S Coil Combination: Eckstein, K., Dymerska, B., Bachrata, B., Bogner, W., Poljanc, K., Trattnig, S., Robinson, S.D., 2018. Computationally Efficient Combination of Multi-channel Phase Data From Multi-echo Acquisitions (ASPIRE). Magnetic Resonance in Medicine 79, 2996\\u20133006. https://doi.org/10.1002/mrm.26963",
-        "description": "Unwrapping of 3D and 4D datasets. Coil combination of 5D datasets."
+        ]
     },
     "root": {
         "apps": {
