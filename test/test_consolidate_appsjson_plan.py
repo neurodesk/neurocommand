@@ -202,7 +202,9 @@ def test_main_keeps_merge_gate_and_notifications(
     monkeypatch.setattr(
         queue,
         "run_git",
-        lambda a, **kw: subprocess.CompletedProcess(a, 0, "base\n", ""),
+        lambda a, **kw: subprocess.CompletedProcess(
+            a, 0, f"sha of {a[1]}\n" if a[0] == "rev-parse" else "base\n", ""
+        ),
     )
     monkeypatch.setattr(
         queue,
@@ -274,7 +276,11 @@ def test_main_keeps_merge_gate_and_notifications(
             event[0] == "merge" for event in events if isinstance(event, tuple)
         )
     else:
-        assert events[5] == ("merge", "merge-token", "base")
+        assert events[5] == (
+            "merge",
+            "merge-token",
+            "sha of refs/remotes/origin/bot/consolidated",
+        )
     errors = [
         line
         for line in capsys.readouterr().out.splitlines()

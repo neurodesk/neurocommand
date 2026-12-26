@@ -176,6 +176,19 @@ def test_merge_stops_at_once_when_waiting_cannot_help(monkeypatch, state, reason
     assert len(github.merges) == 1
 
 
+def test_merge_stops_at_once_when_github_reports_another_head(monkeypatch):
+    # The check query must not matter: here it still names the tested head.
+    github = _GitHub(
+        monkeypatch,
+        [_http_error(409, b'{"message": "Head branch was modified"}')],
+        [_state(_check(None))],
+    )
+
+    assert github.merge().startswith(f"failed (head is not {HEAD}: HTTP 409")
+    assert github.now == 0
+    assert len(github.merges) == 1
+
+
 @pytest.mark.parametrize(
     "state",
     [

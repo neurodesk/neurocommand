@@ -979,7 +979,7 @@ def merge_pull_request(
 
     The consolidated branch is force-pushed moments before this call, so GitHub
     answers 405 while a required check runs or mergeability is not computed yet.
-    Retry until ``max_wait_seconds``, but stop at once when a required check
+    Start no retry after ``max_wait_seconds``, and stop at once when a required check
     failed or the head is no longer ``expected_head_sha``. Failures are reported
     as a status string rather than raised, so consolidation output is preserved.
     """
@@ -1003,7 +1003,10 @@ def merge_pull_request(
             except Exception:  # noqa: BLE001 - diagnostics only
                 pass
             last_error = f"HTTP {exc.code} {detail}".strip()
-            if exc.code not in (405, 409):
+            if exc.code == 409:
+                # GitHub compared the head with the ``sha`` of this request.
+                last_error = f"head is not {expected_head_sha}: {last_error}"
+            if exc.code != 405:
                 break
             blocker = find_merge_blocker(
                 api_url, repo, token, pr_number, expected_head_sha
