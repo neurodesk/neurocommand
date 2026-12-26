@@ -3314,7 +3314,7 @@
     "deface": {
         "apps": {
             "deface 1.7.20261224": {
-                "version": "20261226",
+                "version": "20261227",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -10383,7 +10383,7 @@
     "sdc": {
         "apps": {
             "sdc 0.9.20261225": {
-                "version": "20261226",
+                "version": "20261227",
                 "exec": "",
                 "apptainer_args": []
             }
