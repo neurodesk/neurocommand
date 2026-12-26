@@ -157,12 +157,12 @@ def test_missing_and_null_tools_keep_existing_changed_tools_semantics():
     "test_failure,merge_result,should_close,exit_code",
     [
         ("failing output", "merged", False, 1),
-        (None, "failed (HTTP 405)", False, 0),
+        (None, "failed (HTTP 405\n100%)", False, 1),
         (None, "merged", True, 0),
     ],
 )
 def test_main_keeps_merge_gate_and_notifications(
-    test_failure, merge_result, should_close, exit_code, tmp_path, monkeypatch
+    test_failure, merge_result, should_close, exit_code, tmp_path, monkeypatch, capsys
 ):
     from argparse import Namespace
     import subprocess
@@ -202,7 +202,9 @@ def test_main_keeps_merge_gate_and_notifications(
     monkeypatch.setattr(
         queue,
         "run_git",
-        lambda a, **kw: subprocess.CompletedProcess(a, 0, "base\n", ""),
+        lambda a, **kw: subprocess.CompletedProcess(
+            a, 0, f"sha of {a[1]}\n" if a[0] == "rev-parse" else "base\n", ""
+        ),
     )
     monkeypatch.setattr(
         queue,
@@ -238,7 +240,10 @@ def test_main_keeps_merge_gate_and_notifications(
     monkeypatch.setattr(
         queue,
         "merge_pull_request",
-        lambda **kw: events.append(("merge", kw["token"])) or merge_result,
+        lambda **kw: (
+            events.append(("merge", kw["token"], kw["expected_head_sha"]))
+            or merge_result
+        ),
     )
     monkeypatch.setattr(
         queue,
@@ -271,7 +276,23 @@ def test_main_keeps_merge_gate_and_notifications(
             event[0] == "merge" for event in events if isinstance(event, tuple)
         )
     else:
-        assert events[5] == ("merge", "merge-token")
+        assert events[5] == (
+            "merge",
+            "merge-token",
+            "sha of refs/remotes/origin/bot/consolidated",
+        )
+    errors = [
+        line
+        for line in capsys.readouterr().out.splitlines()
+        if line.startswith("::error::")
+    ]
+    assert errors == (
+        ["::error::PR #700 was not merged: failed (HTTP 405 100%25)"]
+        if merge_result != "merged"
+        else ["::error::PR #700 was not merged: blocked (unit tests failed)"]
+        if test_failure
+        else []
+    )
 
 
 def test_stale_branch_matching_main_does_not_need_a_pr_or_push():
