@@ -255,7 +255,7 @@
                 "apptainer_args": []
             },
             "aidamri 3.1.0": {
-                "version": "20261118",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -278,7 +278,7 @@
                 "apptainer_args": []
             },
             "aidamri_arm64 3.1.0": {
-                "version": "20261118",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -559,8 +559,9 @@
     "ashs": {
         "apps": {
             "ashs 2.0.0": {
-                "version": "20210105",
-                "exec": ""
+                "version": "20261227",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -639,6 +640,22 @@
         "citation": "Adebimpe A, Bertolero M, Dolui S, et al. ASLPrep: a platform for processing of arterial spin labeled MRI and quantification of regional brain perfusion. Nat Methods. 2022;19(6):683-686. doi:10.1038/s41592-022-01458-7\n\nSalo T, Adebimpe A, Bertolero M, et al. ASLPrep: A Robust Preprocessing Pipeline for ASL Data (Zenodo). 2026. doi:10.5281/zenodo.3759082",
         "description": "ASLPrep is an Arterial Spin Labeling (ASL) MRI preprocessing and Cerebral Blood Flow (CBF) computation pipeline for BIDS datasets (with at least one T1w structural image), performing coregistration, normalization, distortion correction, CBF quantification, denoising, and partial volume correction."
     },
+    "aurora": {
+        "apps": {
+            "aurora 0.2.20261226": {
+                "version": "20261227",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image segmentation",
+            "machine learning",
+            "quantitative imaging"
+        ],
+        "citation": "@article{Buchner2023,\nauthor = {Buchner, Josef A and Kofler, Florian and Etzel, Lucas and others},\ntitle = {{Development and external validation of an MRI-based neural network for brain metastasis segmentation in the AURORA multicenter study}},\njournal = {Radiotherapy and Oncology},\nvolume = {178},\npages = {109425},\nyear = {2023},\ndoi = {10.1016/j.radonc.2022.11.014}\n}\n@article{Buchner2023Core,\nauthor = {Buchner, Josef A and Peeken, Jan C and Etzel, Lucas and others},\ntitle = {{Identifying core MRI sequences for reliable automatic brain metastasis segmentation}},\njournal = {Radiotherapy and Oncology},\nvolume = {188},\npages = {109901},\nyear = {2023},\ndoi = {10.1016/j.radonc.2023.109901}\n}",
+        "description": "Offline brain metastasis segmentation on post-contrast T1w MRI (BrainLes AURORA) with built-in SRI24 atlas alignment, brain extraction on the aligned image, and refinement, packaged from the Neurodesk web app's portable command-line release for standalone CLI use and as an inline Siemens OpenRecon image-to-image container. For the original Python package (which expects externally preprocessed atlas inputs), use the `brainles-aurora` container."
+    },
     "b0mapromeo": {
         "apps": {
             "b0mapromeo 1.0.0": {
@@ -709,7 +726,7 @@
                 "exec": ""
             },
             "bart 1.0.00": {
-                "version": "20261012",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -723,7 +740,7 @@
     "bart_arm64": {
         "apps": {
             "bart_arm64 1.0.00": {
-                "version": "20261012",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -1564,6 +1581,16 @@
             "brainnetviewerGUI-brainnetviewer 1.7.20191031": {
                 "version": "20240904",
                 "exec": "brainnetviewer"
+            },
+            "brainnetviewer 2.0.0": {
+                "version": "20261227",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "BrainNetViewer-brainnetviewer 2.0.0": {
+                "version": "20261227",
+                "exec": "brainnetviewer",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1571,7 +1598,7 @@
             "visualization"
         ],
         "citation": "Xia M, Wang J, He Y. BrainNet Viewer: a network visualization tool for human brain connectomics. PLoS One. 2013 Jul 4;8(7):e68910. doi: 10.1371/journal.pone.0068910. PMID: 23861951; PMCID: PMC3701683.",
-        "description": "BrainNet Viewer is a brain network visualization tool, which can help researchers to visualize structural and functional connectivity patterns from different levels in a quick, easy, and flexible way."
+        "description": "BrainNet Viewer is a brain network visualization tool for visualizing brain surfaces, networks, volumetric maps, and atlas ROIs."
     },
     "brainqcnet": {
         "apps": {
@@ -2412,7 +2439,7 @@
     "cmtk": {
         "apps": {
             "cmtk 3.4.0": {
-                "version": "20261003",
+                "version": "20261227",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2421,7 +2448,7 @@
             "image registration",
             "structural imaging"
         ],
-        "description": "Computational Morphometry Toolkit provides CPU registration and image resampling. Run `cmtk registration --help`, `cmtk warp --help`, or `cmtk reformatx --help` for the affine, nonrigid, and resampling commands. Installed from the official CMTK 3.4.0 source release. This build supports NIfTI, Analyze, and NRRD images. DICOM support uses the bundled DCMTK library. Optional CUDA and Qt viewers are disabled. License texts are in `/opt/cmtk/share/licenses/cmtk`. [Upstream documentation](https://www.nitrc.org/projects/cmtk/)"
+        "description": "Computational Morphometry Toolkit provides CPU registration and image resampling. Run `cmtk registration --help`, `cmtk warp --help`, or `cmtk reformatx --help` for the affine, nonrigid, and resampling commands. Installed from the official SRI International CMTK 3.4.0 GitHub source. This build supports NIfTI, Analyze, and NRRD images. DICOM support uses the bundled DCMTK library. Optional CUDA and Qt viewers are disabled. License texts are in `/opt/cmtk/share/licenses/cmtk`. [Upstream repository](https://github.com/sibis-platform/cmtk)"
     },
     "code": {
         "apps": {
@@ -2697,7 +2724,7 @@
     "ctffind": {
         "apps": {
             "ctffind 4.1.14": {
-                "version": "20261012",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -3298,7 +3325,7 @@
     "deepwmh": {
         "apps": {
             "deepwmh 1.0.1": {
-                "version": "20260826",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -3599,12 +3626,12 @@
                 "exec": "dsi_studio"
             },
             "dsistudio 2026.7.25": {
-                "version": "20260928",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             },
             "dsistudioGUI-dsistudio 2026.7.25": {
-                "version": "20260928",
+                "version": "20261226",
                 "exec": "dsi_studio",
                 "apptainer_args": []
             },
@@ -3993,7 +4020,7 @@
     "ezbids": {
         "apps": {
             "ezbids 1.1.0": {
-                "version": "20260717",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4738,6 +4765,22 @@
         "citation": "Canisius J, Buchner J, Rosier M, et al. GlioMODA: Robust Glioma Segmentation in Clinical Routine. medRxiv. 2025. doi:10.1101/2025.11.12.25339968\n\nKofler F, Rosier M, Astaraki M, et al. BrainLesion Suite: A Flexible and User-Friendly Framework for Modular Brain Lesion Image Analysis. arXiv. 2025. doi:10.48550/arXiv.2507.09036",
         "description": "GlioMODA segments gliomas from multi-modal brain MRI across several sequence combinations. Part of the BrainLesion Suite (BLS): https://github.com/BrainLesion"
     },
+    "gliomoda-webapp": {
+        "apps": {
+            "gliomoda-webapp 0.3.20261226": {
+                "version": "20261227",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image segmentation",
+            "machine learning",
+            "quantitative imaging"
+        ],
+        "citation": "@article{Canisius2025,\nauthor = {Canisius, Julian and Buchner, Josef and Rosier, Marcel and others},\ntitle = {{GlioMODA: Robust Glioma Segmentation in Clinical Routine}},\njournal = {medRxiv},\nyear = {2025},\ndoi = {10.1101/2025.11.12.25339968}\n}\n@article{Kofler2025,\nauthor = {Kofler, Florian and Rosier, Marcel and Astaraki, Mehdi and others},\ntitle = {{BrainLesion Suite: A Flexible and User-Friendly Framework for Modular Brain Lesion Image Analysis}},\njournal = {arXiv},\nyear = {2025},\ndoi = {10.48550/arXiv.2507.09036}\n}",
+        "description": "Offline multi-sequence glioma segmentation (BraTS labels: 1 necrotic core, 2 oedema, 3 enhancing tumour) with built-in SRI24 atlas alignment, brain extraction on the aligned image, and refinement, packaged from the Neurodesk web app's portable command-line release for standalone CLI use and inline Siemens OpenRecon execution via `macros/openrecon_webapp`. For the upstream Python package (which expects externally preprocessed atlas inputs), use the `gliomoda` container."
+    },
     "gliomoda_arm64": {
         "apps": {
             "gliomoda_arm64 0.0.4": {
@@ -5443,12 +5486,12 @@
                 "apptainer_args": []
             },
             "itksnap 4.6.0": {
-                "version": "20261202",
+                "version": "20261227",
                 "exec": "",
                 "apptainer_args": []
             },
             "itksnapGUI-itksnap 4.6.0": {
-                "version": "20261202",
+                "version": "20261227",
                 "exec": "itksnap",
                 "apptainer_args": []
             }
@@ -9269,7 +9312,7 @@
     "pyem": {
         "apps": {
             "pyem 0.69.0": {
-                "version": "20261004",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             }
