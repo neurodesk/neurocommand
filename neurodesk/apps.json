@@ -77,126 +77,6 @@
                 "exec": "suma",
                 "apptainer_args": []
             },
-            "afni 26.3.02": {
-                "version": "20261010",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.02": {
-                "version": "20261010",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.04": {
-                "version": "20261015",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.04": {
-                "version": "20261015",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.05": {
-                "version": "20261024",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.05": {
-                "version": "20261024",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.07": {
-                "version": "20261101",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.07": {
-                "version": "20261101",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.09": {
-                "version": "20261106",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.09": {
-                "version": "20261106",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.10": {
-                "version": "20261108",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.10": {
-                "version": "20261108",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.11": {
-                "version": "20261113",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.11": {
-                "version": "20261113",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.12": {
-                "version": "20261119",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.12": {
-                "version": "20261119",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.13": {
-                "version": "20261125",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.13": {
-                "version": "20261125",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.14": {
-                "version": "20261202",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.14": {
-                "version": "20261202",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.16": {
-                "version": "20261204",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.16": {
-                "version": "20261204",
-                "exec": "suma",
-                "apptainer_args": []
-            },
-            "afni 26.3.17": {
-                "version": "20261215",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "sumaGUI-afni 26.3.17": {
-                "version": "20261215",
-                "exec": "suma",
-                "apptainer_args": []
-            },
             "afni 26.3.18": {
                 "version": "20261222",
                 "exec": "",
@@ -603,26 +483,8 @@
                 "version": "20240318",
                 "exec": ""
             },
-            "aslprep 0.7.0": {
-                "version": "20240530",
-                "exec": ""
-            },
-            "aslprep 0.7.2": {
-                "version": "20240917",
-                "exec": ""
-            },
             "aslprep 0.7.5": {
                 "version": "20260413",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "aslprep 26.0.2": {
-                "version": "20260414",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "aslprep 26.0.3": {
-                "version": "20260911",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -781,11 +643,6 @@
     },
     "bcbtoolkit": {
         "apps": {
-            "bcbtoolkit 0.0.0": {
-                "version": "20260610",
-                "exec": "",
-                "apptainer_args": []
-            },
             "bcbtoolkit 5.4.1": {
                 "version": "20261012",
                 "exec": "",
@@ -975,23 +832,8 @@
                 "exec": "",
                 "apptainer_args": []
             },
-            "bidsmanager 1.4.0": {
-                "version": "20260921",
-                "exec": "",
-                "apptainer_args": []
-            },
             "bidsmanager 1.4.1": {
                 "version": "20260927",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "bidsmanager 1.5.0": {
-                "version": "20261016",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "bidsmanager 1.5.1": {
-                "version": "20261021",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -1020,23 +862,8 @@
                 "exec": "",
                 "apptainer_args": []
             },
-            "bidsmanager_arm64 1.4.0": {
-                "version": "20260921",
-                "exec": "",
-                "apptainer_args": []
-            },
             "bidsmanager_arm64 1.4.1": {
                 "version": "20260927",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "bidsmanager_arm64 1.5.0": {
-                "version": "20261016",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "bidsmanager_arm64 1.5.1": {
-                "version": "20261021",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -1292,26 +1119,6 @@
                 "exec": "blender",
                 "apptainer_args": []
             },
-            "blender 5.2.1": {
-                "version": "20260912",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "blenderGUI-blender 5.2.1": {
-                "version": "20260912",
-                "exec": "blender",
-                "apptainer_args": []
-            },
-            "blender 5.2.2": {
-                "version": "20260916",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "blenderGUI-blender 5.2.2": {
-                "version": "20260916",
-                "exec": "blender",
-                "apptainer_args": []
-            },
             "blender 5.2.3": {
                 "version": "20261023",
                 "exec": "",
@@ -1319,16 +1126,6 @@
             },
             "blenderGUI-blender 5.2.3": {
                 "version": "20261023",
-                "exec": "blender",
-                "apptainer_args": []
-            },
-            "blender 5.3.0": {
-                "version": "20261111",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "blenderGUI-blender 5.3.0": {
-                "version": "20261111",
                 "exec": "blender",
                 "apptainer_args": []
             },
@@ -1669,51 +1466,6 @@
     },
     "brainvisa": {
         "apps": {
-            "brainvisa 6.0.36": {
-                "version": "20260613",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "brainvisaGUI-brainvisa 6.0.36": {
-                "version": "20260613",
-                "exec": "brainvisa",
-                "apptainer_args": []
-            },
-            "anatomistGUI-brainvisa 6.0.36": {
-                "version": "20260613",
-                "exec": "anatomist",
-                "apptainer_args": []
-            },
-            "brainvisa 6.0.38": {
-                "version": "20260701",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "brainvisaGUI-brainvisa 6.0.38": {
-                "version": "20260701",
-                "exec": "brainvisa",
-                "apptainer_args": []
-            },
-            "anatomistGUI-brainvisa 6.0.38": {
-                "version": "20260701",
-                "exec": "anatomist",
-                "apptainer_args": []
-            },
-            "brainvisa 6.0.40": {
-                "version": "20260913",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "brainvisaGUI-brainvisa 6.0.40": {
-                "version": "20260913",
-                "exec": "brainvisa",
-                "apptainer_args": []
-            },
-            "anatomistGUI-brainvisa 6.0.40": {
-                "version": "20260913",
-                "exec": "anatomist",
-                "apptainer_args": []
-            },
             "brainvisa 6.0.41": {
                 "version": "20261224",
                 "exec": "",
@@ -1955,36 +1707,6 @@
                 "version": "20250307",
                 "exec": ""
             },
-            "cat12 26.0.0": {
-                "version": "20261016",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "cat12GUI-cat12 26.0.0": {
-                "version": "20261016",
-                "exec": "bash run_spm.sh {{ context.matlab_mcr_root }}/",
-                "apptainer_args": []
-            },
-            "cat12 26.0.1": {
-                "version": "20261022",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "cat12GUI-cat12 26.0.1": {
-                "version": "20261022",
-                "exec": "bash run_spm.sh {{ context.matlab_mcr_root }}/",
-                "apptainer_args": []
-            },
-            "cat12 26.0.2": {
-                "version": "20261031",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "cat12GUI-cat12 26.0.2": {
-                "version": "20261031",
-                "exec": "bash run_spm.sh {{ context.matlab_mcr_root }}/",
-                "apptainer_args": []
-            },
             "cat12 26.0.3": {
                 "version": "20261105",
                 "exec": "",
@@ -1993,16 +1715,6 @@
             "cat12GUI-cat12 26.0.3": {
                 "version": "20261105",
                 "exec": "bash run_spm.sh {{ context.matlab_mcr_root }}/",
-                "apptainer_args": []
-            },
-            "cat12 26.0.rc3": {
-                "version": "20260521",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "cat12GUI-cat12 26.0.rc3": {
-                "version": "20260521",
-                "exec": "bash run_spm25.sh /opt/mcr/R2023b/",
                 "apptainer_args": []
             },
             "cat12GUI-cat12 r1933": {
@@ -2241,18 +1953,8 @@
                 "exec": "",
                 "apptainer_args": []
             },
-            "clearswi 1.7.0": {
-                "version": "20261012",
-                "exec": "",
-                "apptainer_args": []
-            },
             "clearswi 1.7.1": {
                 "version": "20261121",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "clearswi 1.8.0": {
-                "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -2271,18 +1973,8 @@
     },
     "clearswi_arm64": {
         "apps": {
-            "clearswi_arm64 1.7.0": {
-                "version": "20261012",
-                "exec": "",
-                "apptainer_args": []
-            },
             "clearswi_arm64 1.7.1": {
                 "version": "20261121",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "clearswi_arm64 1.8.0": {
-                "version": "20261204",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -2838,38 +2530,8 @@
                 "exec": "",
                 "apptainer_args": []
             },
-            "datalad 1.6.2": {
-                "version": "20260911",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "datalad 1.6.3": {
-                "version": "20260920",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "datalad 1.6.4": {
-                "version": "20260924",
-                "exec": "",
-                "apptainer_args": []
-            },
             "datalad 1.6.5": {
                 "version": "20261001",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "datalad 1.7.0": {
-                "version": "20261006",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "datalad 1.7.1": {
-                "version": "20261007",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "datalad 1.7.2": {
-                "version": "20261029",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -2897,38 +2559,8 @@
                 "exec": "",
                 "apptainer_args": []
             },
-            "datalad_arm64 1.6.2": {
-                "version": "20260911",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "datalad_arm64 1.6.3": {
-                "version": "20260920",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "datalad_arm64 1.6.4": {
-                "version": "20260924",
-                "exec": "",
-                "apptainer_args": []
-            },
             "datalad_arm64 1.6.5": {
                 "version": "20261001",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "datalad_arm64 1.7.0": {
-                "version": "20261006",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "datalad_arm64 1.7.1": {
-                "version": "20261007",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "datalad_arm64 1.7.2": {
-                "version": "20261029",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -3344,6 +2976,11 @@
                 "version": "20261227",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "deface 1.8.20261227": {
+                "version": "20261227",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -3449,31 +3086,6 @@
                 "exec": "",
                 "apptainer_args": []
             },
-            "dicompare 0.15.2": {
-                "version": "20260921",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "dicompare 0.15.3": {
-                "version": "20261006",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "dicompare 0.15.4": {
-                "version": "20261017",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "dicompare 0.15.6": {
-                "version": "20261107",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "dicompare 0.15.7": {
-                "version": "20261126",
-                "exec": "",
-                "apptainer_args": []
-            },
             "dicompare 0.15.8": {
                 "version": "20261205",
                 "exec": "",
@@ -3493,31 +3105,6 @@
     },
     "dicompare_arm64": {
         "apps": {
-            "dicompare_arm64 0.15.2": {
-                "version": "20260921",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "dicompare_arm64 0.15.3": {
-                "version": "20261006",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "dicompare_arm64 0.15.4": {
-                "version": "20261017",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "dicompare_arm64 0.15.6": {
-                "version": "20261107",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "dicompare_arm64 0.15.7": {
-                "version": "20261126",
-                "exec": "",
-                "apptainer_args": []
-            },
             "dicompare_arm64 0.15.8": {
                 "version": "20261205",
                 "exec": "",
@@ -4242,10 +3829,6 @@
                 "version": "20240402",
                 "exec": ""
             },
-            "fmriprep 24.1.0": {
-                "version": "20241003",
-                "exec": ""
-            },
             "fmriprep 24.1.1": {
                 "version": "20250214",
                 "exec": ""
@@ -4253,26 +3836,6 @@
             "fmriprep 25.1.3": {
                 "version": "20250715",
                 "exec": ""
-            },
-            "fmriprep 25.2.3": {
-                "version": "20260107",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "fmriprep 25.2.5": {
-                "version": "20260413",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "fmriprep 25.2.6": {
-                "version": "20260930",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "fmriprep 25.2.7": {
-                "version": "20261202",
-                "exec": "",
-                "apptainer_args": []
             },
             "fmriprep 25.2.8": {
                 "version": "20261203",
@@ -4443,70 +4006,6 @@
                 "version": "20230618",
                 "exec": "fsleyes"
             },
-            "fsl 6.0.7.1": {
-                "version": "20230809",
-                "exec": ""
-            },
-            "fsleyesGUI-fsl 6.0.7.1": {
-                "version": "20230809",
-                "exec": "fsleyes"
-            },
-            "fsl 6.0.7.14": {
-                "version": "20241018",
-                "exec": ""
-            },
-            "fsleyesGUI-fsl 6.0.7.14": {
-                "version": "20241018",
-                "exec": "fsleyes"
-            },
-            "fsl 6.0.7.16": {
-                "version": "20250131",
-                "exec": ""
-            },
-            "fsleyesGUI-fsl 6.0.7.16": {
-                "version": "20250131",
-                "exec": "fsleyes"
-            },
-            "fsl 6.0.7.18": {
-                "version": "20250928",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "fsleyesGUI-fsl 6.0.7.18": {
-                "version": "20250928",
-                "exec": "fsleyes",
-                "apptainer_args": []
-            },
-            "fsl 6.0.7.19": {
-                "version": "20260217",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "fsleyesGUI-fsl 6.0.7.19": {
-                "version": "20260217",
-                "exec": "fsleyes",
-                "apptainer_args": []
-            },
-            "fsl 6.0.7.22": {
-                "version": "20260416",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "fsleyesGUI-fsl 6.0.7.22": {
-                "version": "20260416",
-                "exec": "fsleyes",
-                "apptainer_args": []
-            },
-            "fsl 6.0.7.23": {
-                "version": "20261013",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "fsleyesGUI-fsl 6.0.7.23": {
-                "version": "20261013",
-                "exec": "fsleyes",
-                "apptainer_args": []
-            },
             "fsl 6.0.7.24": {
                 "version": "20261202",
                 "exec": "",
@@ -4516,14 +4015,6 @@
                 "version": "20261202",
                 "exec": "fsleyes",
                 "apptainer_args": []
-            },
-            "fsl 6.0.7.8": {
-                "version": "20240913",
-                "exec": ""
-            },
-            "fsleyesGUI-fsl 6.0.7.8": {
-                "version": "20240913",
-                "exec": "fsleyes"
             }
         },
         "categories": [
@@ -4905,11 +4396,6 @@
     },
     "gouhfi": {
         "apps": {
-            "gouhfi 0.0.1": {
-                "version": "20260527",
-                "exec": "",
-                "apptainer_args": []
-            },
             "gouhfi 2.0.1": {
                 "version": "20261201",
                 "exec": "",
@@ -5587,66 +5073,6 @@
                 "version": "20240321",
                 "exec": "julia"
             },
-            "julia 1.13.1": {
-                "version": "20261012",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vscodeGUI-julia 1.13.1": {
-                "version": "20261012",
-                "exec": "code",
-                "apptainer_args": []
-            },
-            "REPLGUI-julia 1.13.1": {
-                "version": "20261012",
-                "exec": "julia",
-                "apptainer_args": []
-            },
-            "julia 1.13.2": {
-                "version": "20261016",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vscodeGUI-julia 1.13.2": {
-                "version": "20261016",
-                "exec": "code",
-                "apptainer_args": []
-            },
-            "REPLGUI-julia 1.13.2": {
-                "version": "20261016",
-                "exec": "julia",
-                "apptainer_args": []
-            },
-            "julia 1.13.3": {
-                "version": "20261030",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vscodeGUI-julia 1.13.3": {
-                "version": "20261030",
-                "exec": "code",
-                "apptainer_args": []
-            },
-            "REPLGUI-julia 1.13.3": {
-                "version": "20261030",
-                "exec": "julia",
-                "apptainer_args": []
-            },
-            "julia 1.13.4": {
-                "version": "20261114",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vscodeGUI-julia 1.13.4": {
-                "version": "20261114",
-                "exec": "code",
-                "apptainer_args": []
-            },
-            "REPLGUI-julia 1.13.4": {
-                "version": "20261114",
-                "exec": "julia",
-                "apptainer_args": []
-            },
             "julia 1.13.5": {
                 "version": "20261211",
                 "exec": "",
@@ -5686,66 +5112,6 @@
     },
     "julia_arm64": {
         "apps": {
-            "julia_arm64 1.13.1": {
-                "version": "20261012",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vscodeGUI-julia_arm64 1.13.1": {
-                "version": "20261012",
-                "exec": "code",
-                "apptainer_args": []
-            },
-            "REPLGUI-julia_arm64 1.13.1": {
-                "version": "20261012",
-                "exec": "julia",
-                "apptainer_args": []
-            },
-            "julia_arm64 1.13.2": {
-                "version": "20261016",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vscodeGUI-julia_arm64 1.13.2": {
-                "version": "20261016",
-                "exec": "code",
-                "apptainer_args": []
-            },
-            "REPLGUI-julia_arm64 1.13.2": {
-                "version": "20261016",
-                "exec": "julia",
-                "apptainer_args": []
-            },
-            "julia_arm64 1.13.3": {
-                "version": "20261030",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vscodeGUI-julia_arm64 1.13.3": {
-                "version": "20261030",
-                "exec": "code",
-                "apptainer_args": []
-            },
-            "REPLGUI-julia_arm64 1.13.3": {
-                "version": "20261030",
-                "exec": "julia",
-                "apptainer_args": []
-            },
-            "julia_arm64 1.13.4": {
-                "version": "20261114",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vscodeGUI-julia_arm64 1.13.4": {
-                "version": "20261114",
-                "exec": "code",
-                "apptainer_args": []
-            },
-            "REPLGUI-julia_arm64 1.13.4": {
-                "version": "20261114",
-                "exec": "julia",
-                "apptainer_args": []
-            },
             "julia_arm64 1.13.5": {
                 "version": "20261211",
                 "exec": "",
@@ -5890,14 +5256,6 @@
     },
     "lashis": {
         "apps": {
-            "lashis 1.0": {
-                "version": "20210105",
-                "exec": ""
-            },
-            "lashis 2.0": {
-                "version": "20210211",
-                "exec": ""
-            },
             "lashis 2.0.0": {
                 "version": "20261024",
                 "exec": "",
@@ -7400,16 +6758,6 @@
                 "exec": "",
                 "apptainer_args": []
             },
-            "mritools 4.9.0": {
-                "version": "20261013",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "mritools 4.9.1": {
-                "version": "20261016",
-                "exec": "",
-                "apptainer_args": []
-            },
             "mritools 4.9.2": {
                 "version": "20261122",
                 "exec": "",
@@ -7431,16 +6779,6 @@
             },
             "mritools_arm64 4.11.0": {
                 "version": "20261205",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "mritools_arm64 4.9.0": {
-                "version": "20261013",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "mritools_arm64 4.9.1": {
-                "version": "20261016",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -7978,26 +7316,6 @@
     },
     "neurovue": {
         "apps": {
-            "neurovue 0.2.14": {
-                "version": "20261217",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "neurovue 0.2.15": {
-                "version": "20261216",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "neurovue 0.2.16": {
-                "version": "20261220",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "neurovue 0.2.17": {
-                "version": "20261221",
-                "exec": "",
-                "apptainer_args": []
-            },
             "neurovue 0.2.19": {
                 "version": "20261225",
                 "exec": "",
@@ -9183,21 +8501,6 @@
     },
     "prostatefiducialseg": {
         "apps": {
-            "prostatefiducialseg 8.0.1": {
-                "version": "20261020",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "prostatefiducialseg 8.0.2": {
-                "version": "20261021",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "prostatefiducialseg 8.0.3": {
-                "version": "20261102",
-                "exec": "",
-                "apptainer_args": []
-            },
             "prostatefiducialseg 8.0.4": {
                 "version": "20261216",
                 "exec": "",
@@ -9511,11 +8814,6 @@
                 "exec": "",
                 "apptainer_args": []
             },
-            "qsiprep 26.1.0": {
-                "version": "20261015",
-                "exec": "",
-                "apptainer_args": []
-            },
             "qsiprep 26.1.1": {
                 "version": "20261018",
                 "exec": "",
@@ -9649,28 +8947,8 @@
                 "exec": "",
                 "apptainer_args": []
             },
-            "qsmxt 12.0.0": {
-                "version": "20261115",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 12.1.0": {
-                "version": "20261118",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 12.2.0": {
-                "version": "20261201",
-                "exec": "",
-                "apptainer_args": []
-            },
             "qsmxt 12.3.1": {
                 "version": "20261203",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 13.1.0": {
-                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -9678,10 +8956,6 @@
                 "version": "20261217",
                 "exec": "",
                 "apptainer_args": []
-            },
-            "qsmxt 6.3.2": {
-                "version": "20231101",
-                "exec": ""
             },
             "qsmxt 6.4.4": {
                 "version": "20240802",
@@ -9691,95 +8965,13 @@
                 "version": "20250311",
                 "exec": ""
             },
-            "qsmxt 8.0.7": {
-                "version": "20250529",
-                "exec": ""
-            },
-            "qsmxt 8.1.0": {
-                "version": "20250812",
-                "exec": ""
-            },
-            "qsmxt 8.1.1": {
-                "version": "20250822",
-                "exec": ""
-            },
-            "qsmxt 8.1.3": {
-                "version": "20251127",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 8.2.0": {
-                "version": "20251205",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 8.2.1": {
-                "version": "20251215",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 8.2.2": {
-                "version": "20260105",
-                "exec": "",
-                "apptainer_args": []
-            },
             "qsmxt 8.3.2": {
                 "version": "20260421",
                 "exec": "",
                 "apptainer_args": []
             },
-            "qsmxt 9.0.0": {
-                "version": "20260626",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 9.11.0": {
-                "version": "20260807",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 9.14.0": {
-                "version": "20260827",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 9.15.0": {
-                "version": "20260902",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 9.16.0": {
-                "version": "20260907",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 9.17.0": {
-                "version": "20260910",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 9.19.1": {
-                "version": "20260914",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 9.21.0": {
-                "version": "20260916",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 9.21.1": {
-                "version": "20260920",
-                "exec": "",
-                "apptainer_args": []
-            },
             "qsmxt 9.22.0": {
                 "version": "20261014",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt 9.8.0": {
-                "version": "20260721",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9796,18 +8988,8 @@
     },
     "qsmxt_arm64": {
         "apps": {
-            "qsmxt_arm64 12.2.0": {
-                "version": "20261201",
-                "exec": "",
-                "apptainer_args": []
-            },
             "qsmxt_arm64 12.3.1": {
                 "version": "20261203",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "qsmxt_arm64 13.1.0": {
-                "version": "20261209",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -10141,16 +9323,6 @@
                 "exec": "",
                 "apptainer_args": []
             },
-            "romeo 4.9.0": {
-                "version": "20261013",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "romeo 4.9.1": {
-                "version": "20261019",
-                "exec": "",
-                "apptainer_args": []
-            },
             "romeo 4.9.2": {
                 "version": "20261122",
                 "exec": "",
@@ -10167,16 +9339,6 @@
         "apps": {
             "romeo_arm64 4.11.0": {
                 "version": "20261207",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "romeo_arm64 4.9.0": {
-                "version": "20261013",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "romeo_arm64 4.9.1": {
-                "version": "20261019",
                 "exec": "",
                 "apptainer_args": []
             },
@@ -10297,56 +9459,6 @@
             },
             "rstudioGUI-rstudio 2023.12.1": {
                 "version": "20260211",
-                "exec": "rstudio",
-                "apptainer_args": []
-            },
-            "rstudio 2026.09.0": {
-                "version": "20261009",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "rstudioGUI-rstudio 2026.09.0": {
-                "version": "20261009",
-                "exec": "rstudio",
-                "apptainer_args": []
-            },
-            "rstudio 2026.10.0": {
-                "version": "20261015",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "rstudioGUI-rstudio 2026.10.0": {
-                "version": "20261015",
-                "exec": "rstudio",
-                "apptainer_args": []
-            },
-            "rstudio 2026.10.1": {
-                "version": "20261101",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "rstudioGUI-rstudio 2026.10.1": {
-                "version": "20261101",
-                "exec": "rstudio",
-                "apptainer_args": []
-            },
-            "rstudio 2026.11.0": {
-                "version": "20261116",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "rstudioGUI-rstudio 2026.11.0": {
-                "version": "20261116",
-                "exec": "rstudio",
-                "apptainer_args": []
-            },
-            "rstudio 2026.11.1": {
-                "version": "20261125",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "rstudioGUI-rstudio 2026.11.1": {
-                "version": "20261125",
                 "exec": "rstudio",
                 "apptainer_args": []
             },
@@ -10849,22 +9961,6 @@
     },
     "spinalcordtoolbox": {
         "apps": {
-            "spinalcordtoolbox 5.4": {
-                "version": "20211208",
-                "exec": ""
-            },
-            "spinalcordtoolbox 5.5": {
-                "version": "20220419",
-                "exec": ""
-            },
-            "spinalcordtoolbox 5.6": {
-                "version": "20220503",
-                "exec": ""
-            },
-            "spinalcordtoolbox 5.7": {
-                "version": "20220803",
-                "exec": ""
-            },
             "spinalcordtoolbox 5.8": {
                 "version": "20230117",
                 "exec": ""
@@ -11812,38 +10908,8 @@
                 "version": "20240815",
                 "exec": ""
             },
-            "vesselboost 2.0.1": {
-                "version": "20260309",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vesselboost 2.0.2": {
-                "version": "20261016",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vesselboost 2.0.20": {
-                "version": "20260413",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vesselboost 2.0.23": {
-                "version": "20260415",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vesselboost 2.0.5": {
-                "version": "20261024",
-                "exec": "",
-                "apptainer_args": []
-            },
             "vesselboost 2.0.64": {
                 "version": "20260909",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "vesselboost 2.0.9": {
-                "version": "20260402",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -12032,26 +11098,6 @@
             },
             "whitematterlesions 0.3.20261015": {
                 "version": "20261017",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "whitematterlesions 0.5.20261022": {
-                "version": "20261023",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "whitematterlesions 0.5.20261103": {
-                "version": "20261104",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "whitematterlesions 0.5.20261108": {
-                "version": "20261109",
-                "exec": "",
-                "apptainer_args": []
-            },
-            "whitematterlesions 0.5.20261111": {
-                "version": "20261117",
                 "exec": "",
                 "apptainer_args": []
             },
