@@ -55,78 +55,6 @@
             ]
         },
         {
-            "application": "afni_26.3.02_20261010",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.04_20261015",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.05_20261024",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.07_20261101",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.09_20261106",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.10_20261108",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.11_20261113",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.12_20261119",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.13_20261125",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.14_20261202",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.16_20261204",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
-            "application": "afni_26.3.17_20261215",
-            "categories": [
-                "functional imaging"
-            ]
-        },
-        {
             "application": "afni_26.3.18_20261222",
             "categories": [
                 "functional imaging"
@@ -179,7 +107,7 @@
             ]
         },
         {
-            "application": "aidamri_3.1.0_20261118",
+            "application": "aidamri_3.1.0_20261226",
             "categories": [
                 "diffusion imaging",
                 "functional imaging",
@@ -199,7 +127,7 @@
             ]
         },
         {
-            "application": "aidamri_arm64_3.1.0_20261118",
+            "application": "aidamri_arm64_3.1.0_20261226",
             "categories": [
                 "diffusion imaging",
                 "functional imaging",
@@ -359,7 +287,7 @@
             ]
         },
         {
-            "application": "ashs_2.0.0_20210105",
+            "application": "ashs_2.0.0_20261227",
             "categories": [
                 "image segmentation"
             ]
@@ -404,39 +332,7 @@
             ]
         },
         {
-            "application": "aslprep_0.7.0_20240530",
-            "categories": [
-                "arterial spin labelling",
-                "quantitative imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "aslprep_0.7.2_20240917",
-            "categories": [
-                "arterial spin labelling",
-                "quantitative imaging",
-                "workflows"
-            ]
-        },
-        {
             "application": "aslprep_0.7.5_20260413",
-            "categories": [
-                "arterial spin labelling",
-                "quantitative imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "aslprep_26.0.2_20260414",
-            "categories": [
-                "arterial spin labelling",
-                "quantitative imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "aslprep_26.0.3_20260911",
             "categories": [
                 "arterial spin labelling",
                 "quantitative imaging",
@@ -449,6 +345,14 @@
                 "arterial spin labelling",
                 "quantitative imaging",
                 "workflows"
+            ]
+        },
+        {
+            "application": "aurora_0.2.20261226_20261227",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "quantitative imaging"
             ]
         },
         {
@@ -526,13 +430,13 @@
             ]
         },
         {
-            "application": "bart_1.0.00_20261012",
+            "application": "bart_1.0.00_20261226",
             "categories": [
                 "image reconstruction"
             ]
         },
         {
-            "application": "bart_arm64_1.0.00_20261012",
+            "application": "bart_arm64_1.0.00_20261226",
             "categories": [
                 "image reconstruction"
             ]
@@ -549,12 +453,6 @@
             "categories": [
                 "data organisation",
                 "workflows"
-            ]
-        },
-        {
-            "application": "bcbtoolkit_0.0.0_20260610",
-            "categories": [
-                "structural imaging"
             ]
         },
         {
@@ -715,28 +613,7 @@
             ]
         },
         {
-            "application": "bidsmanager_1.4.0_20260921",
-            "categories": [
-                "bids apps",
-                "data organisation"
-            ]
-        },
-        {
             "application": "bidsmanager_1.4.1_20260927",
-            "categories": [
-                "bids apps",
-                "data organisation"
-            ]
-        },
-        {
-            "application": "bidsmanager_1.5.0_20261016",
-            "categories": [
-                "bids apps",
-                "data organisation"
-            ]
-        },
-        {
-            "application": "bidsmanager_1.5.1_20261021",
             "categories": [
                 "bids apps",
                 "data organisation"
@@ -764,28 +641,7 @@
             ]
         },
         {
-            "application": "bidsmanager_arm64_1.4.0_20260921",
-            "categories": [
-                "bids apps",
-                "data organisation"
-            ]
-        },
-        {
             "application": "bidsmanager_arm64_1.4.1_20260927",
-            "categories": [
-                "bids apps",
-                "data organisation"
-            ]
-        },
-        {
-            "application": "bidsmanager_arm64_1.5.0_20261016",
-            "categories": [
-                "bids apps",
-                "data organisation"
-            ]
-        },
-        {
-            "application": "bidsmanager_arm64_1.5.1_20261021",
             "categories": [
                 "bids apps",
                 "data organisation"
@@ -946,25 +802,7 @@
             ]
         },
         {
-            "application": "blender_5.2.1_20260912",
-            "categories": [
-                "visualization"
-            ]
-        },
-        {
-            "application": "blender_5.2.2_20260916",
-            "categories": [
-                "visualization"
-            ]
-        },
-        {
             "application": "blender_5.2.3_20261023",
-            "categories": [
-                "visualization"
-            ]
-        },
-        {
-            "application": "blender_5.3.0_20261111",
             "categories": [
                 "visualization"
             ]
@@ -1116,6 +954,13 @@
             ]
         },
         {
+            "application": "brainnetviewer_2.0.0_20261227",
+            "categories": [
+                "functional imaging",
+                "visualization"
+            ]
+        },
+        {
             "application": "brainqcnet_1.0.1_20261204",
             "categories": [
                 "bids apps",
@@ -1145,36 +990,6 @@
                 "functional imaging",
                 "quality control",
                 "structural imaging"
-            ]
-        },
-        {
-            "application": "brainvisa_6.0.36_20260613",
-            "categories": [
-                "image registration",
-                "image segmentation",
-                "structural imaging",
-                "visualization",
-                "workflows"
-            ]
-        },
-        {
-            "application": "brainvisa_6.0.38_20260701",
-            "categories": [
-                "image registration",
-                "image segmentation",
-                "structural imaging",
-                "visualization",
-                "workflows"
-            ]
-        },
-        {
-            "application": "brainvisa_6.0.40_20260913",
-            "categories": [
-                "image registration",
-                "image segmentation",
-                "structural imaging",
-                "visualization",
-                "workflows"
             ]
         },
         {
@@ -1342,39 +1157,7 @@
             ]
         },
         {
-            "application": "cat12_26.0.0_20261016",
-            "categories": [
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "cat12_26.0.1_20261022",
-            "categories": [
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "cat12_26.0.2_20261031",
-            "categories": [
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
             "application": "cat12_26.0.3_20261105",
-            "categories": [
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "cat12_26.0.rc3_20260521",
             "categories": [
                 "image registration",
                 "image segmentation",
@@ -1502,21 +1285,7 @@
             ]
         },
         {
-            "application": "clearswi_1.7.0_20261012",
-            "categories": [
-                "phase processing",
-                "structural imaging"
-            ]
-        },
-        {
             "application": "clearswi_1.7.1_20261121",
-            "categories": [
-                "phase processing",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "clearswi_1.8.0_20261204",
             "categories": [
                 "phase processing",
                 "structural imaging"
@@ -1530,21 +1299,7 @@
             ]
         },
         {
-            "application": "clearswi_arm64_1.7.0_20261012",
-            "categories": [
-                "phase processing",
-                "structural imaging"
-            ]
-        },
-        {
             "application": "clearswi_arm64_1.7.1_20261121",
-            "categories": [
-                "phase processing",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "clearswi_arm64_1.8.0_20261204",
             "categories": [
                 "phase processing",
                 "structural imaging"
@@ -1645,7 +1400,7 @@
             ]
         },
         {
-            "application": "cmtk_3.4.0_20261003",
+            "application": "cmtk_3.4.0_20261227",
             "categories": [
                 "image registration",
                 "structural imaging"
@@ -1795,7 +1550,7 @@
             ]
         },
         {
-            "application": "ctffind_4.1.14_20261012",
+            "application": "ctffind_4.1.14_20261226",
             "categories": [
                 "cryo EM"
             ]
@@ -1869,43 +1624,7 @@
             ]
         },
         {
-            "application": "datalad_1.6.2_20260911",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
-            "application": "datalad_1.6.3_20260920",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
-            "application": "datalad_1.6.4_20260924",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
             "application": "datalad_1.6.5_20261001",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
-            "application": "datalad_1.7.0_20261006",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
-            "application": "datalad_1.7.1_20261007",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
-            "application": "datalad_1.7.2_20261029",
             "categories": [
                 "data organisation"
             ]
@@ -1929,43 +1648,7 @@
             ]
         },
         {
-            "application": "datalad_arm64_1.6.2_20260911",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
-            "application": "datalad_arm64_1.6.3_20260920",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
-            "application": "datalad_arm64_1.6.4_20260924",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
             "application": "datalad_arm64_1.6.5_20261001",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
-            "application": "datalad_arm64_1.7.0_20261006",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
-            "application": "datalad_arm64_1.7.1_20261007",
-            "categories": [
-                "data organisation"
-            ]
-        },
-        {
-            "application": "datalad_arm64_1.7.2_20261029",
             "categories": [
                 "data organisation"
             ]
@@ -2194,7 +1877,7 @@
             ]
         },
         {
-            "application": "deepwmh_1.0.1_20260826",
+            "application": "deepwmh_1.0.1_20261226",
             "categories": [
                 "image segmentation",
                 "machine learning",
@@ -2202,7 +1885,14 @@
             ]
         },
         {
-            "application": "deface_1.7.20261224_20261226",
+            "application": "deface_1.7.20261224_20261227",
+            "categories": [
+                "data organisation",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "deface_1.8.20261227_20261227",
             "categories": [
                 "data organisation",
                 "structural imaging"
@@ -2273,41 +1963,6 @@
             ]
         },
         {
-            "application": "dicompare_0.15.2_20260921",
-            "categories": [
-                "data organisation",
-                "quality control"
-            ]
-        },
-        {
-            "application": "dicompare_0.15.3_20261006",
-            "categories": [
-                "data organisation",
-                "quality control"
-            ]
-        },
-        {
-            "application": "dicompare_0.15.4_20261017",
-            "categories": [
-                "data organisation",
-                "quality control"
-            ]
-        },
-        {
-            "application": "dicompare_0.15.6_20261107",
-            "categories": [
-                "data organisation",
-                "quality control"
-            ]
-        },
-        {
-            "application": "dicompare_0.15.7_20261126",
-            "categories": [
-                "data organisation",
-                "quality control"
-            ]
-        },
-        {
             "application": "dicompare_0.15.8_20261205",
             "categories": [
                 "data organisation",
@@ -2316,41 +1971,6 @@
         },
         {
             "application": "dicompare_0.5.4_20260506",
-            "categories": [
-                "data organisation",
-                "quality control"
-            ]
-        },
-        {
-            "application": "dicompare_arm64_0.15.2_20260921",
-            "categories": [
-                "data organisation",
-                "quality control"
-            ]
-        },
-        {
-            "application": "dicompare_arm64_0.15.3_20261006",
-            "categories": [
-                "data organisation",
-                "quality control"
-            ]
-        },
-        {
-            "application": "dicompare_arm64_0.15.4_20261017",
-            "categories": [
-                "data organisation",
-                "quality control"
-            ]
-        },
-        {
-            "application": "dicompare_arm64_0.15.6_20261107",
-            "categories": [
-                "data organisation",
-                "quality control"
-            ]
-        },
-        {
-            "application": "dicompare_arm64_0.15.7_20261126",
             "categories": [
                 "data organisation",
                 "quality control"
@@ -2419,7 +2039,7 @@
             ]
         },
         {
-            "application": "dsistudio_2026.7.25_20260928",
+            "application": "dsistudio_2026.7.25_20261226",
             "categories": [
                 "diffusion imaging",
                 "preclinical imaging"
@@ -2615,7 +2235,7 @@
             ]
         },
         {
-            "application": "ezbids_1.1.0_20260717",
+            "application": "ezbids_1.1.0_20261226",
             "categories": [
                 "bids apps",
                 "data organisation",
@@ -2760,13 +2380,6 @@
             ]
         },
         {
-            "application": "fmriprep_24.1.0_20241003",
-            "categories": [
-                "functional imaging",
-                "workflows"
-            ]
-        },
-        {
             "application": "fmriprep_24.1.1_20250214",
             "categories": [
                 "functional imaging",
@@ -2775,34 +2388,6 @@
         },
         {
             "application": "fmriprep_25.1.3_20250715",
-            "categories": [
-                "functional imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "fmriprep_25.2.3_20260107",
-            "categories": [
-                "functional imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "fmriprep_25.2.5_20260413",
-            "categories": [
-                "functional imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "fmriprep_25.2.6_20260930",
-            "categories": [
-                "functional imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "fmriprep_25.2.7_20261202",
             "categories": [
                 "functional imaging",
                 "workflows"
@@ -2952,95 +2537,7 @@
             ]
         },
         {
-            "application": "fsl_6.0.7.1_20230809",
-            "categories": [
-                "arterial spin labelling",
-                "diffusion imaging",
-                "functional imaging",
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "fsl_6.0.7.14_20241018",
-            "categories": [
-                "arterial spin labelling",
-                "diffusion imaging",
-                "functional imaging",
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "fsl_6.0.7.16_20250131",
-            "categories": [
-                "arterial spin labelling",
-                "diffusion imaging",
-                "functional imaging",
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "fsl_6.0.7.18_20250928",
-            "categories": [
-                "arterial spin labelling",
-                "diffusion imaging",
-                "functional imaging",
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "fsl_6.0.7.19_20260217",
-            "categories": [
-                "arterial spin labelling",
-                "diffusion imaging",
-                "functional imaging",
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "fsl_6.0.7.22_20260416",
-            "categories": [
-                "arterial spin labelling",
-                "diffusion imaging",
-                "functional imaging",
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "fsl_6.0.7.23_20261013",
-            "categories": [
-                "arterial spin labelling",
-                "diffusion imaging",
-                "functional imaging",
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
             "application": "fsl_6.0.7.24_20261202",
-            "categories": [
-                "arterial spin labelling",
-                "diffusion imaging",
-                "functional imaging",
-                "image registration",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "fsl_6.0.7.8_20240913",
             "categories": [
                 "arterial spin labelling",
                 "diffusion imaging",
@@ -3170,6 +2667,14 @@
             ]
         },
         {
+            "application": "gliomoda-webapp_0.3.20261226_20261227",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "gliomoda_arm64_0.0.4_20261024",
             "categories": [
                 "image segmentation",
@@ -3229,12 +2734,6 @@
             "application": "globus_arm64_3.3.2_20261023",
             "categories": [
                 "data organisation"
-            ]
-        },
-        {
-            "application": "gouhfi_0.0.1_20260527",
-            "categories": [
-                "image segmentation"
             ]
         },
         {
@@ -3587,7 +3086,7 @@
             ]
         },
         {
-            "application": "itksnap_4.6.0_20261202",
+            "application": "itksnap_4.6.0_20261227",
             "categories": [
                 "visualization"
             ]
@@ -3635,30 +3134,6 @@
             ]
         },
         {
-            "application": "julia_1.13.1_20261012",
-            "categories": [
-                "programming"
-            ]
-        },
-        {
-            "application": "julia_1.13.2_20261016",
-            "categories": [
-                "programming"
-            ]
-        },
-        {
-            "application": "julia_1.13.3_20261030",
-            "categories": [
-                "programming"
-            ]
-        },
-        {
-            "application": "julia_1.13.4_20261114",
-            "categories": [
-                "programming"
-            ]
-        },
-        {
             "application": "julia_1.13.5_20261211",
             "categories": [
                 "programming"
@@ -3672,30 +3147,6 @@
         },
         {
             "application": "julia_1.9.4_20240405",
-            "categories": [
-                "programming"
-            ]
-        },
-        {
-            "application": "julia_arm64_1.13.1_20261012",
-            "categories": [
-                "programming"
-            ]
-        },
-        {
-            "application": "julia_arm64_1.13.2_20261016",
-            "categories": [
-                "programming"
-            ]
-        },
-        {
-            "application": "julia_arm64_1.13.3_20261030",
-            "categories": [
-                "programming"
-            ]
-        },
-        {
-            "application": "julia_arm64_1.13.4_20261114",
             "categories": [
                 "programming"
             ]
@@ -3767,22 +3218,6 @@
                 "image segmentation",
                 "optical imaging",
                 "visualization"
-            ]
-        },
-        {
-            "application": "lashis_1.0_20210105",
-            "categories": [
-                "hippocampus",
-                "image segmentation",
-                "structural imaging"
-            ]
-        },
-        {
-            "application": "lashis_2.0_20210211",
-            "categories": [
-                "hippocampus",
-                "image segmentation",
-                "structural imaging"
             ]
         },
         {
@@ -4583,18 +4018,6 @@
             ]
         },
         {
-            "application": "mritools_4.9.0_20261013",
-            "categories": [
-                "phase processing"
-            ]
-        },
-        {
-            "application": "mritools_4.9.1_20261016",
-            "categories": [
-                "phase processing"
-            ]
-        },
-        {
             "application": "mritools_4.9.2_20261122",
             "categories": [
                 "phase processing"
@@ -4608,18 +4031,6 @@
         },
         {
             "application": "mritools_arm64_4.11.0_20261205",
-            "categories": [
-                "phase processing"
-            ]
-        },
-        {
-            "application": "mritools_arm64_4.9.0_20261013",
-            "categories": [
-                "phase processing"
-            ]
-        },
-        {
-            "application": "mritools_arm64_4.9.1_20261016",
             "categories": [
                 "phase processing"
             ]
@@ -4857,30 +4268,6 @@
             "application": "neurodock_1.0.0_20241122",
             "categories": [
                 "diffusion imaging"
-            ]
-        },
-        {
-            "application": "neurovue_0.2.14_20261217",
-            "categories": [
-                "visualization"
-            ]
-        },
-        {
-            "application": "neurovue_0.2.15_20261216",
-            "categories": [
-                "visualization"
-            ]
-        },
-        {
-            "application": "neurovue_0.2.16_20261220",
-            "categories": [
-                "visualization"
-            ]
-        },
-        {
-            "application": "neurovue_0.2.17_20261221",
-            "categories": [
-                "visualization"
             ]
         },
         {
@@ -5446,7 +4833,7 @@
             ]
         },
         {
-            "application": "pcntoolkit_1.4.1_20261220",
+            "application": "pcntoolkit_1.4.1_20261225",
             "categories": [
                 "statistics"
             ]
@@ -5464,7 +4851,7 @@
             ]
         },
         {
-            "application": "pcntoolkit_arm64_1.4.1_20261220",
+            "application": "pcntoolkit_arm64_1.4.1_20261225",
             "categories": [
                 "statistics"
             ]
@@ -5596,27 +4983,6 @@
             ]
         },
         {
-            "application": "prostatefiducialseg_8.0.1_20261020",
-            "categories": [
-                "body",
-                "image segmentation"
-            ]
-        },
-        {
-            "application": "prostatefiducialseg_8.0.2_20261021",
-            "categories": [
-                "body",
-                "image segmentation"
-            ]
-        },
-        {
-            "application": "prostatefiducialseg_8.0.3_20261102",
-            "categories": [
-                "body",
-                "image segmentation"
-            ]
-        },
-        {
             "application": "prostatefiducialseg_8.0.4_20261216",
             "categories": [
                 "body",
@@ -5680,7 +5046,7 @@
             ]
         },
         {
-            "application": "pyem_0.69.0_20261004",
+            "application": "pyem_0.69.0_20261226",
             "categories": [
                 "cryo EM"
             ]
@@ -5775,12 +5141,6 @@
         },
         {
             "application": "qsiprep_26.0.0_20261007",
-            "categories": [
-                "diffusion imaging"
-            ]
-        },
-        {
-            "application": "qsiprep_26.1.0_20261015",
             "categories": [
                 "diffusion imaging"
             ]
@@ -5914,36 +5274,6 @@
             ]
         },
         {
-            "application": "qsmxt_12.0.0_20261115",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_12.1.0_20261118",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_12.2.0_20261201",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
             "application": "qsmxt_12.3.1_20261203",
             "categories": [
                 "image reconstruction",
@@ -5954,27 +5284,7 @@
             ]
         },
         {
-            "application": "qsmxt_13.1.0_20261209",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
             "application": "qsmxt_13.2.0_20261217",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_6.3.2_20231101",
             "categories": [
                 "image reconstruction",
                 "phase processing",
@@ -6004,167 +5314,7 @@
             ]
         },
         {
-            "application": "qsmxt_8.0.7_20250529",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_8.1.0_20250812",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_8.1.1_20250822",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_8.1.3_20251127",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_8.2.0_20251205",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_8.2.1_20251215",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_8.2.2_20260105",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
             "application": "qsmxt_8.3.2_20260421",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_9.0.0_20260626",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_9.11.0_20260807",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_9.14.0_20260827",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_9.15.0_20260902",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_9.16.0_20260907",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_9.17.0_20260910",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_9.19.1_20260914",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_9.21.0_20260916",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_9.21.1_20260920",
             "categories": [
                 "image reconstruction",
                 "phase processing",
@@ -6184,37 +5334,7 @@
             ]
         },
         {
-            "application": "qsmxt_9.8.0_20260721",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_arm64_12.2.0_20261201",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
             "application": "qsmxt_arm64_12.3.1_20261203",
-            "categories": [
-                "image reconstruction",
-                "phase processing",
-                "quantitative imaging",
-                "structural imaging",
-                "workflows"
-            ]
-        },
-        {
-            "application": "qsmxt_arm64_13.1.0_20261209",
             "categories": [
                 "image reconstruction",
                 "phase processing",
@@ -6443,18 +5563,6 @@
             ]
         },
         {
-            "application": "romeo_4.9.0_20261013",
-            "categories": [
-                "phase processing"
-            ]
-        },
-        {
-            "application": "romeo_4.9.1_20261019",
-            "categories": [
-                "phase processing"
-            ]
-        },
-        {
             "application": "romeo_4.9.2_20261122",
             "categories": [
                 "phase processing"
@@ -6462,18 +5570,6 @@
         },
         {
             "application": "romeo_arm64_4.11.0_20261207",
-            "categories": [
-                "phase processing"
-            ]
-        },
-        {
-            "application": "romeo_arm64_4.9.0_20261013",
-            "categories": [
-                "phase processing"
-            ]
-        },
-        {
-            "application": "romeo_arm64_4.9.1_20261019",
             "categories": [
                 "phase processing"
             ]
@@ -6555,36 +5651,6 @@
             ]
         },
         {
-            "application": "rstudio_2026.09.0_20261009",
-            "categories": [
-                "statistics"
-            ]
-        },
-        {
-            "application": "rstudio_2026.10.0_20261015",
-            "categories": [
-                "statistics"
-            ]
-        },
-        {
-            "application": "rstudio_2026.10.1_20261101",
-            "categories": [
-                "statistics"
-            ]
-        },
-        {
-            "application": "rstudio_2026.11.0_20261116",
-            "categories": [
-                "statistics"
-            ]
-        },
-        {
-            "application": "rstudio_2026.11.1_20261125",
-            "categories": [
-                "statistics"
-            ]
-        },
-        {
             "application": "rstudio_2026.12.1_20261223",
             "categories": [
                 "statistics"
@@ -6629,7 +5695,7 @@
             ]
         },
         {
-            "application": "sdc_0.9.20261225_20261226",
+            "application": "sdc_0.9.20261225_20261227",
             "categories": [
                 "diffusion imaging",
                 "functional imaging",
@@ -6846,30 +5912,6 @@
                 "optical imaging",
                 "quantitative imaging",
                 "spectroscopy"
-            ]
-        },
-        {
-            "application": "spinalcordtoolbox_5.4_20211208",
-            "categories": [
-                "spine"
-            ]
-        },
-        {
-            "application": "spinalcordtoolbox_5.5_20220419",
-            "categories": [
-                "spine"
-            ]
-        },
-        {
-            "application": "spinalcordtoolbox_5.6_20220503",
-            "categories": [
-                "spine"
-            ]
-        },
-        {
-            "application": "spinalcordtoolbox_5.7_20220803",
-            "categories": [
-                "spine"
             ]
         },
         {
@@ -7488,43 +6530,7 @@
             ]
         },
         {
-            "application": "vesselboost_2.0.1_20260309",
-            "categories": [
-                "image segmentation"
-            ]
-        },
-        {
-            "application": "vesselboost_2.0.2_20261016",
-            "categories": [
-                "image segmentation"
-            ]
-        },
-        {
-            "application": "vesselboost_2.0.20_20260413",
-            "categories": [
-                "image segmentation"
-            ]
-        },
-        {
-            "application": "vesselboost_2.0.23_20260415",
-            "categories": [
-                "image segmentation"
-            ]
-        },
-        {
-            "application": "vesselboost_2.0.5_20261024",
-            "categories": [
-                "image segmentation"
-            ]
-        },
-        {
             "application": "vesselboost_2.0.64_20260909",
-            "categories": [
-                "image segmentation"
-            ]
-        },
-        {
-            "application": "vesselboost_2.0.9_20260402",
             "categories": [
                 "image segmentation"
             ]
@@ -7641,34 +6647,6 @@
         },
         {
             "application": "whitematterlesions_0.3.20261015_20261017",
-            "categories": [
-                "image segmentation",
-                "machine learning"
-            ]
-        },
-        {
-            "application": "whitematterlesions_0.5.20261022_20261023",
-            "categories": [
-                "image segmentation",
-                "machine learning"
-            ]
-        },
-        {
-            "application": "whitematterlesions_0.5.20261103_20261104",
-            "categories": [
-                "image segmentation",
-                "machine learning"
-            ]
-        },
-        {
-            "application": "whitematterlesions_0.5.20261108_20261109",
-            "categories": [
-                "image segmentation",
-                "machine learning"
-            ]
-        },
-        {
-            "application": "whitematterlesions_0.5.20261111_20261117",
             "categories": [
                 "image segmentation",
                 "machine learning"
