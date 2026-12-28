@@ -5996,6 +5996,13 @@
             ]
         },
         {
+            "application": "spmbiasfield_26.10.01_20261228",
+            "categories": [
+                "image reconstruction",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "spmpython_25.1.2.post2_20261010",
             "categories": [
                 "functional imaging",
