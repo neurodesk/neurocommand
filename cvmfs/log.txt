@@ -862,6 +862,7 @@ spm12_r7771_20260708 categories:functional imaging,image registration,image segm
 spm12bi_latest_20260702 categories:functional imaging,molecular imaging,
 spm25_25.01.02_20260629 categories:functional imaging,molecular imaging,structural imaging,
 spm25_26.10.01_20261016 categories:functional imaging,molecular imaging,structural imaging,
+spmbiasfield_26.10.01_20261228 categories:image reconstruction,structural imaging,
 spmpython_25.1.2.post2_20261010 categories:functional imaging,image registration,image segmentation,structural imaging,
 spmpython_26.10.1_20261201 categories:functional imaging,image registration,image segmentation,structural imaging,
 spmpython_arm64_25.1.2.post2_20261010 categories:functional imaging,image registration,image segmentation,structural imaging,
