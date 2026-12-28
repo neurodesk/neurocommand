@@ -66,3 +66,13 @@ def test_wrapper_reconciliation_still_treats_new_form_as_disabled(tmp_path):
     write(wrapper)
     state, _ = _classify_wrapper(container, "recon-all", wrapper.read_bytes())
     assert state is WrapperState.DISABLED
+
+
+def test_retirement_notice_is_preserved_without_legacy_bug_claim(tmp_path):
+    content = (
+        "#!/usr/bin/env bash\n# neurodesk-retired-v1\n"
+        f"echo 'apptainer pull docker://vnmd/{REF}' >&2\nexit 1\n"
+    )
+    state, replacement = _classify_wrapper(tmp_path, "recon-all", content.encode())
+    assert state is WrapperState.DISABLED
+    assert replacement is None

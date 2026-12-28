@@ -200,7 +200,10 @@ def _classify_wrapper(
 ) -> tuple[WrapperState, bytes | None]:
     if (
         content.startswith(b"#!/usr/bin/env bash\n")
-        and DISABLED_NOTICE in content
+        and (
+            DISABLED_NOTICE in content
+            or content.startswith(b"#!/usr/bin/env bash\n# neurodesk-retired-v1\n")
+        )
         and DISABLED_PULL_HINT in content
     ):
         return WrapperState.DISABLED, None
