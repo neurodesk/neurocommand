@@ -656,7 +656,11 @@ def _version_tuple(version: str) -> tuple[int, ...]:
 
 def _is_lmod_modulefile(path: Path) -> bool:
     name = path.name
-    if name.startswith(".") or name.endswith("~") or name == "default":
+    # Spider indexes hidden retirement targets even though avail omits them.
+    # The sibling .modulerc defines aliases and is not itself a module.
+    if name.startswith(".") and not name.startswith(".retired-"):
+        return False
+    if name.endswith("~") or name == "default":
         return False
     if name.endswith(".lua"):
         return path.is_file()

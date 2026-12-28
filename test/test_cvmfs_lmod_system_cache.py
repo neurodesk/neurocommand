@@ -670,3 +670,13 @@ def test_count_selected_modules_skips_non_module_files(tmp_path):
     (tool_dir / "1.0.lua~").write_text("-- backup\n", encoding="utf-8")
     (tool_dir / "default").symlink_to("1.0.lua")
     assert lmod_cache.count_selected_modules(repo / "neurodesk-modules") == 3
+
+
+def test_cache_counts_hidden_retirement_targets_without_counting_aliases(tmp_path):
+    modules = _make_sample_repo(tmp_path) / "neurodesk-modules"
+    tool = modules / "functional_imaging" / "demo"
+    (tool / ".modulerc").write_text(
+        "#%Module1.0\nmodule-version demo/.retired-0.8 0.8\n"
+    )
+    (tool / ".retired-0.8").write_text('#%Module1.0\nerror "Retired"\n')
+    assert lmod_cache.count_selected_modules(modules) == 4
