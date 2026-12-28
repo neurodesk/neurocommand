@@ -10081,6 +10081,21 @@
         "citation": "Tierney, Tim M., Nicholas A. Alexander, John Ashburner, et al. \u201cSPM 25: Open Source Neuroimaging Analysis Software.\u201d Journal of Open Source Software 10, no. 110 (2025): 8103. https://doi.org/10.21105/joss.08103.",
         "description": "Statistical Parametric Mapping refers to the construction and assessment of spatially extended statistical processes used to test hypotheses about functional imaging data. These ideas have been instantiated in a free and open source software that is called SPM.\n\nThe SPM software package has been designed for the analysis of brain imaging data sequences. The sequences can be a series of images from different cohorts, or time-series from the same subject. The current release is designed for the analysis of fMRI, PET, SPECT, EEG and MEG."
     },
+    "spmbiasfield": {
+        "apps": {
+            "spmbiasfield 26.10.01": {
+                "version": "20261228",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image reconstruction",
+            "structural imaging"
+        ],
+        "citation": "Ashburner J, Friston KJ. Unified segmentation. NeuroImage. 2005;26(3):839-851. doi:10.1016/j.neuroimage.2005.02.018\nTierney TM, Alexander NA, Ashburner J, et al. SPM 25: Open Source Neuroimaging Analysis Software. Journal of Open Source Software. 2025;10(110):8103. doi:10.21105/joss.08103",
+        "description": "OpenRecon image-to-image app that removes the receive/transmit (B1) intensity bias from reconstructed magnitude images with SPM26 unified segmentation. It is intended for 7T, where B1+ inhomogeneity leaves bright and dark regions (for example left-right asymmetric clinical DWI and T1-weighted images). It runs the official compiled SPM standalone on the free MATLAB Runtime, so no MATLAB licence is required. Scanner outputs (OpenRecon config `spmbiasfield`): - original images (`sendoriginal`, default on) - bias field corrected images, series suffix `SPM_BICO` - optional tissue probability maps c1-c5 (grey matter, white matter, CSF, bone, soft tissue) scaled 0-1000 (`sendsegmentation`, default off) Settings: bias regularisation 0.001 and bias FWHM 60 mm by default (UI parameters `biasreg` and `biasfwhm`). See OpenReconREADME.md for details."
+    },
     "spmpython": {
         "apps": {
             "spmpython 25.1.2.post2": {
