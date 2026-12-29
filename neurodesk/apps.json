@@ -4607,7 +4607,7 @@
                 "apptainer_args": []
             },
             "histo2mri 0.2.0": {
-                "version": "20261216",
+                "version": "20261228",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4618,7 +4618,7 @@
             "image registration"
         ],
         "citation": "Pittayapong S, Bachrat\u00e1 B, Erber I, Endmayr V, Menard C, Bogner W,\nH\u00f6ftberger R, Hametner S, Grabner G. Single-Section Histology-MRI Brain\nRegistration: An Automated 2D-to-3D Approach Without Auxiliary Data.\nhttps://github.com/spittayapong/histo2mri",
-        "description": "Registration of 2D histology sections to a 3D MRI volume. For each section histo2mri estimates the corresponding, potentially curved surface in MRI space and resamples both images onto it, giving bidirectional coordinate mapping. Works on single images or a BIDS dataset. The container also includes cleanslide, so raw histology can be cleaned before registration with --cleanslide. Runs on CPU; on x86_64, CUDA 13.2 PyTorch is included so GPU acceleration is used when started with NVIDIA support and a compatible CUDA 13 driver (falling back to CPU otherwise; aarch64 uses CPU PyTorch). A raw T1w head scan can be prepared for registration with the preprocess-mri subcommand or the --preprocess-mri flag: N4 bias correction, a SynthSeg 2.0 brain mask (ONNX Runtime on CPU), masking, crop and, for anisotropic voxels, isotropic resampling. The SynthSeg 2.0 model is included and set through HISTO2MRI_SYNTHSEG_MODEL, so no download is needed at runtime."
+        "description": "Registration of 2D histology sections to a 3D MRI volume. For each section histo2mri estimates the corresponding, potentially curved surface in MRI space and resamples both images onto it, giving bidirectional coordinate mapping. Works on single images or a BIDS dataset. The container also includes cleanslide, so raw histology can be cleaned before registration with --cleanslide. Runs on CPU; on x86_64, CUDA 12.9 PyTorch is included so GPU acceleration is used when started with NVIDIA support on a supported GPU (sm_75 / Turing or newer) and a CUDA 12 Linux driver (525.60.13 or newer; tested on driver 535), falling back to CPU when CUDA is unavailable; aarch64 uses CPU PyTorch. A raw T1w head scan can be prepared for registration with the preprocess-mri subcommand or the --preprocess-mri flag: N4 bias correction, a SynthSeg 2.0 brain mask (ONNX Runtime on CPU), masking, crop and, for anisotropic voxels, isotropic resampling. The SynthSeg 2.0 model is included and set through HISTO2MRI_SYNTHSEG_MODEL, so no download is needed at runtime."
     },
     "histo2mri_arm64": {
         "apps": {
@@ -4628,7 +4628,7 @@
                 "apptainer_args": []
             },
             "histo2mri_arm64 0.2.0": {
-                "version": "20261216",
+                "version": "20261228",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4639,7 +4639,7 @@
             "image registration"
         ],
         "citation": "Pittayapong S, Bachrat\u00e1 B, Erber I, Endmayr V, Menard C, Bogner W,\nH\u00f6ftberger R, Hametner S, Grabner G. Single-Section Histology-MRI Brain\nRegistration: An Automated 2D-to-3D Approach Without Auxiliary Data.\nhttps://github.com/spittayapong/histo2mri",
-        "description": "Registration of 2D histology sections to a 3D MRI volume. For each section histo2mri estimates the corresponding, potentially curved surface in MRI space and resamples both images onto it, giving bidirectional coordinate mapping. Works on single images or a BIDS dataset. The container also includes cleanslide, so raw histology can be cleaned before registration with --cleanslide. Runs on CPU; on x86_64, CUDA 13.2 PyTorch is included so GPU acceleration is used when started with NVIDIA support and a compatible CUDA 13 driver (falling back to CPU otherwise; aarch64 uses CPU PyTorch). A raw T1w head scan can be prepared for registration with the preprocess-mri subcommand or the --preprocess-mri flag: N4 bias correction, a SynthSeg 2.0 brain mask (ONNX Runtime on CPU), masking, crop and, for anisotropic voxels, isotropic resampling. The SynthSeg 2.0 model is included and set through HISTO2MRI_SYNTHSEG_MODEL, so no download is needed at runtime."
+        "description": "Registration of 2D histology sections to a 3D MRI volume. For each section histo2mri estimates the corresponding, potentially curved surface in MRI space and resamples both images onto it, giving bidirectional coordinate mapping. Works on single images or a BIDS dataset. The container also includes cleanslide, so raw histology can be cleaned before registration with --cleanslide. Runs on CPU; on x86_64, CUDA 12.9 PyTorch is included so GPU acceleration is used when started with NVIDIA support on a supported GPU (sm_75 / Turing or newer) and a CUDA 12 Linux driver (525.60.13 or newer; tested on driver 535), falling back to CPU when CUDA is unavailable; aarch64 uses CPU PyTorch. A raw T1w head scan can be prepared for registration with the preprocess-mri subcommand or the --preprocess-mri flag: N4 bias correction, a SynthSeg 2.0 brain mask (ONNX Runtime on CPU), masking, crop and, for anisotropic voxels, isotropic resampling. The SynthSeg 2.0 model is included and set through HISTO2MRI_SYNTHSEG_MODEL, so no download is needed at runtime."
     },
     "histoqc": {
         "apps": {
