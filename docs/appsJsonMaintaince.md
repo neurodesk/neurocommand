@@ -31,9 +31,9 @@ The `apps.json` file at `/neurodesk/apps.json` serves as the master registry con
   - Manages application icons and categories
 - **Location**: `/neurodesk/build_menu.py:195-218`
 
-#### `cvmfs/json_gen.py`  
-- **Purpose**: Converts log.txt to website-friendly JSON format; `generate_metadata.py --applist` calls it
-- **Output**: Generates `cvmfs/applist.json` for website display
+#### `cvmfs/json_gen.py`
+- **Purpose**: Converts `log.txt` to JSON format; `generate_metadata.py --applist` calls it
+- **Output**: Generates `cvmfs/applist.json` (derived JSON inventory; `neurodesk.org` now reads the `scigetorg/apps-catalog` feed)
 - **Location**: `/cvmfs/json_gen.py`
 
 ### 3. Container Management Scripts
@@ -289,7 +289,7 @@ bash .github/workflows/scripts/publish_cvmfs_metadata.sh "$TRIGGER_SHA"
 - Regenerates `cvmfs/log.txt` and `cvmfs/applist.json` from `main`'s `apps.json` and publishes them only after every listed image answers HTTP 200 in Nectar and AWS and is present in a signed, committed public CVMFS snapshot. No revision passes between the jobs; a job output could not carry one, because GitHub drops outputs that contain a masked secret value
 - If images are missing because `main` has a newer `apps.json` than the triggering commit, the job exits successfully and leaves publication to that newer run. Missing images for the triggering commit's own inventory fail the job
 - Opens or updates the `bot/cvmfs-metadata` pull request and squash-merges it once the required `quality required` check passes on that head. It rebuilds the branch when `main` advances, confirms that `main` contains the generated files, and fails if the PR is not merged within its retry window
-- `cvmfs/log.txt` on `main` is therefore the published inventory: every entry was confirmed in Nectar, AWS object storage, and committed public CVMFS before promotion. The website reads `applist.json`, and the Neurodesktop object-storage check verifies it. A rerun of an older run publishes the current inventory, never an older one
+- `cvmfs/log.txt` on `main` is therefore the published inventory: every entry was confirmed in Nectar, AWS object storage, and committed public CVMFS before promotion. The Neurodesktop object-storage check verifies `applist.json` (while `neurodesk.org` now reads the `scigetorg/apps-catalog` feed rather than `cvmfs/applist.json`). A rerun of an older run publishes the current inventory, never an older one
 - Stale-object cleanup never deletes an image that the published inventory lists
 
 The readiness command is `python3 cvmfs/check_publication.py --log cvmfs/log.txt`.
@@ -365,9 +365,8 @@ The `build_menu.py` script creates:
 - Module system integration for HPC environments
 
 ### 3. Website Integration
-- `cvmfs/applist.json` consumed by Neurodesk website
-- Displays available containers and categories
-- Updates automatically on apps.json changes
+- The Neurodesk website (`neurodesk/neurodesk.github.io`) builds its application catalog and badges from the `scigetorg/apps-catalog` feed (`https://apps-catalog.scigetorg.workers.dev/neuroimaging/apps.json`), not from `cvmfs/applist.json`
+- Staging rebuilds on its own schedule; production is promoted via `promote-to-prod.yml`
 
 ### 4. CVMFS Distribution
 - Containers distributed via CVMFS for global access
