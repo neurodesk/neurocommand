@@ -1322,7 +1322,7 @@
                 "apptainer_args": []
             },
             "brainlesion 1.1.0": {
-                "version": "20261225",
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2153,7 +2153,7 @@
                 "exec": ""
             },
             "code 240320": {
-                "version": "20261219",
+                "version": "20261229",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2166,7 +2166,7 @@
     "code_arm64": {
         "apps": {
             "code_arm64 240320": {
-                "version": "20261219",
+                "version": "20261229",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2544,6 +2544,11 @@
                 "version": "20261103",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "datalad 1.9.0": {
+                "version": "20261228",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -2571,6 +2576,11 @@
             },
             "datalad_arm64 1.8.0": {
                 "version": "20261103",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "datalad_arm64 1.9.0": {
+                "version": "20261228",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -5088,6 +5098,21 @@
                 "exec": "julia",
                 "apptainer_args": []
             },
+            "julia 1.13.6": {
+                "version": "20261229",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "vscodeGUI-julia 1.13.6": {
+                "version": "20261229",
+                "exec": "code",
+                "apptainer_args": []
+            },
+            "REPLGUI-julia 1.13.6": {
+                "version": "20261229",
+                "exec": "julia",
+                "apptainer_args": []
+            },
             "julia 1.4.1": {
                 "version": "20210105",
                 "exec": ""
@@ -5124,6 +5149,21 @@
             },
             "REPLGUI-julia_arm64 1.13.5": {
                 "version": "20261211",
+                "exec": "julia",
+                "apptainer_args": []
+            },
+            "julia_arm64 1.13.6": {
+                "version": "20261229",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "vscodeGUI-julia_arm64 1.13.6": {
+                "version": "20261229",
+                "exec": "code",
+                "apptainer_args": []
+            },
+            "REPLGUI-julia_arm64 1.13.6": {
+                "version": "20261229",
                 "exec": "julia",
                 "apptainer_args": []
             }
@@ -5720,6 +5760,11 @@
         "apps": {
             "limbstack 0.2.20261223": {
                 "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "limbstack 0.2.20261225": {
+                "version": "20261226",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6434,7 +6479,7 @@
                 "apptainer_args": []
             },
             "mne 1.13.2": {
-                "version": "20261219",
+                "version": "20261229",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6448,7 +6493,7 @@
     "mne_arm64": {
         "apps": {
             "mne_arm64 1.13.2": {
-                "version": "20261219",
+                "version": "20261229",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6467,7 +6512,7 @@
                 "apptainer_args": []
             },
             "mneextended 1.2.0": {
-                "version": "20261218",
+                "version": "20261229",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -6482,7 +6527,7 @@
     "mneextended_arm64": {
         "apps": {
             "mneextended_arm64 1.2.0": {
-                "version": "20261218",
+                "version": "20261229",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -11065,6 +11110,11 @@
                 "version": "20261213",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "webknossos 5.4.0": {
+                "version": "20261227",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -11230,6 +11280,11 @@
                 "version": "20261214",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "wsidicomizer 0.34.0": {
+                "version": "20261227",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -11247,6 +11302,11 @@
             },
             "wsidicomizer_arm64 0.33.0": {
                 "version": "20261214",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "wsidicomizer_arm64 0.34.0": {
+                "version": "20261227",
                 "exec": "",
                 "apptainer_args": []
             }
