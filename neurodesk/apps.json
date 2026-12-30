@@ -1889,6 +1889,11 @@
                 "version": "20261004",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "chimera-brainparcellation 0.5.0": {
+                "version": "20261227",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -6807,6 +6812,11 @@
                 "version": "20261122",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "mritools 5.0.0": {
+                "version": "20261230",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -6829,6 +6839,11 @@
             },
             "mritools_arm64 4.9.2": {
                 "version": "20261122",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "mritools_arm64 5.0.0": {
+                "version": "20261230",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -10033,6 +10048,11 @@
                 "version": "20260916",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "spinalcordtoolbox 7.4.0": {
+                "version": "20261230",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -10047,6 +10067,11 @@
                 "version": "20261223",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "spinalcordtoolbox_arm64 7.4.0": {
+                "version": "20261230",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -10059,6 +10084,11 @@
         "apps": {
             "spinalcordtoolbox_lite 7.3.0": {
                 "version": "20261223",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "spinalcordtoolbox_lite 7.4.0": {
+                "version": "20261230",
                 "exec": "",
                 "apptainer_args": []
             }
