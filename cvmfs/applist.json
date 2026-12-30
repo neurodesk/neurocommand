@@ -1306,6 +1306,13 @@
             ]
         },
         {
+            "application": "clearswi_1.9.1_20261230",
+            "categories": [
+                "phase processing",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "clearswi_arm64_1.7.1_20261121",
             "categories": [
                 "phase processing",
@@ -1314,6 +1321,13 @@
         },
         {
             "application": "clearswi_arm64_1.8.1_20261205",
+            "categories": [
+                "phase processing",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "clearswi_arm64_1.9.1_20261230",
             "categories": [
                 "phase processing",
                 "structural imaging"
@@ -4666,6 +4680,14 @@
         },
         {
             "application": "ohdsihades_1.23.0_20261222",
+            "categories": [
+                "quality control",
+                "statistics",
+                "workflows"
+            ]
+        },
+        {
+            "application": "ohdsihades-rstudio_1.23.0_20261230",
             "categories": [
                 "quality control",
                 "statistics",
