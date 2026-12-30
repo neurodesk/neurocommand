@@ -2,10 +2,11 @@
 """Generate the published container inventory from neurodesk/apps.json.
 
 cvmfs/log.txt lists one ``<container>_<version>_<builddate> categories:...``
-entry per primary container app. cvmfs/applist.json is derived from it for the
-website. The upload workflow publishes both files only after every listed image
-is available in object storage and committed public CVMFS; other tools use the same generator to compute
-the inventory that apps.json currently describes.
+entry per primary container app, and cvmfs/applist.json is the derived JSON
+inventory. The upload workflow publishes both files only after every listed
+image is available in object storage and committed public CVMFS; other tools
+use the same generator to compute the inventory that apps.json currently
+describes.
 """
 
 import argparse
@@ -73,7 +74,7 @@ def main() -> None:
     parser.add_argument(
         "--applist",
         type=Path,
-        help="Also write the website applist derived from the log.",
+        help="Also write the derived JSON applist from the log.",
     )
     args = parser.parse_args()
     write_metadata(args.apps_json, args.log, args.applist)
