@@ -1249,6 +1249,13 @@
             ]
         },
         {
+            "application": "chimera-brainparcellation_0.5.0_20261227",
+            "categories": [
+                "image segmentation",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "civet_2.1.1_20260727",
             "categories": [
                 "structural imaging"
@@ -4055,6 +4062,12 @@
             ]
         },
         {
+            "application": "mritools_5.0.0_20261230",
+            "categories": [
+                "phase processing"
+            ]
+        },
+        {
             "application": "mritools_arm64_4.10.0_20261202",
             "categories": [
                 "phase processing"
@@ -4068,6 +4081,12 @@
         },
         {
             "application": "mritools_arm64_4.9.2_20261122",
+            "categories": [
+                "phase processing"
+            ]
+        },
+        {
+            "application": "mritools_arm64_5.0.0_20261230",
             "categories": [
                 "phase processing"
             ]
@@ -5982,13 +6001,31 @@
             ]
         },
         {
+            "application": "spinalcordtoolbox_7.4.0_20261230",
+            "categories": [
+                "spine"
+            ]
+        },
+        {
             "application": "spinalcordtoolbox_arm64_7.3.0_20261223",
             "categories": [
                 "spine"
             ]
         },
         {
+            "application": "spinalcordtoolbox_arm64_7.4.0_20261230",
+            "categories": [
+                "spine"
+            ]
+        },
+        {
             "application": "spinalcordtoolbox_lite_7.3.0_20261223",
+            "categories": [
+                "spine"
+            ]
+        },
+        {
+            "application": "spinalcordtoolbox_lite_7.4.0_20261230",
             "categories": [
                 "spine"
             ]
