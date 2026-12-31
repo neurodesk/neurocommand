@@ -453,6 +453,12 @@
             ]
         },
         {
+            "application": "b1-b0-mapping_0.2.20261230_20261231",
+            "categories": [
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "bart_0.7.00_20210302",
             "categories": [
                 "image reconstruction"
@@ -825,6 +831,13 @@
             ]
         },
         {
+            "application": "bison_0.3.20261230_20261231",
+            "categories": [
+                "image segmentation",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "blastct_2.0.0_20260512",
             "categories": [
                 "structural imaging"
@@ -870,6 +883,14 @@
             ]
         },
         {
+            "application": "brain-extraction_0.7.20261230_20261231",
+            "categories": [
+                "image reconstruction",
+                "image segmentation",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "brainager_2.1.0_20251220",
             "categories": [
                 "structural imaging"
@@ -891,7 +912,25 @@
             ]
         },
         {
+            "application": "brainchomp_0.3.20261230_20261231",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "preclinical imaging",
+                "rodent imaging"
+            ]
+        },
+        {
             "application": "brainchop_0.2.20261219_20261224",
+            "categories": [
+                "image reconstruction",
+                "image segmentation",
+                "machine learning",
+                "structural imaging"
+            ]
+        },
+        {
+            "application": "brainchop_0.2.20261230_20261231",
             "categories": [
                 "image reconstruction",
                 "image segmentation",
@@ -5175,6 +5214,22 @@
             ]
         },
         {
+            "application": "pymca_5.9.7_20261230",
+            "categories": [
+                "quantitative imaging",
+                "spectroscopy",
+                "visualization"
+            ]
+        },
+        {
+            "application": "pymca_arm64_5.9.7_20261230",
+            "categories": [
+                "quantitative imaging",
+                "spectroscopy",
+                "visualization"
+            ]
+        },
+        {
             "application": "pymol_3.1.0_20261123",
             "categories": [
                 "cryo EM",
@@ -6417,6 +6472,14 @@
             "application": "tissuumaps_3.2.1.14_20261124",
             "categories": [
                 "molecular biology",
+                "visualization"
+            ]
+        },
+        {
+            "application": "tomviz_3.1.1_20261230",
+            "categories": [
+                "cryo EM",
+                "image reconstruction",
                 "visualization"
             ]
         },
