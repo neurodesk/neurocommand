@@ -319,6 +319,11 @@
                 "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "ants-denoise 0.5.20261230": {
+                "version": "20261230",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -332,6 +337,11 @@
         "apps": {
             "ants-webapp 0.7.20261219": {
                 "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "ants-webapp 0.7.20261230": {
+                "version": "20261230",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -427,6 +437,11 @@
                 "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "aria-report 0.2.20261230": {
+                "version": "20261230",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -454,6 +469,11 @@
         "apps": {
             "asl-perfusion 0.1.20261213": {
                 "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "asl-perfusion 0.1.20261230": {
+                "version": "20261230",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -506,6 +526,11 @@
         "apps": {
             "aurora 0.2.20261226": {
                 "version": "20261227",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "aurora 0.2.20261230": {
+                "version": "20261230",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7338,7 +7363,7 @@
                 "apptainer_args": []
             },
             "neurodesktop-lite 20260428.1.0": {
-                "version": "20261223",
+                "version": "20261231",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7360,7 +7385,7 @@
                 "apptainer_args": []
             },
             "neurodesktop-lite_arm64 20260428.1.0": {
-                "version": "20261223",
+                "version": "20261231",
                 "exec": "",
                 "apptainer_args": []
             }
