@@ -594,6 +594,11 @@
                 "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "b1-b0-mapping 0.2.20261230": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1109,6 +1114,11 @@
                 "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "bison 0.3.20261230": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1204,6 +1214,11 @@
                 "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "brain-extraction 0.7.20261230": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1239,6 +1254,11 @@
                 "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "brainchomp 0.3.20261230": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1254,6 +1274,11 @@
         "apps": {
             "brainchop 0.2.20261219": {
                 "version": "20261224",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "brainchop 0.2.20261230": {
+                "version": "20261231",
                 "exec": "",
                 "apptainer_args": []
             }
