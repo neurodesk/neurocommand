@@ -1846,6 +1846,58 @@
         "citation": "Pachitariu, M., Rariden, M., & Stringer, C. (2025). Cellpose-SAM:\nsuperhuman generalization for cellular segmentation. bioRxiv.\nhttps://doi.org/10.1101/2025.04.28.651001\n\nStringer, C., Wang, T., Michaelos, M., & Pachitariu, M. (2021).\nCellpose: a generalist algorithm for cellular segmentation. Nature Methods,\n18(1), 100-106. https://doi.org/10.1038/s41592-020-01018-x",
         "description": "Cellpose 4 (Cellpose-SAM) is a generalist deep-learning algorithm and interactive Qt6 GUI for 2D and 3D cellular and nuclear segmentation in microscopy images. This container includes CUDA-enabled PyTorch on x86_64 (CPU wheels on ARM64) and covers both 2D (`cellpose`) and 3D Z-stack (`cellpose-3d` / `cellpose --Zstack`) workflows."
     },
+    "cellpose3": {
+        "apps": {
+            "cellpose3 3.1.1.3": {
+                "version": "20261230",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "Cellpose 3-cellpose3 3.1.1.3": {
+                "version": "20261230",
+                "exec": "cellpose3",
+                "apptainer_args": []
+            },
+            "Cellpose 3 3D-cellpose3 3.1.1.3": {
+                "version": "20261230",
+                "exec": "cellpose3-3d",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image segmentation",
+            "machine learning",
+            "visualization"
+        ],
+        "citation": "Stringer, C., & Pachitariu, M. (2025). Cellpose3: one-click image\nrestoration for improved segmentation. Nature Methods.\nhttps://doi.org/10.1038/s41592-025-02595-5\n\nPachitariu, M., & Stringer, C. (2022). Cellpose 2.0: how to train your own\nmodel. Nature Methods, 19, 1634-1641.\nhttps://doi.org/10.1038/s41592-022-01663-4\n\nStringer, C., Wang, T., Michaelos, M., & Pachitariu, M. (2021).\nCellpose: a generalist algorithm for cellular segmentation. Nature Methods,\n18(1), 100-106. https://doi.org/10.1038/s41592-020-01018-x",
+        "description": "Cellpose 3 is a generalist deep-learning algorithm and interactive Qt6 GUI for 2D and 3D cellular and nuclear segmentation and one-click image restoration (`cyto3` and legacy Cellpose 3 models). This standalone frozen Cellpose 3.x container is maintained alongside `cellpose` (4.x / Cellpose-SAM), includes CUDA-enabled PyTorch on x86_64 (official CPU wheels on ARM64), uses Ubuntu system Qt6/PyQt6 packages, and supports both 2D (`cellpose3` / `cellpose`) and 3D Z-stack (`cellpose3-3d` / `cellpose3 --Zstack`) workflows."
+    },
+    "cellpose3_arm64": {
+        "apps": {
+            "cellpose3_arm64 3.1.1.3": {
+                "version": "20261230",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "Cellpose 3-cellpose3_arm64 3.1.1.3": {
+                "version": "20261230",
+                "exec": "cellpose3",
+                "apptainer_args": []
+            },
+            "Cellpose 3 3D-cellpose3_arm64 3.1.1.3": {
+                "version": "20261230",
+                "exec": "cellpose3-3d",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image segmentation",
+            "machine learning",
+            "visualization"
+        ],
+        "citation": "Stringer, C., & Pachitariu, M. (2025). Cellpose3: one-click image\nrestoration for improved segmentation. Nature Methods.\nhttps://doi.org/10.1038/s41592-025-02595-5\n\nPachitariu, M., & Stringer, C. (2022). Cellpose 2.0: how to train your own\nmodel. Nature Methods, 19, 1634-1641.\nhttps://doi.org/10.1038/s41592-022-01663-4\n\nStringer, C., Wang, T., Michaelos, M., & Pachitariu, M. (2021).\nCellpose: a generalist algorithm for cellular segmentation. Nature Methods,\n18(1), 100-106. https://doi.org/10.1038/s41592-020-01018-x",
+        "description": "Cellpose 3 is a generalist deep-learning algorithm and interactive Qt6 GUI for 2D and 3D cellular and nuclear segmentation and one-click image restoration (`cyto3` and legacy Cellpose 3 models). This standalone frozen Cellpose 3.x container is maintained alongside `cellpose` (4.x / Cellpose-SAM), includes CUDA-enabled PyTorch on x86_64 (official CPU wheels on ARM64), uses Ubuntu system Qt6/PyQt6 packages, and supports both 2D (`cellpose3` / `cellpose`) and 3D Z-stack (`cellpose3-3d` / `cellpose3 --Zstack`) workflows."
+    },
     "cellpose_arm64": {
         "apps": {
             "cellpose_arm64 4.2.1.1": {
@@ -2463,6 +2515,20 @@
             "workflows"
         ],
         "citation": "Craddock, R. C., Sikka, S., Cheung, B., Khanuja, R., Ghosh, S. S., Yan, C., ... & Milham, M. P. (2013). Towards automated analysis of connectomes: The configurable pipeline for the analysis of connectomes (C-PAC). Frontiers in Neuroinformatics, 7, 42. doi:10.3389/fninf.2013.00042.\n\nPlease also cite the Zenodo DOI for the version you're referencing."
+    },
+    "cryocare": {
+        "apps": {
+            "cryocare 0.3.0": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "cryo EM"
+        ],
+        "citation": "Buchholz, T.-O., Jordan, M., Pigino, G., & Jug, F. (2019). Cryo-CARE:\nContent-Aware Image Restoration for Cryo-Transmission Electron Microscopy\nData. 2019 IEEE 16th International Symposium on Biomedical Imaging (ISBI\n2019), 502-506. https://doi.org/10.1109/ISBI.2019.8759519\n\nBuchholz, T.-O., Krull, A., Shahidi, R., Pigino, G., Jekely, G., & Jug, F.\n(2019). Content-aware image restoration for electron microscopy. Methods in\nCell Biology, 152, 277-289. https://doi.org/10.1016/bs.mcb.2019.05.001",
+        "description": "cryoCARE is a deep-learning framework for Noise2Noise 3D cryo-electron tomography (cryo-ET) tomogram denoising. It trains a 3D U-Net directly on paired even/odd half-tomogram reconstructions without requiring clean ground truth. This container provides cryoCARE 0.3.0 with CSBDeep 0.7.4 and TensorFlow 2.15.1 (CUDA 12.2 / cuDNN 8.9 GPU runtime wheels on x86_64, with automatic CPU fallback)."
     },
     "cryosparc": {
         "apps": {
@@ -3253,6 +3319,36 @@
         ],
         "citation": "@article{Yu2008,\nauthor  = {Yu, Huanzhou and Shimakawa, Ann and McKenzie, Charles A. and Brodsky, Ethan and Brittain, Jean H. and Reeder, Scott B.},\ntitle   = {Multiecho water-fat separation and simultaneous R2* estimation with multifrequency fat spectrum modeling},\njournal = {Magnetic Resonance in Medicine},\nvolume  = {60},\nnumber  = {5},\npages   = {1122--1134},\nyear    = {2008},\ndoi     = {10.1002/mrm.21737}\n}",
         "description": "Computes signal fat fraction, water, fat, R2* and field maps from multi-echo gradient-echo images. This is the command line of the Neurodesk web app, which also runs as a Siemens OpenRecon reconstruction. For research use only."
+    },
+    "drishti": {
+        "apps": {
+            "drishti 3.2.0": {
+                "version": "20261230",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "Drishti-drishti 3.2.0": {
+                "version": "20261230",
+                "exec": "drishti",
+                "apptainer_args": []
+            },
+            "Drishti Import-drishti 3.2.0": {
+                "version": "20261230",
+                "exec": "drishtiimport",
+                "apptainer_args": []
+            },
+            "Drishti Paint-drishti 3.2.0": {
+                "version": "20261230",
+                "exec": "drishtipaint",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "structural imaging",
+            "visualization"
+        ],
+        "citation": "Ajay Limaye; Drishti: a volume exploration and presentation tool.\nProc. SPIE 8506, Developments in X-Ray Tomography VIII, 85060X (October 17, 2012)\n\nHu Yuzhi, Limaye Ajay and Lu Jing (2020). Three-dimensional segmentation of\ncomputed tomography data using Drishti Paint: new tools and developments.\nR. Soc. Open Sci. 7:201033. https://doi.org/10.1098/rsos.201033",
+        "description": "Drishti is an open-source scientific volumetric exploration, rendering, and segmentation suite developed by Ajay Limaye at the National Computational Infrastructure (NCI) VizLab / Australian National University (ANU), widely used for micro-CT, X-ray tomography, and electron microscopy datasets. This container packages Drishti 3.2 (the latest official Linux release; upstream v4.0 releases are Windows-only)."
     },
     "dsc-mri": {
         "apps": {
@@ -4046,6 +4142,76 @@
             "image reconstruction"
         ],
         "citation": "Huber L, Stirnberg R, Morgan AT, et al. Short-term gradient imperfections in high-resolution EPI lead to Fuzzy Ripple artifacts. Magn Reson Med. 2025;94(2):571-587. doi:10.1002/mrm.30489"
+    },
+    "frugaleda": {
+        "apps": {
+            "frugaleda 1.0.0": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "LibrePCB (FrugalEDA)-frugaleda 1.0.0": {
+                "version": "20261231",
+                "exec": "librepcb",
+                "apptainer_args": []
+            },
+            "JOINUS-D-frugaleda 1.0.0": {
+                "version": "20261231",
+                "exec": "JOINUS-D",
+                "apptainer_args": []
+            },
+            "L2SPICE-frugaleda 1.0.0": {
+                "version": "20261231",
+                "exec": "L2SPICE",
+                "apptainer_args": []
+            },
+            "FrugalPlot-frugaleda 1.0.0": {
+                "version": "20261231",
+                "exec": "FrugalPlot",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "programming",
+            "visualization"
+        ],
+        "citation": "Pascal Febvre, Arsenii Serebriakov, Eric K. Herman.\nFrugalEDA-installer: one tag, seven platforms for traceable scientific software suites.\narXiv:2612.46542 (2026). https://doi.org/10.48550/arXiv.2612.46542",
+        "description": "FrugalEDA is an integrated open-source desktop suite for superconducting\nelectronic circuit design. It combines LibrePCB with the SuperLibre\nsuperconducting component library, L2SPICE (schematic-to-SPICE netlist\nconverter), JOINUS-D (simulation and optimization cockpit), FrugalPlot\n(waveform visualization), and the JSIM and JoSIM superconducting SPICE\nsimulators, along with tutorial examples in /opt/frugaleda/Examples."
+    },
+    "frugaleda_arm64": {
+        "apps": {
+            "frugaleda_arm64 1.0.0": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "LibrePCB (FrugalEDA)-frugaleda_arm64 1.0.0": {
+                "version": "20261231",
+                "exec": "librepcb",
+                "apptainer_args": []
+            },
+            "JOINUS-D-frugaleda_arm64 1.0.0": {
+                "version": "20261231",
+                "exec": "JOINUS-D",
+                "apptainer_args": []
+            },
+            "L2SPICE-frugaleda_arm64 1.0.0": {
+                "version": "20261231",
+                "exec": "L2SPICE",
+                "apptainer_args": []
+            },
+            "FrugalPlot-frugaleda_arm64 1.0.0": {
+                "version": "20261231",
+                "exec": "FrugalPlot",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "programming",
+            "visualization"
+        ],
+        "citation": "Pascal Febvre, Arsenii Serebriakov, Eric K. Herman.\nFrugalEDA-installer: one tag, seven platforms for traceable scientific software suites.\narXiv:2612.46542 (2026). https://doi.org/10.48550/arXiv.2612.46542",
+        "description": "FrugalEDA is an integrated open-source desktop suite for superconducting\nelectronic circuit design. It combines LibrePCB with the SuperLibre\nsuperconducting component library, L2SPICE (schematic-to-SPICE netlist\nconverter), JOINUS-D (simulation and optimization cockpit), FrugalPlot\n(waveform visualization), and the JSIM and JoSIM superconducting SPICE\nsimulators, along with tutorial examples in /opt/frugaleda/Examples."
     },
     "fsl": {
         "apps": {
@@ -5001,6 +5167,34 @@
             "optical imaging"
         ],
         "description": "`isic-cli` is the official International Skin Imaging Collaboration (ISIC) command-line interface for querying, downloading, uploading, and validating metadata for dermoscopy, clinical macro, and 3D total-body photography collections in the ISIC Archive."
+    },
+    "isonet": {
+        "apps": {
+            "isonet 2.1.0": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "cryo EM"
+        ],
+        "citation": "Liu, Y.-T., Zhang, H., Wang, H., Tao, C.-L., Bi, G.-Q., & Zhou, Z. H. (2022).\nIsotropic reconstruction for electron tomography with deep learning.\nNature Communications, 13, 6482. https://doi.org/10.1038/s41467-022-33957-8",
+        "description": "IsoNet (IsoNet2) is a PyTorch deep-learning package for cryo-electron tomography (cryo-ET) that performs self-supervised isotropic reconstruction, missing-wedge correction, CTF correction, and Noise2Noise denoising of 3D tomograms. This container packages IsoNet2 2.1.0 with CUDA 12.6-enabled PyTorch on x86_64 and CPU PyTorch on aarch64, exposing the `isonet.py` and `isonet` CLI entrypoints."
+    },
+    "isonet_arm64": {
+        "apps": {
+            "isonet_arm64 2.1.0": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "cryo EM"
+        ],
+        "citation": "Liu, Y.-T., Zhang, H., Wang, H., Tao, C.-L., Bi, G.-Q., & Zhou, Z. H. (2022).\nIsotropic reconstruction for electron tomography with deep learning.\nNature Communications, 13, 6482. https://doi.org/10.1038/s41467-022-33957-8",
+        "description": "IsoNet (IsoNet2) is a PyTorch deep-learning package for cryo-electron tomography (cryo-ET) that performs self-supervised isotropic reconstruction, missing-wedge correction, CTF correction, and Noise2Noise denoising of 3D tomograms. This container packages IsoNet2 2.1.0 with CUDA 12.6-enabled PyTorch on x86_64 and CPU PyTorch on aarch64, exposing the `isonet.py` and `isonet` CLI entrypoints."
     },
     "itksnap": {
         "apps": {
@@ -9275,12 +9469,12 @@
                 "apptainer_args": []
             },
             "qupath 0.7.1": {
-                "version": "20261211",
+                "version": "20261230",
                 "exec": "",
                 "apptainer_args": []
             },
             "qupathGUI-qupath 0.7.1": {
-                "version": "20261211",
+                "version": "20261230",
                 "exec": "QuPath",
                 "apptainer_args": []
             }
@@ -9306,12 +9500,12 @@
                 "apptainer_args": []
             },
             "qupath_arm64 0.7.1": {
-                "version": "20261211",
+                "version": "20261230",
                 "exec": "",
                 "apptainer_args": []
             },
             "qupathGUI-qupath_arm64 0.7.1": {
-                "version": "20261211",
+                "version": "20261230",
                 "exec": "QuPath",
                 "apptainer_args": []
             }
@@ -9498,7 +9692,7 @@
             "cryo EM"
         ],
         "citation": "Sjors H W Scheres. RELION: Implementation of a Bayesian approach to cryo-EM structure determination. Journal of Structural Biology, 180(3):519-530, December 2012. doi:10.1016/j.jsb.2012.09.006.",
-        "description": "RELION (REgularised LIkelihood OptimisatioN) is a stand-alone program for Maximum A Posteriori refinement of 3D reconstructions and 2D class averages in cryo-electron microscopy. This container builds RELION 5.1.1 from source for CUDA compute capabilities 7.0, 7.5, 8.0, 8.6, 8.9 and 9.0, with PTX for newer GPUs, and includes helper integrations for CTFFIND and MotionCor2. A bundled Python environment with CUDA PyTorch 2.7.1+cu128 provides the RELION Python programs: Blush regularisation, the 2D class ranker, DynaMight, Topaz, ModelAngelo, the tomography tools and the amyloid tracer. The Blush and class ranker model weights are installed in `TORCH_HOME=/opt/relion-5.1.1/torch`. ModelAngelo and the amyloid tracer download their model weights on first use, which needs a writable `TORCH_HOME`, for example `export TORCH_HOME=~/.cache/torch`. Blush and the class ranker then download their weights there too."
+        "description": "RELION (REgularised LIkelihood OptimisatioN) is a stand-alone program for Maximum A Posteriori refinement of 3D reconstructions and 2D class averages in cryo-electron microscopy. This container builds RELION 5.1.1 from source for CUDA compute capabilities 7.0, 7.5, 8.0, 8.6, 8.9 and 9.0, with PTX for newer GPUs, and includes CTFFIND for CTF estimation. RELION 5 includes its own fast, open-source (GPL-2.0) CPU motion correction implementation built in, invoked via `relion_run_motioncorr --use_own`. Proprietary UCSF MotionCor2 is not bundled in this container; users who hold an individual UCSF MotionCor2 license can bind-mount their own MotionCor2 binary at runtime and set `RELION_MOTIONCOR2_EXECUTABLE` to its path if needed. A bundled Python environment with CUDA PyTorch 2.7.1+cu128 provides the RELION Python programs: Blush regularisation, the 2D class ranker, DynaMight, Topaz, ModelAngelo, the tomography tools and the amyloid tracer. The Blush and class ranker model weights are installed in `TORCH_HOME=/opt/relion-5.1.1/torch`. ModelAngelo and the amyloid tracer download their model weights on first use, which needs a writable `TORCH_HOME`, for example `export TORCH_HOME=~/.cache/torch`. Blush and the class ranker then download their weights there too."
     },
     "romeo": {
         "apps": {
@@ -10768,6 +10962,38 @@
         "citation": "Pielawski, N., Andersson, A., Avenel, C., Behanova, A., Chelebian, E.,\nKlemm, A., Nysj\u00f6, F., Solorzano, L., & W\u00e4hlby, C. (2023). TissUUmaps 3:\nImprovements in interactive visualization, exploration, and quality\nassessment of large-scale spatial omics data. Heliyon, 9(5), e15306.\nhttps://doi.org/10.1016/j.heliyon.2023.e15306",
         "description": "TissUUmaps is an open-source, browser- and QtWebEngine-based viewer for large whole-slide microscopy images and spatial omics / point-cloud annotations, supporting pyvips and OpenSlide image backends."
     },
+    "tomopy": {
+        "apps": {
+            "tomopy 1.15.3": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image reconstruction",
+            "optical imaging",
+            "quantitative imaging"
+        ],
+        "citation": "Gursoy D, De Carlo F, Xiao X, Jacobsen C. TomoPy: a framework for\nthe analysis of synchrotron tomographic data. Journal of Synchrotron Radiation.\n2014;21(5):1188-1193. doi:10.1107/S1600577514013939",
+        "description": "TomoPy 1.15.3 paired with the ASTRA Toolbox 2.5.0 (CPU/FFTW build) and DXchange 0.2.1 provides an open-source Python environment for synchrotron and laboratory Micro-CT / X-ray tomography data I/O, preprocessing, phase retrieval, ring-artifact removal, and analytical or iterative tomographic image reconstruction (Gridrec, FBP, SIRT, SART, CGLS, and ASTRA 2D projectors)."
+    },
+    "tomopy_arm64": {
+        "apps": {
+            "tomopy_arm64 1.15.3": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "image reconstruction",
+            "optical imaging",
+            "quantitative imaging"
+        ],
+        "citation": "Gursoy D, De Carlo F, Xiao X, Jacobsen C. TomoPy: a framework for\nthe analysis of synchrotron tomographic data. Journal of Synchrotron Radiation.\n2014;21(5):1188-1193. doi:10.1107/S1600577514013939",
+        "description": "TomoPy 1.15.3 paired with the ASTRA Toolbox 2.5.0 (CPU/FFTW build) and DXchange 0.2.1 provides an open-source Python environment for synchrotron and laboratory Micro-CT / X-ray tomography data I/O, preprocessing, phase retrieval, ring-artifact removal, and analytical or iterative tomographic image reconstruction (Gridrec, FBP, SIRT, SART, CGLS, and ASTRA 2D projectors)."
+    },
     "tomviz": {
         "apps": {
             "tomviz 3.1.1": {
@@ -11266,6 +11492,20 @@
         ],
         "citation": "Jennis Meyer-Spradow, Timo Ropinski, Jorg Mensmann, Klaus H. Hinrichs:\nVoreen: A Rapid-Prototyping Environment for Ray-Casting-Based Volume Visualizations. IEEE Computer Graphics and Applications 29(6): 6-13 (2009)",
         "description": "Voreen is an open source rapid application development framework for the interactive visualization and analysis of multi-modal volumetric data sets. It provides GPU-based volume rendering and data analysis techniques."
+    },
+    "warptools": {
+        "apps": {
+            "warptools 2.0.0dev41": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "cryo EM"
+        ],
+        "citation": "Tegunov, D., & Cramer, P. (2019). Real-time cryo-electron microscopy data\npreprocessing with Warp. Nature Methods, 16, 1146-1152.\nhttps://doi.org/10.1038/s41592-019-0580-y\n\nTegunov, D., Xue, L., Dienemann, C., Cramer, P., & Mahamid, J. (2021).\nMulti-particle cryo-EM refinement with M visualizes ribosome-antibiotic\ncomplex at 3.5 \u00c5 in cells. Nature Methods, 18, 186-193.\nhttps://doi.org/10.1038/s41592-020-01054-7\n\nBurt, A., Toader, B., Warshamanage, R., von K\u00fcgelgen, A., Pyle, E.,\nZivanov, J., Kimanius, D., Bharat, T. A. M., & Tegunov, D. (2024).\nAn image processing pipeline for electron cryo-tomography in RELION-5 /\nWarpTools. Zenodo. https://doi.org/10.5281/zenodo.13982246",
+        "description": "Warp / WarpTools / M (TeamTomo) is a comprehensive cryo-EM and cryo-ET preprocessing, tomogram reconstruction, template matching, denoising, and multi-particle refinement suite (`WarpTools`, `MTools`, `MCore`, `Noise2Map`, `Noise2Mic`, `Noise2Tomo`, `Noise2Half`, `Frankenmap`, `EstimateWeights`, `MrcConverter`). Installed from the official `warpem` conda channel with CUDA 12.9 and .NET 10 runtime dependencies."
     },
     "webknossos": {
         "apps": {
