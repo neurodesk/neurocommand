@@ -9047,6 +9047,11 @@
                 "exec": "",
                 "apptainer_args": []
             },
+            "qsmxt 14.0.0": {
+                "version": "20261230",
+                "exec": "",
+                "apptainer_args": []
+            },
             "qsmxt 6.4.4": {
                 "version": "20240802",
                 "exec": ""
@@ -9085,6 +9090,11 @@
             },
             "qsmxt_arm64 13.2.0": {
                 "version": "20261217",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "qsmxt_arm64 14.0.0": {
+                "version": "20261230",
                 "exec": "",
                 "apptainer_args": []
             }
