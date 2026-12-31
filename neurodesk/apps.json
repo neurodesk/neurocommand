@@ -9683,7 +9683,7 @@
                 "apptainer_args": []
             },
             "relion 5.1.1": {
-                "version": "20261207",
+                "version": "20261231",
                 "exec": "",
                 "apptainer_args": []
             }
