@@ -254,7 +254,20 @@
             ]
         },
         {
+            "application": "ants-denoise_0.5.20261230_20261230",
+            "categories": [
+                "image reconstruction",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "ants-webapp_0.7.20261219_20261225",
+            "categories": [
+                "image registration"
+            ]
+        },
+        {
+            "application": "ants-webapp_0.7.20261230_20261230",
             "categories": [
                 "image registration"
             ]
@@ -287,6 +300,13 @@
             ]
         },
         {
+            "application": "aria-report_0.2.20261230_20261230",
+            "categories": [
+                "image segmentation",
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "ashs_2.0.0_20261227",
             "categories": [
                 "image segmentation"
@@ -294,6 +314,13 @@
         },
         {
             "application": "asl-perfusion_0.1.20261213_20261225",
+            "categories": [
+                "arterial spin labelling",
+                "quantitative imaging"
+            ]
+        },
+        {
+            "application": "asl-perfusion_0.1.20261230_20261230",
             "categories": [
                 "arterial spin labelling",
                 "quantitative imaging"
@@ -349,6 +376,14 @@
         },
         {
             "application": "aurora_0.2.20261226_20261227",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "quantitative imaging"
+            ]
+        },
+        {
+            "application": "aurora_0.2.20261230_20261230",
             "categories": [
                 "image segmentation",
                 "machine learning",
