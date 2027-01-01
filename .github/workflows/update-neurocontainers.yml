@@ -43,7 +43,7 @@ jobs:
       run: python -m pip install -r maintenance/upload-requirements.txt
     - name: Configure AWS Credentials 1
       id: creds
-      uses: aws-actions/configure-aws-credentials@ec61189d14ec14c8efccab744f656cffd0e33f37
+      uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739
       with:
         aws-region: us-east-2
         role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
