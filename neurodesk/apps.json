@@ -2530,6 +2530,38 @@
         "citation": "Buchholz, T.-O., Jordan, M., Pigino, G., & Jug, F. (2019). Cryo-CARE:\nContent-Aware Image Restoration for Cryo-Transmission Electron Microscopy\nData. 2019 IEEE 16th International Symposium on Biomedical Imaging (ISBI\n2019), 502-506. https://doi.org/10.1109/ISBI.2019.8759519\n\nBuchholz, T.-O., Krull, A., Shahidi, R., Pigino, G., Jekely, G., & Jug, F.\n(2019). Content-aware image restoration for electron microscopy. Methods in\nCell Biology, 152, 277-289. https://doi.org/10.1016/bs.mcb.2019.05.001",
         "description": "cryoCARE is a deep-learning framework for Noise2Noise 3D cryo-electron tomography (cryo-ET) tomogram denoising. It trains a 3D U-Net directly on paired even/odd half-tomogram reconstructions without requiring clean ground truth. This container provides cryoCARE 0.3.0 with CSBDeep 0.7.4 and TensorFlow 2.15.1 (CUDA 12.2 / cuDNN 8.9 GPU runtime wheels on x86_64, with automatic CPU fallback)."
     },
+    "cryodrgn": {
+        "apps": {
+            "cryodrgn 4.3.2": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "cryo EM",
+            "image reconstruction",
+            "machine learning"
+        ],
+        "citation": "Zhong, E. D., Bepler, T., Berger, B., & Davis, J. H. (2021). CryoDRGN:\nreconstruction of heterogeneous cryo-EM structures using neural networks.\nNature Methods, 18, 176-185. https://doi.org/10.1038/s41592-020-01049-4\n\nRangan, R., Feathers, R., Khavnekar, S., Lerer, A., Johnston, J.,\nKelley, R., Obr, M., Kotecha, A., & Zhong, E. D. (2024). CryoDRGN-ET:\ndeep reconstructing generative networks for visualizing dynamic\nbiomolecules inside cells. Nature Methods, 21, 1692-1701.\nhttps://doi.org/10.1038/s41592-024-02340-4\n\nLevy, A., Raghu, R., Feathers, R., Grzadkowski, M., Poitevin, F.,\nJohnston, J. D., Vallese, F., Clarke, O. B., Wetzstein, G., &\nZhong, E. D. (2025). CryoDRGN-AI: neural ab initio reconstruction of\nchallenging cryo-EM and cryo-ET datasets. Nature Methods.\nhttps://doi.org/10.1038/s41592-025-02720-4",
+        "description": "cryoDRGN (Deep Reconstructing Generative Networks) is a neural network algorithm for 3D continuous conformational heterogeneity analysis and ab initio reconstruction from single-particle cryo-EM and cryo-ET datasets. This container includes CUDA-enabled PyTorch on x86_64 (official CPU wheels on ARM64) and exposes both `cryodrgn` and `cryodrgn_utils` CLI entrypoints."
+    },
+    "cryodrgn_arm64": {
+        "apps": {
+            "cryodrgn_arm64 4.3.2": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "cryo EM",
+            "image reconstruction",
+            "machine learning"
+        ],
+        "citation": "Zhong, E. D., Bepler, T., Berger, B., & Davis, J. H. (2021). CryoDRGN:\nreconstruction of heterogeneous cryo-EM structures using neural networks.\nNature Methods, 18, 176-185. https://doi.org/10.1038/s41592-020-01049-4\n\nRangan, R., Feathers, R., Khavnekar, S., Lerer, A., Johnston, J.,\nKelley, R., Obr, M., Kotecha, A., & Zhong, E. D. (2024). CryoDRGN-ET:\ndeep reconstructing generative networks for visualizing dynamic\nbiomolecules inside cells. Nature Methods, 21, 1692-1701.\nhttps://doi.org/10.1038/s41592-024-02340-4\n\nLevy, A., Raghu, R., Feathers, R., Grzadkowski, M., Poitevin, F.,\nJohnston, J. D., Vallese, F., Clarke, O. B., Wetzstein, G., &\nZhong, E. D. (2025). CryoDRGN-AI: neural ab initio reconstruction of\nchallenging cryo-EM and cryo-ET datasets. Nature Methods.\nhttps://doi.org/10.1038/s41592-025-02720-4",
+        "description": "cryoDRGN (Deep Reconstructing Generative Networks) is a neural network algorithm for 3D continuous conformational heterogeneity analysis and ab initio reconstruction from single-particle cryo-EM and cryo-ET datasets. This container includes CUDA-enabled PyTorch on x86_64 (official CPU wheels on ARM64) and exposes both `cryodrgn` and `cryodrgn_utils` CLI entrypoints."
+    },
     "cryosparc": {
         "apps": {
             "cryosparc 1.0.0": {
@@ -5096,6 +5128,32 @@
         "citation": "ilastik: interactive machine learning for (bio)image analysis\nStuart Berg, Dominik Kutra, Thorben Kroeger, Christoph N. Straehle, Bernhard X. Kausler, Carsten Haubold, Martin Schiegg, Janez Ales, Thorsten Beier, Markus Rudy, Kemal Eren, Jaime I Cervantes, Buote Xu, Fynn Beuttenmueller, Adrian Wolny, Chong Zhang, Ullrich Koethe, Fred A. Hamprecht & Anna Kreshuk\nin: Nature Methods, (2019)",
         "description": "ilastik is a simple, user-friendly tool for interactive image classification, segmentation and analysis. It is built as a modular software framework, which currently has workflows for automated (supervised) pixel- and object-level classification, automated and semi-automated object tracking, semi-automated segmentation and object counting without detection."
     },
+    "imod": {
+        "apps": {
+            "imod 5.1.13": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "3dmod-imod 5.1.13": {
+                "version": "20261231",
+                "exec": "3dmod",
+                "apptainer_args": []
+            },
+            "eTomo-imod 5.1.13": {
+                "version": "20261231",
+                "exec": "etomo --fg",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "cryo EM",
+            "image reconstruction",
+            "visualization"
+        ],
+        "citation": "- Kremer JR, Mastronarde DN, McIntosh JR (1996). Computer visualization of\nthree-dimensional image data using IMOD. J. Struct. Biol. 116:71-76.\nhttps://doi.org/10.1006/jsbi.1996.0013\n- Mastronarde DN (1997). Dual-axis tomography: an approach with alignment\nmethods that preserve resolution. J. Struct. Biol. 120:343-352.\nhttps://doi.org/10.1006/jsbi.1997.3919\n- Mastronarde DN, Held SR (2017). Automated tilt series alignment and\ntomographic reconstruction in IMOD. J. Struct. Biol. 197:102-113.\nhttps://doi.org/10.1016/j.jsb.2016.07.011\n- Mastronarde DN (2024). Accurate, automatic determination of astigmatism and\nphase with Ctfplotter in IMOD. J. Struct. Biol. 216:108057.\nhttps://doi.org/10.1016/j.jsb.2024.108057",
+        "description": "IMOD is a suite of image processing, modeling, and display programs developed at the University of Colorado Boulder for tomographic reconstruction (cryo-ET) and 3D reconstruction of electron microscopy serial sections and optical sections. This container packages the official IMOD 5.1.13 64-bit Linux (RHEL8, Qt 5, CUDA 12.0) distribution into `/opt/imod-5.1.13` with OpenJDK JRE, Python 3, and tcsh configured for both CLI and GUI workflows."
+    },
     "instanseg": {
         "apps": {
             "instanseg 0.1.2": {
@@ -6434,6 +6492,34 @@
         ],
         "citation": "DuPre, E. M., Salo, T., Ahmed, Z., Bandettini, P. A., Bottenhorn, K. L., Caballero-Gaudes, C., Dowdle, L. T., Gonzalez-Castillo, J., Heunis, S., Kundu, P., Laird, A. R., Markello, R., Markiewicz, C. J., Moia, S., Staden, I., Teves, J. B., Urunuela, E., Vaziri-Pashkam, M., Whitaker, K., & Handwerker, D. A. (2021). TE-dependent analysis of multi-echo fMRI with tedana. Journal of Open Source Software, 6(66), 3669. https://doi.org/10.21105/joss.03669\n\nKundu, P., Inati, S. J., Evans, J. W., Luh, W. M., & Bandettini, P. A. (2012). Differentiating BOLD and non-BOLD signals in fMRI time series using multi-echo EPI. NeuroImage, 60(3), 1759-1770. https://doi.org/10.1016/j.neuroimage.2011.12.028\n\nLi, Y. O., Adali, T., & Calhoun, V. D. (2007). Estimating the number of independent components for functional magnetic resonance imaging data. Human Brain Mapping, 28(11), 1251-1266. https://doi.org/10.1002/hbm.20359",
         "description": "meica is a Rust port of tedana multi-echo independent component analysis (ME-ICA) denoising for multi-echo fMRI, bundled with niimath and brainchop-mindgrab for motion correction and masking without requiring Python or MATLAB."
+    },
+    "membrain-seg": {
+        "apps": {
+            "membrain-seg 0.0.10": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "cryo EM"
+        ],
+        "citation": "Lamm, L., Zufferey, S., Righetto, R.D., Wietrzynski, W., Yamauchi, K.A.,\nBurt, A., Liu, Y., Zhang, H., Martinez-Sanchez, A., Ziegler, S.,\nIsensee, F., Schnabel, J.A., Engel, B.D., and Peng, T. (2024).\nMemBrain v2: an end-to-end tool for the analysis of membranes in\ncryo-electron tomography. bioRxiv.\nhttps://doi.org/10.1101/2024.01.05.574336\n\nIsensee, F., Jaeger, P.F., Kohl, S.A.A., Petersen, J., and Maier-Hein, K.H.\n(2021). nnU-Net: a self-configuring method for deep learning-based\nbiomedical image segmentation. Nature Methods, 18, 203-211.\nhttps://doi.org/10.1038/s41592-020-01008-z",
+        "description": "MemBrain-seg is a deep-learning toolkit developed by TeamTomo for 3D membrane segmentation in cryo-electron tomography (cryo-ET) tomograms. Built on a 3D U-Net architecture with MONAI and PyTorch Lightning, it provides CLI workflows for tomogram preprocessing (`tomo_preprocessing`), membrane segmentation and model training (`membrain`), and patch-based annotation corrections (`patch_corrections`). This container includes CUDA-enabled PyTorch on x86_64 and official CPU PyTorch wheels on ARM64."
+    },
+    "membrain-seg_arm64": {
+        "apps": {
+            "membrain-seg_arm64 0.0.10": {
+                "version": "20261231",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "cryo EM"
+        ],
+        "citation": "Lamm, L., Zufferey, S., Righetto, R.D., Wietrzynski, W., Yamauchi, K.A.,\nBurt, A., Liu, Y., Zhang, H., Martinez-Sanchez, A., Ziegler, S.,\nIsensee, F., Schnabel, J.A., Engel, B.D., and Peng, T. (2024).\nMemBrain v2: an end-to-end tool for the analysis of membranes in\ncryo-electron tomography. bioRxiv.\nhttps://doi.org/10.1101/2024.01.05.574336\n\nIsensee, F., Jaeger, P.F., Kohl, S.A.A., Petersen, J., and Maier-Hein, K.H.\n(2021). nnU-Net: a self-configuring method for deep learning-based\nbiomedical image segmentation. Nature Methods, 18, 203-211.\nhttps://doi.org/10.1038/s41592-020-01008-z",
+        "description": "MemBrain-seg is a deep-learning toolkit developed by TeamTomo for 3D membrane segmentation in cryo-electron tomography (cryo-ET) tomograms. Built on a 3D U-Net architecture with MONAI and PyTorch Lightning, it provides CLI workflows for tomogram preprocessing (`tomo_preprocessing`), membrane segmentation and model training (`membrain`), and patch-based annotation corrections (`patch_corrections`). This container includes CUDA-enabled PyTorch on x86_64 and official CPU PyTorch wheels on ARM64."
     },
     "meshlab": {
         "apps": {
