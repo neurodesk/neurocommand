@@ -25,7 +25,11 @@ jobs:
     concurrency:
       group: update-neurocontainers
       cancel-in-progress: true
-    runs-on: self-hosted
+    # The neurocontainers pool of the Neurodesk ARC cluster. Its pods are
+    # ephemeral, so each run installs Apptainer and rclone and keeps images on
+    # the pod's work volume. The runner group must grant this repository:
+    # neurodesk/self-hosted-runner-infra, manifests/gha-scale-set/README.md.
+    runs-on: neurodesk-syd-arcrunner-neurocontainers
     timeout-minutes: 360
     permissions:
       id-token: write
@@ -41,6 +45,24 @@ jobs:
         python-version: "3.12"
     - name: Install the Swift upload client
       run: python -m pip install -r maintenance/upload-requirements.txt
+    - name: Install Apptainer
+      uses: neurodesk/neurocontainers/.github/actions/setup-apptainer@acff3d205a7be77ef39d6fa065dc0821997cb71f
+      with:
+        apptainer-version: 1.4.3
+    - name: Install rclone
+      # Not RCLONE_*: rclone reads those names as its own flags.
+      env:
+        PINNED_RCLONE_VERSION: 1.76.1
+        PINNED_RCLONE_DEB_SHA256: 4518e2fe43af85d241153f03e85e0fc16f52d89c07425fc500cfa23b8b59d108
+      run: |
+        set -euo pipefail
+        deb="$RUNNER_TEMP/rclone.deb"
+        curl --fail --silent --show-error --location --retry 3 \
+          "https://github.com/rclone/rclone/releases/download/v${PINNED_RCLONE_VERSION}/rclone-v${PINNED_RCLONE_VERSION}-linux-amd64.deb" \
+          -o "$deb"
+        echo "${PINNED_RCLONE_DEB_SHA256}  ${deb}" | sha256sum --check --strict
+        sudo dpkg -i "$deb"
+        rclone version
     - name: Configure AWS Credentials 1
       id: creds
       uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739
@@ -52,6 +74,7 @@ jobs:
     - name : Check if singularity container files exist in nectar cloud and build & upload if not there
       timeout-minutes: 330
       env:
+        IMAGE_HOME: ${{ runner.temp }}/neurocontainers-simg
         AWS_ACCESS_KEY_ID: ${{ env.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ env.AWS_SECRET_ACCESS_KEY }}
         AWS_SESSION_TOKEN: ${{ env.AWS_SESSION_TOKEN }}

@@ -367,7 +367,7 @@
             ]
         },
         {
-            "application": "aslprep_26.1.0_20261216",
+            "application": "aslprep_26.1.0_20270101",
             "categories": [
                 "arterial spin labelling",
                 "quantitative imaging",
@@ -993,7 +993,7 @@
             ]
         },
         {
-            "application": "brainlesion_1.1.0_20261226",
+            "application": "brainlesion_1.1.0_20270101",
             "categories": [
                 "data organisation",
                 "image segmentation",
@@ -1173,6 +1173,13 @@
             ]
         },
         {
+            "application": "browserqc_1.8.20261230_20270101",
+            "categories": [
+                "image segmentation",
+                "quality control"
+            ]
+        },
+        {
             "application": "calmar_0.13.20261219_20261225",
             "categories": [
                 "image segmentation",
@@ -1181,7 +1188,22 @@
             ]
         },
         {
+            "application": "calmar_0.13.20261230_20270101",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "structural imaging"
+            ]
+        },
+        {
             "application": "carotid-flow_0.5.20261225_20261225",
+            "categories": [
+                "image segmentation",
+                "quantitative imaging"
+            ]
+        },
+        {
+            "application": "carotid-flow_0.5.20261230_20270101",
             "categories": [
                 "image segmentation",
                 "quantitative imaging"
@@ -1203,6 +1225,13 @@
         },
         {
             "application": "cartilage-t1rho_0.2.20261225_20261225",
+            "categories": [
+                "body",
+                "quantitative imaging"
+            ]
+        },
+        {
+            "application": "cartilage-t1rho_0.2.20261230_20270101",
             "categories": [
                 "body",
                 "quantitative imaging"
@@ -2387,7 +2416,7 @@
             ]
         },
         {
-            "application": "ezbids_1.1.0_20261226",
+            "application": "ezbids_1.1.0_20270101",
             "categories": [
                 "bids apps",
                 "data organisation",
@@ -4199,7 +4228,7 @@
             ]
         },
         {
-            "application": "mriqc_26.1.1_20261222",
+            "application": "mriqc_26.1.1_20270101",
             "categories": [
                 "data organisation",
                 "functional imaging",
@@ -4208,7 +4237,7 @@
             ]
         },
         {
-            "application": "mriqc_arm64_26.1.1_20261222",
+            "application": "mriqc_arm64_26.1.1_20270101",
             "categories": [
                 "data organisation",
                 "functional imaging",
@@ -5239,6 +5268,12 @@
             ]
         },
         {
+            "application": "protoqc_0.3.0_20270101",
+            "categories": [
+                "quality control"
+            ]
+        },
+        {
             "application": "protoqc_arm64_0.1.0_20261201",
             "categories": [
                 "quality control"
@@ -5246,6 +5281,12 @@
         },
         {
             "application": "protoqc_arm64_0.2.0_20261224",
+            "categories": [
+                "quality control"
+            ]
+        },
+        {
+            "application": "protoqc_arm64_0.3.0_20270101",
             "categories": [
                 "quality control"
             ]
@@ -5812,7 +5853,13 @@
             ]
         },
         {
-            "application": "relion_5.1.1_20261231",
+            "application": "relion_5.1.1_20270101",
+            "categories": [
+                "cryo EM"
+            ]
+        },
+        {
+            "application": "relion-rocm_5.1.1_20270101",
             "categories": [
                 "cryo EM"
             ]
