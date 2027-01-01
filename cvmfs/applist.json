@@ -1277,6 +1277,22 @@
             ]
         },
         {
+            "application": "cellpose3_3.1.1.3_20261230",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "visualization"
+            ]
+        },
+        {
+            "application": "cellpose3_arm64_3.1.1.3_20261230",
+            "categories": [
+                "image segmentation",
+                "machine learning",
+                "visualization"
+            ]
+        },
+        {
             "application": "cellpose_arm64_4.2.1.1_20261124",
             "categories": [
                 "image segmentation",
@@ -1636,6 +1652,28 @@
                 "bids apps",
                 "functional imaging",
                 "workflows"
+            ]
+        },
+        {
+            "application": "cryocare_0.3.0_20261231",
+            "categories": [
+                "cryo EM"
+            ]
+        },
+        {
+            "application": "cryodrgn_4.3.2_20261231",
+            "categories": [
+                "cryo EM",
+                "image reconstruction",
+                "machine learning"
+            ]
+        },
+        {
+            "application": "cryodrgn_arm64_4.3.2_20261231",
+            "categories": [
+                "cryo EM",
+                "image reconstruction",
+                "machine learning"
             ]
         },
         {
@@ -2125,6 +2163,13 @@
             ]
         },
         {
+            "application": "drishti_3.2.0_20261230",
+            "categories": [
+                "structural imaging",
+                "visualization"
+            ]
+        },
+        {
             "application": "dsc-mri_0.2.20261225_20261225",
             "categories": [
                 "functional imaging",
@@ -2597,6 +2642,20 @@
             "application": "frisgokspace_0.1.0_20261008",
             "categories": [
                 "image reconstruction"
+            ]
+        },
+        {
+            "application": "frugaleda_1.0.0_20261231",
+            "categories": [
+                "programming",
+                "visualization"
+            ]
+        },
+        {
+            "application": "frugaleda_arm64_1.0.0_20261231",
+            "categories": [
+                "programming",
+                "visualization"
             ]
         },
         {
@@ -3119,6 +3178,14 @@
             ]
         },
         {
+            "application": "imod_5.1.13_20261231",
+            "categories": [
+                "cryo EM",
+                "image reconstruction",
+                "visualization"
+            ]
+        },
+        {
             "application": "instanseg_0.1.2_20261125",
             "categories": [
                 "digital pathology",
@@ -3160,6 +3227,18 @@
             "categories": [
                 "data organisation",
                 "optical imaging"
+            ]
+        },
+        {
+            "application": "isonet_2.1.0_20261231",
+            "categories": [
+                "cryo EM"
+            ]
+        },
+        {
+            "application": "isonet_arm64_2.1.0_20261231",
+            "categories": [
+                "cryo EM"
             ]
         },
         {
@@ -3765,6 +3844,18 @@
             "categories": [
                 "functional imaging",
                 "quality control"
+            ]
+        },
+        {
+            "application": "membrain-seg_0.0.10_20261231",
+            "categories": [
+                "cryo EM"
+            ]
+        },
+        {
+            "application": "membrain-seg_arm64_0.0.10_20261231",
+            "categories": [
+                "cryo EM"
             ]
         },
         {
@@ -5579,7 +5670,7 @@
             ]
         },
         {
-            "application": "qupath_0.7.1_20261211",
+            "application": "qupath_0.7.1_20261230",
             "categories": [
                 "data organisation",
                 "image segmentation",
@@ -5595,7 +5686,7 @@
             ]
         },
         {
-            "application": "qupath_arm64_0.7.1_20261211",
+            "application": "qupath_arm64_0.7.1_20261230",
             "categories": [
                 "data organisation",
                 "image segmentation",
@@ -5721,7 +5812,7 @@
             ]
         },
         {
-            "application": "relion_5.1.1_20261207",
+            "application": "relion_5.1.1_20261231",
             "categories": [
                 "cryo EM"
             ]
@@ -6476,6 +6567,22 @@
             ]
         },
         {
+            "application": "tomopy_1.15.3_20261231",
+            "categories": [
+                "image reconstruction",
+                "optical imaging",
+                "quantitative imaging"
+            ]
+        },
+        {
+            "application": "tomopy_arm64_1.15.3_20261231",
+            "categories": [
+                "image reconstruction",
+                "optical imaging",
+                "quantitative imaging"
+            ]
+        },
+        {
             "application": "tomviz_3.1.1_20261230",
             "categories": [
                 "cryo EM",
@@ -6802,6 +6909,12 @@
             "application": "voreen_5.3.0_20260722",
             "categories": [
                 "visualization"
+            ]
+        },
+        {
+            "application": "warptools_2.0.0dev41_20261231",
+            "categories": [
+                "cryo EM"
             ]
         },
         {
