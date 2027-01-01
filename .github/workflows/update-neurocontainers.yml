@@ -50,16 +50,17 @@ jobs:
       with:
         apptainer-version: 1.4.3
     - name: Install rclone
+      # Not RCLONE_*: rclone reads those names as its own flags.
       env:
-        RCLONE_VERSION: 1.76.1
-        RCLONE_DEB_SHA256: 4518e2fe43af85d241153f03e85e0fc16f52d89c07425fc500cfa23b8b59d108
+        PINNED_RCLONE_VERSION: 1.76.1
+        PINNED_RCLONE_DEB_SHA256: 4518e2fe43af85d241153f03e85e0fc16f52d89c07425fc500cfa23b8b59d108
       run: |
         set -euo pipefail
         deb="$RUNNER_TEMP/rclone.deb"
         curl --fail --silent --show-error --location --retry 3 \
-          "https://github.com/rclone/rclone/releases/download/v${RCLONE_VERSION}/rclone-v${RCLONE_VERSION}-linux-amd64.deb" \
+          "https://github.com/rclone/rclone/releases/download/v${PINNED_RCLONE_VERSION}/rclone-v${PINNED_RCLONE_VERSION}-linux-amd64.deb" \
           -o "$deb"
-        echo "${RCLONE_DEB_SHA256}  ${deb}" | sha256sum --check --strict
+        echo "${PINNED_RCLONE_DEB_SHA256}  ${deb}" | sha256sum --check --strict
         sudo dpkg -i "$deb"
         rclone version
     - name: Configure AWS Credentials 1
