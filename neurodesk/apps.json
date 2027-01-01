@@ -509,7 +509,7 @@
                 "apptainer_args": []
             },
             "aslprep 26.1.0": {
-                "version": "20261216",
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7121,7 +7121,7 @@
                 "apptainer_args": []
             },
             "mriqc 26.1.1": {
-                "version": "20261222",
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7138,7 +7138,7 @@
     "mriqc_arm64": {
         "apps": {
             "mriqc_arm64 26.1.1": {
-                "version": "20261222",
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
