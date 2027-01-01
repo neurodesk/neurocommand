@@ -5239,6 +5239,12 @@
             ]
         },
         {
+            "application": "protoqc_0.3.0_20270101",
+            "categories": [
+                "quality control"
+            ]
+        },
+        {
             "application": "protoqc_arm64_0.1.0_20261201",
             "categories": [
                 "quality control"
@@ -5246,6 +5252,12 @@
         },
         {
             "application": "protoqc_arm64_0.2.0_20261224",
+            "categories": [
+                "quality control"
+            ]
+        },
+        {
+            "application": "protoqc_arm64_0.3.0_20270101",
             "categories": [
                 "quality control"
             ]
@@ -5812,7 +5824,13 @@
             ]
         },
         {
-            "application": "relion_5.1.1_20261231",
+            "application": "relion_5.1.1_20270101",
+            "categories": [
+                "cryo EM"
+            ]
+        },
+        {
+            "application": "relion-rocm_5.1.1_20270101",
             "categories": [
                 "cryo EM"
             ]
