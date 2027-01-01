@@ -636,7 +636,7 @@ main
 
 def test_scheduled_metadata_retry_skips_upload_and_installs_signed_client():
     workflow_text = WORKFLOW.read_text(encoding="utf-8")
-    assert "cron: '17 */2 * * *'" in workflow_text
+    assert "cron: '17 */6 * * *'" in workflow_text
     assert "if: github.event_name != 'schedule'" in workflow_text
     assert (
         "if: always() && (github.event_name == 'schedule' || needs.upload_containers_simg.result == 'success')"

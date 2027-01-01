@@ -31,7 +31,6 @@ jobs:
   build-image:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -120,7 +119,6 @@ jobs:
   merge-manifests:
     needs: build-image
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
     timeout-minutes: 30
     steps:
       - name: Set environment variables
