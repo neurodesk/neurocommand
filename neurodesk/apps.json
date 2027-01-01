@@ -8944,12 +8944,17 @@
                 "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "protoqc 0.3.0": {
+                "version": "20270101",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
             "quality control"
         ],
-        "description": "`protoqc` is a deterministic, protocol-customisable MRI quality control (QC) CLI supporting both NIfTI (+ BIDS JSON/`.bval`) and DICOM (classic single-frame and Enhanced MR multi-frame) inputs across `x86_64` and `aarch64`. Reports, TSV tables, HTML, and `.nii.gz` maps are byte-identical across repeated runs within the same container image and CPU architecture (cross-architecture `x86_64` vs `aarch64` floating-point rounding may differ at machine epsilon)."
+        "description": "ProtoQC checks one MRI scan at intake. It tells you whether the scan matches your study protocol, and whether slices are missing or corrupted or a localised artefact is present. It reads NIfTI (with BIDS sidecars) or DICOM and returns a verdict with an exit code. Source, full documentation and changelog: https://github.com/neurodesk/protoqc"
     },
     "protoqc_arm64": {
         "apps": {
@@ -8962,12 +8967,17 @@
                 "version": "20261224",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "protoqc_arm64 0.3.0": {
+                "version": "20270101",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
             "quality control"
         ],
-        "description": "`protoqc` is a deterministic, protocol-customisable MRI quality control (QC) CLI supporting both NIfTI (+ BIDS JSON/`.bval`) and DICOM (classic single-frame and Enhanced MR multi-frame) inputs across `x86_64` and `aarch64`. Reports, TSV tables, HTML, and `.nii.gz` maps are byte-identical across repeated runs within the same container image and CPU architecture (cross-architecture `x86_64` vs `aarch64` floating-point rounding may differ at machine epsilon)."
+        "description": "ProtoQC checks one MRI scan at intake. It tells you whether the scan matches your study protocol, and whether slices are missing or corrupted or a localised artefact is present. It reads NIfTI (with BIDS sidecars) or DICOM and returns a verdict with an exit code. Source, full documentation and changelog: https://github.com/neurodesk/protoqc"
     },
     "pycortex": {
         "apps": {
@@ -9769,7 +9779,7 @@
                 "apptainer_args": []
             },
             "relion 5.1.1": {
-                "version": "20261231",
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -9779,6 +9789,20 @@
         ],
         "citation": "Sjors H W Scheres. RELION: Implementation of a Bayesian approach to cryo-EM structure determination. Journal of Structural Biology, 180(3):519-530, December 2012. doi:10.1016/j.jsb.2012.09.006.",
         "description": "RELION (REgularised LIkelihood OptimisatioN) is a stand-alone program for Maximum A Posteriori refinement of 3D reconstructions and 2D class averages in cryo-electron microscopy. This container builds RELION 5.1.1 from source for CUDA compute capabilities 7.0, 7.5, 8.0, 8.6, 8.9 and 9.0, with PTX for newer GPUs, and includes CTFFIND for CTF estimation. RELION 5 includes its own fast, open-source (GPL-2.0) CPU motion correction implementation built in, invoked via `relion_run_motioncorr --use_own`. Proprietary UCSF MotionCor2 is not bundled in this container; users who hold an individual UCSF MotionCor2 license can bind-mount their own MotionCor2 binary at runtime and set `RELION_MOTIONCOR2_EXECUTABLE` to its path if needed. A bundled Python environment with CUDA PyTorch 2.7.1+cu128 provides the RELION Python programs: Blush regularisation, the 2D class ranker, DynaMight, Topaz, ModelAngelo, the tomography tools and the amyloid tracer. The Blush and class ranker model weights are installed in `TORCH_HOME=/opt/relion-5.1.1/torch`. ModelAngelo and the amyloid tracer download their model weights on first use, which needs a writable `TORCH_HOME`, for example `export TORCH_HOME=~/.cache/torch`. Blush and the class ranker then download their weights there too."
+    },
+    "relion-rocm": {
+        "apps": {
+            "relion-rocm 5.1.1": {
+                "version": "20270101",
+                "exec": "",
+                "apptainer_args": []
+            }
+        },
+        "categories": [
+            "cryo EM"
+        ],
+        "citation": "Sjors H W Scheres. RELION: Implementation of a Bayesian approach to cryo-EM structure determination. Journal of Structural Biology, 180(3):519-530, December 2012. doi:10.1016/j.jsb.2012.09.006.",
+        "description": "RELION (REgularised LIkelihood OptimisatioN) is a stand-alone program for Maximum A Posteriori refinement of 3D reconstructions and 2D class averages in cryo-electron microscopy. This container builds RELION 5.1.1 from source with AMD ROCm 6.3.4 / HIP GPU acceleration targeting `gfx908` (Instinct MI100), `gfx90a` (Instinct MI210/MI250/MI250X, e.g. Pawsey Setonix), and `gfx1100` (Radeon RX 7900 / W7900). Note: CDNA3 (`gfx942` / MI300) is not included because upstream RELION 5.1.1's HIP projector requires hardware texture units (`tex2D`/`tex3D`). It includes CTFFIND 4.1.14 and RELION's built-in GPL-2.0 motion correction (`relion_run_motioncorr --use_own`). A bundled Python 3.11.18 environment with ROCm PyTorch 2.7.1+rocm6.3 provides the RELION 5 Python programs: Blush regularisation, the 2D class ranker, DynaMight, Topaz, ModelAngelo, the tomography tools and the amyloid tracer. Note: `tsnecuda` is pinned solely to satisfy upstream `3dem/DynaMight` package metadata (`pip check`); DynaMight's optional CUDA-only t-SNE visualisation path is not supported on AMD ROCm. The Blush and class ranker model weights are installed in `TORCH_HOME=/opt/relion-5.1.1/torch`. ModelAngelo and the amyloid tracer download their model weights on first use, which needs a writable `TORCH_HOME`, for example `export TORCH_HOME=~/.cache/torch`. Blush and the class ranker then download their weights there too."
     },
     "romeo": {
         "apps": {
