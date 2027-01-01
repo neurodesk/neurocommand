@@ -367,7 +367,7 @@
             ]
         },
         {
-            "application": "aslprep_26.1.0_20261216",
+            "application": "aslprep_26.1.0_20270101",
             "categories": [
                 "arterial spin labelling",
                 "quantitative imaging",
@@ -4228,7 +4228,7 @@
             ]
         },
         {
-            "application": "mriqc_26.1.1_20261222",
+            "application": "mriqc_26.1.1_20270101",
             "categories": [
                 "data organisation",
                 "functional imaging",
@@ -4237,7 +4237,7 @@
             ]
         },
         {
-            "application": "mriqc_arm64_26.1.1_20261222",
+            "application": "mriqc_arm64_26.1.1_20270101",
             "categories": [
                 "data organisation",
                 "functional imaging",
