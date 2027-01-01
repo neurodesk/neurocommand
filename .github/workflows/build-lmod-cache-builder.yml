@@ -21,6 +21,8 @@ jobs:
   build:
     name: build ${{ matrix.name }} (${{ matrix.expected_lmod_version }})
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:

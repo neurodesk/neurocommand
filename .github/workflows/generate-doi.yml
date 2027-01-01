@@ -14,6 +14,7 @@ concurrency:
 jobs:
     get-updated-apps:
         runs-on: ubuntu-22.04
+        timeout-minutes: 15
         outputs:
             app_batches: ${{ steps.list_apps.outputs.app_batches }}
         steps:
@@ -34,6 +35,7 @@ jobs:
     publish-doi:
       needs: get-updated-apps
       runs-on: ubuntu-22.04
+      timeout-minutes: 60
       if: ${{ needs.get-updated-apps.outputs.app_batches != '[]' }}
       strategy:
           fail-fast: false
