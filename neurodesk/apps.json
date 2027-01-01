@@ -1372,7 +1372,7 @@
                 "apptainer_args": []
             },
             "brainlesion 1.1.0": {
-                "version": "20261226",
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -1644,6 +1644,11 @@
                 "version": "20261225",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "browserqc 1.8.20261230": {
+                "version": "20270101",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -1657,6 +1662,11 @@
         "apps": {
             "calmar 0.13.20261219": {
                 "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "calmar 0.13.20261230": {
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -1673,6 +1683,11 @@
         "apps": {
             "carotid-flow 0.5.20261225": {
                 "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "carotid-flow 0.5.20261230": {
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -1716,6 +1731,11 @@
         "apps": {
             "cartilage-t1rho 0.2.20261225": {
                 "version": "20261225",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "cartilage-t1rho 0.2.20261230": {
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -3810,7 +3830,7 @@
     "ezbids": {
         "apps": {
             "ezbids 1.1.0": {
-                "version": "20261226",
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
