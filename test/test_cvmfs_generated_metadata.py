@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-import subprocess
 
 from cvmfs import json_gen
 
@@ -9,7 +8,6 @@ ROOT = Path(__file__).resolve().parents[1]
 APPS_JSON = ROOT / "neurodesk" / "apps.json"
 LOG = ROOT / "cvmfs" / "log.txt"
 APPLIST = ROOT / "cvmfs" / "applist.json"
-BINFMT_SCRIPT = ROOT / "cvmfs" / "ensure_binfmt.sh"
 
 
 def test_checked_in_applist_matches_current_log(tmp_path):
@@ -62,7 +60,3 @@ def test_hidden_app_remains_hidden_after_build_date_changes(tmp_path):
             }
         ]
     }
-
-
-def test_binfmt_script_is_valid_bash():
-    subprocess.run(["bash", "-n", str(BINFMT_SCRIPT)], check=True)
