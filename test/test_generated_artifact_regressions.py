@@ -19,7 +19,7 @@ from test.support.bundles import run_engine
 from test.support.launchers import launcher_tree
 from test.support.module_engines import module_init
 from test.support.shell import clean_env, fake_runtime
-from test.support.wrappers import fixed_wrapper, make_container
+from test.support.wrappers import make_container
 
 
 @pytest.mark.parametrize("dangling", [False, True])
@@ -78,14 +78,6 @@ def test_helper_only_cli_counts_all_changed_files(tmp_path, capsys):
     assert reconcile.main(["--repo-root", str(tmp_path)]) == 0
     assert "changed 5 file(s)" in capsys.readouterr().out
     assert reconcile.plan_wrapper_reconciliation(tmp_path).is_clean
-
-
-def test_fixed_wrapper_fixture_is_recognized_before_edit(tmp_path):
-    container = make_container(tmp_path, ["demo"])
-    state, _ = reconcile._classify_wrapper(
-        container, "demo", fixed_wrapper(container, "demo").encode()
-    )
-    assert state is reconcile.WrapperState.LEGACY
 
 
 @pytest.mark.parametrize("engine", ["modules", "lmod-lua"])

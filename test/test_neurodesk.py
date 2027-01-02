@@ -1,19 +1,24 @@
+from pathlib import Path
+import xml.etree.ElementTree as et
+
 from neurodesk.neurodesk import neurodesk_xml
 
-import xml.etree.ElementTree as et
-import filecmp
 
-from pathlib import Path
-import pytest
-
-
-def test_neurodesk_xml(tmp_path):
-    # Read in test applications.menu (for lxde)
+def test_neurodesk_xml_inserts_merge_file_once_and_preserves_existing_menus(tmp_path):
     xml = Path("test/test_lxde-applications.menu").resolve(strict=True)
-    et.parse(xml)
+    original_menus = [
+        node.findtext("Name") for node in et.parse(xml).getroot().findall("Menu")
+    ]
 
     newxml = tmp_path / "new.xml"
     neurodesk_xml(xml, newxml)
-    et.parse(newxml)
-    # Assert change in xml file
-    assert not filecmp.cmp(xml, newxml)
+
+    root = et.parse(newxml).getroot()
+    merge_files = [node.text for node in root.findall("MergeFile")]
+    assert merge_files.count("neurodesk-applications.menu") == 1
+    assert [node.findtext("Name") for node in root.findall("Menu")] == original_menus
+
+    # Re-running on an already-patched menu must be idempotent.
+    second = tmp_path / "second.xml"
+    neurodesk_xml(newxml, second)
+    assert second.read_text() == newxml.read_text()
