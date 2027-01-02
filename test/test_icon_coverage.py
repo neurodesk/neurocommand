@@ -38,6 +38,12 @@ DIRECTORY_NAMES = [
     "Statistics",
     "Fetal Imaging",
     "Arterial Spin Labelling",
+    "Climate Data",
+    "Digital Pathology",
+    "Geospatial",
+    "Molecular Imaging",
+    "Optical Imaging",
+    "Preclinical Imaging",
 ]
 
 
