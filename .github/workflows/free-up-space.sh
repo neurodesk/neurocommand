@@ -12,7 +12,9 @@ du -sh "$AGENT_TOOLSDIRECTORY"
 df -ha
 
 # 30 GB
-sudo rm -rf /tmp/*
+# Leftovers of interrupted Apptainer builds. The caller and other processes keep
+# live files in /tmp, so never clear it wholesale.
+sudo rm -rf /tmp/build-temp-* /tmp/bundle-temp-*
 sudo rm -rf /usr/share/dotnet
 sudo rm -rf /usr/local/lib/android
 

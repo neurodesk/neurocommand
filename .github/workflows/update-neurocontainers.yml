@@ -40,6 +40,8 @@ jobs:
         token: ${{ secrets.ACCESS_TOKEN }}
         ref: main
         fetch-depth: 0
+        # Nothing in this job pushes, so keep the token off the runner's disk.
+        persist-credentials: false
     - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
       with:
         python-version: "3.12"

@@ -80,15 +80,12 @@ sudo cvmfs_server transaction neurodesk.ardc.edu.au
 
 sudo cvmfs_server publish neurodesk.ardc.edu.au
 
-sudo chmod a+rwx /etc/cron.d/
-cp ~/cron.d/* /etc/cron.d/
+sudo install -m 0644 -o root -g root ~/cron.d/* /etc/cron.d/
 ls /etc/cron.d/
 # activate cronjobs on new server
 # uncomment! 
-vi /etc/cron.d/cvmfs_resign
-vi /etc/cron.d/sync_containers_to_cvmfs
-sudo chown root:root /etc/cron.d/sync_containers_to_cvmfs
-sudo chown root:root /etc/cron.d/cvmfs_resign
+sudo vi /etc/cron.d/cvmfs_resign
+sudo vi /etc/cron.d/sync_containers_to_cvmfs
 
 # test on one of our stratum 1 with the IP of the new cvmfs-server. Then move DNS over
 

@@ -9,6 +9,7 @@ import shutil
 import signal
 import stat
 import subprocess
+import sys
 import tempfile
 import time
 from contextlib import contextmanager, suppress
@@ -22,10 +23,18 @@ MAX_LOG_BYTES = 4 * 1024 * 1024
 PROBE_SECONDS = 180
 # Cold catalog inspection needs a separate budget from mount startup.
 INVENTORY_PROBE_SECONDS = 45 * 60
+# The client exits with this status when it cannot load the root catalog, which
+# a brief network fault can cause.
+CLIENT_CATALOG_FAILURE = 16
+CATALOG_RETRY_DELAYS = (15, 30, 60)
 
 
 class PublicationUnavailable(Exception):
     """The public committed inventory could not be established."""
+
+
+class CatalogUnavailable(PublicationUnavailable):
+    """The client exited because it could not load the root catalog."""
 
 
 @dataclass(frozen=True)
@@ -152,7 +161,12 @@ def inspect_publication(log_path: Path) -> PublishedInventory:
                 )
                 while not os.path.ismount(root):
                     if process.poll() is not None:
-                        raise PublicationUnavailable(
+                        failure = (
+                            CatalogUnavailable
+                            if process.returncode == CLIENT_CATALOG_FAILURE
+                            else PublicationUnavailable
+                        )
+                        raise failure(
                             f"CVMFS client failed (exit {process.returncode})"
                         )
                     time.sleep(0.1)
@@ -190,12 +204,24 @@ def inspect_publication(log_path: Path) -> PublishedInventory:
                             process.wait(timeout=5)
 
 
+def inspect_with_retries(log_path: Path) -> PublishedInventory:
+    """Retry only catalog load failures, each with a new mount and cache."""
+    for delay in CATALOG_RETRY_DELAYS:
+        try:
+            return inspect_publication(log_path)
+        except CatalogUnavailable as error:
+            # Callers parse stdout.
+            print(f"[WARNING] {error}; retrying in {delay}s", file=sys.stderr)
+            time.sleep(delay)
+    return inspect_publication(log_path)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--log", type=Path, required=True)
     args = parser.parse_args()
     try:
-        result = inspect_publication(args.log)
+        result = inspect_with_retries(args.log)
     except (
         PublicationUnavailable,
         OSError,

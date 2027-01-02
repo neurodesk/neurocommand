@@ -114,7 +114,7 @@ while read -r identity categories; do
             echo
             echo "Existing due to install error(s) ..."
             echo
-            exit
+            exit 1
         fi
     fi
 

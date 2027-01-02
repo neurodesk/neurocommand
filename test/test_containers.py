@@ -154,3 +154,27 @@ def test_containers_lists_the_builds_the_host_runs(
     rows = [line for line in result.stdout.splitlines() if line.endswith(" | Run:")]
     assert [row[: row.index(" | 20")] + " |" for row in rows] == expected
     assert calls.read_text().split() == [row.split()[1] for row in expected]
+
+
+def test_failed_install_stops_with_a_failure_status(tmp_path):
+    shutil.copy(ROOT / "containers.sh", tmp_path)
+    (tmp_path / "neurodesk").mkdir()
+    shutil.copy(ROOT / "neurodesk/configparser.sh", tmp_path / "neurodesk")
+    (tmp_path / "neurodesk/apps.json").write_text(json.dumps({"ants": {}}))
+    (tmp_path / "config.ini").write_text(f"installdir={tmp_path}\n")
+    (tmp_path / "cvmfs").mkdir()
+    (tmp_path / "cvmfs/log.txt").write_text(
+        "ants_2.6.0_20261014 categories:a,\nants_2.6.5_20261014 categories:a,\n"
+    )
+    write_executable(tmp_path / "fetch_containers.sh", "#!/bin/bash\nexit 3\n")
+
+    result = subprocess.run(
+        ["bash", "containers.sh", "--ants"],
+        cwd=tmp_path,
+        env=clean_env(),
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.stdout.count("| FAILED | ants") == 1
