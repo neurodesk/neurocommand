@@ -2099,6 +2099,11 @@
                 "version": "20261230",
                 "exec": "",
                 "apptainer_args": []
+            },
+            "clearswi 1.9.2": {
+                "version": "20270102",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
@@ -2122,6 +2127,11 @@
             },
             "clearswi_arm64 1.9.1": {
                 "version": "20261230",
+                "exec": "",
+                "apptainer_args": []
+            },
+            "clearswi_arm64 1.9.2": {
+                "version": "20270102",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -7232,7 +7242,7 @@
     "mrsimetabolicconnectome": {
         "apps": {
             "mrsimetabolicconnectome 1.0.0": {
-                "version": "20260629",
+                "version": "20270102",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8549,8 +8559,9 @@
     "ospreybids": {
         "apps": {
             "ospreybids 4.2.1": {
-                "version": "20250808",
-                "exec": ""
+                "version": "20270102",
+                "exec": "",
+                "apptainer_args": []
             }
         },
         "categories": [
