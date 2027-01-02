@@ -300,7 +300,9 @@ currently refuses HTTPS. CVMFS verifies signatures with the reviewed repository
 key in `cvmfs/neurodesk.ardc.edu.au.pub` and verifies catalog hashes. The probe
 requires each exact container directory and its regular `commands.txt` completion
 marker, checks the signed revision and root before and after inspection, and
-never opens image payloads. This confirms committed records, not executable
+never opens image payloads. If the client cannot load the root catalog (client
+exit status 16), the command retries up to three times, after 15, 30, and 60
+seconds, with a new mount and cache. Other failures are not retried. This confirms committed records, not executable
 payload availability or vulnerability policy. Some deliberately disabled legacy
 records retain their completion marker after payload removal; the gate preserves
 that policy and does not reinstall them. A fresh check runs before committing metadata and

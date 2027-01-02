@@ -33,7 +33,11 @@ setup_cvmfs() {
 
     CACHE_DIR="/home/${NB_USER}/cvmfs_cache"
     mkdir -p "$CACHE_DIR"
-    chown -R cvmfs:root "$CACHE_DIR" 2>/dev/null || true
+    # A large cache makes a recursive chown slow. chown -R changes the top
+    # directory last, so its ownership shows that an earlier run finished.
+    if [ "$(stat -c %U:%G "$CACHE_DIR")" != "cvmfs:root" ]; then
+        chown -R cvmfs:root "$CACHE_DIR" 2>/dev/null || true
+    fi
     chmod 755 "/home/${NB_USER}"
 
     if [ "${NEURODESK_SKIP_REGION_PROBE:-0}" != "1" ]; then

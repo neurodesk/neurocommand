@@ -136,3 +136,25 @@ def test_skipping_region_probe_uses_bundled_config(startup):
     assert (
         root / "etc/cvmfs/config.d/neurodesk.ardc.edu.au.conf"
     ).read_text() == "bundled default"
+
+
+@pytest.mark.parametrize(
+    ("owner", "changes"),
+    [("cvmfs:root", []), ("jovyan:users", ["chown"]), ("cvmfs:users", ["chown"])],
+)
+def test_cache_is_chowned_only_when_its_top_directory_owner_is_wrong(
+    startup, owner, changes
+):
+    run, root = startup
+    write_executable(root / "bin/stat", f"#!/bin/bash\necho {owner}\n")
+    write_executable(
+        root / "bin/chown",
+        """#!/bin/bash
+[[ "$*" == "-R cvmfs:root "*/cvmfs_cache ]] || exit 1
+echo chown >> "$CALLS"
+""",
+    )
+
+    _, calls = run()
+
+    assert calls == [*changes, "select", "mount"]

@@ -20,6 +20,7 @@ DOWNLOAD_RETRY_DELAY="${DOWNLOAD_RETRY_DELAY:-30}"
 URL_CHECK_RETRIES="${URL_CHECK_RETRIES:-5}"
 URL_CHECK_RETRY_DELAY="${URL_CHECK_RETRY_DELAY:-15}"
 CURL_CONNECT_TIMEOUT="${CURL_CONNECT_TIMEOUT:-15}"
+CONTAINER_PROBE_JOBS="${CONTAINER_PROBE_JOBS:-16}"
 
 run_with_retries() {
     local description="$1"
@@ -309,32 +310,43 @@ ensure_released() {
     echo "[DEBUG] ${image_builddate}.simg is released in Nectar and AWS"
 }
 
-process_container_line() {
+# Report whether both object stores serve a container with one size.
+container_is_released() {
     local line="$1"
     echo "LINE: $line"
     local image_builddate
     image_builddate="$(cut -d' ' -f1 <<< "$line")"
     echo "IMAGENAME_BUILDDATE: $image_builddate"
 
-    local image_name build_date image_path nectar_url aws_url
-    image_name="${image_builddate%_*}"
-    build_date="${image_builddate##*_}"
-    image_path="$IMAGE_HOME/${image_builddate}.simg"
-    nectar_url="${NECTAR_BASE_URL}/${image_builddate}.simg"
-    aws_url="${AWS_BASE_URL}/${image_builddate}.simg"
-
-    echo "[DEBUG] IMAGENAME: $image_name"
-    echo "[DEBUG] BUILDDATE: $build_date"
+    echo "[DEBUG] IMAGENAME: ${image_builddate%_*}"
+    echo "[DEBUG] BUILDDATE: ${image_builddate##*_}"
 
     local nectar_size aws_size
-    nectar_size="$(url_size "$nectar_url")" || nectar_size=
-    aws_size="$(url_size "$aws_url")" || aws_size=
+    nectar_size="$(url_size "${NECTAR_BASE_URL}/${image_builddate}.simg")" || nectar_size=
+    aws_size="$(url_size "${AWS_BASE_URL}/${image_builddate}.simg")" || aws_size=
     if [[ -n "$aws_size" && "$nectar_size" == "$aws_size" ]]; then
         echo "[DEBUG] ${image_builddate}.simg exists in Nectar and AWS"
         return 0
     fi
 
     echo "[DEBUG] ${image_builddate}.simg is unavailable or has inconsistent sizes across object stores"
+    return 1
+}
+
+process_container_line() {
+    local line="$1"
+    if container_is_released "$line"; then
+        return 0
+    fi
+
+    local image_builddate image_name build_date image_path nectar_url aws_url
+    image_builddate="$(cut -d' ' -f1 <<< "$line")"
+    image_name="${image_builddate%_*}"
+    build_date="${image_builddate##*_}"
+    image_path="$IMAGE_HOME/${image_builddate}.simg"
+    nectar_url="${NECTAR_BASE_URL}/${image_builddate}.simg"
+    aws_url="${AWS_BASE_URL}/${image_builddate}.simg"
+
     if ! ensure_valid_local_image "$image_path"; then
         if url_exists "$aws_url"; then
             echo "[DEBUG] ${image_builddate}.simg exists in AWS; downloading to local cache"
@@ -354,16 +366,46 @@ process_container_line() {
     rm -f "$image_path"
 }
 
+# Probe inventory lines in parallel. For the line at index N, N.log in the
+# result directory holds the probe's output and N.released exists only if the
+# container is released, so an interrupted probe never counts as a success.
+probe_containers() {
+    local result_dir="$1"
+    shift
+    local index=0 running=0 line
+
+    for line in "$@"; do
+        if (( running >= CONTAINER_PROBE_JOBS )); then
+            wait -n || true
+            running=$((running - 1))
+        fi
+        {
+            if container_is_released "$line" > "$result_dir/$index.log"; then
+                touch "$result_dir/$index.released"
+            fi
+        } &
+        running=$((running + 1))
+        index=$((index + 1))
+    done
+    wait
+}
+
 main() {
     echo "checking if containers are built"
+
+    if [[ ! "$CONTAINER_PROBE_JOBS" =~ ^[1-9][0-9]*$ ]]; then
+        echo "[ERROR] CONTAINER_PROBE_JOBS must be a positive integer"
+        return 1
+    fi
 
     run_with_retries "check Nectar credentials" "$SWIFT_UPLOAD_RETRIES" "$SWIFT_UPLOAD_RETRY_DELAY" \
         swift_client stat neurodesk >/dev/null
 
-    local inventory
-    inventory="$(mktemp)"
+    local work_dir inventory
+    work_dir="$(mktemp -d)"
     # shellcheck disable=SC2064 # Expand the path now; the local is gone at exit.
-    trap "rm -f '$inventory'" EXIT
+    trap "rm -rf '$work_dir'" EXIT
+    inventory="$work_dir/inventory"
     python3 cvmfs/generate_metadata.py --log "$inventory"
 
     echo "[debug] container inventory:"
@@ -372,9 +414,22 @@ main() {
     mkdir -p "$IMAGE_HOME"
 
     mapfile -t arr < "$inventory"
-    for line in "${arr[@]}"; do
-        process_container_line "$line"
+    echo "[DEBUG] Probing ${#arr[@]} containers, ${CONTAINER_PROBE_JOBS} at a time"
+    mkdir "$work_dir/probes"
+    probe_containers "$work_dir/probes" "${arr[@]}"
+
+    # Repairs stay serial. They probe again first, so a transient probe failure
+    # costs one more request instead of a rebuild.
+    local index repaired=0
+    for index in "${!arr[@]}"; do
+        if [[ -e "$work_dir/probes/$index.released" ]]; then
+            cat "$work_dir/probes/$index.log"
+        else
+            process_container_line "${arr[$index]}"
+            repaired=$((repaired + 1))
+        fi
     done
+    echo "[DEBUG] ${#arr[@]} containers checked; ${repaired} needed the serial path"
     # The workflow's publish_metadata job commits cvmfs/log.txt and
     # cvmfs/applist.json for this revision only after this script succeeds.
 }

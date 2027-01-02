@@ -149,6 +149,7 @@ def test_cli_reports_pending_or_error_with_actions_summary(
             "-c",
             "from pathlib import Path; from cvmfs import check_publication as p; "
             "p.os.path.ismount = lambda root: (Path(root)/'mounted').exists(); "
+            "p.CATALOG_RETRY_DELAYS = (0, 0); "
             "raise SystemExit(p.main())",
             "--log",
             str(client),
@@ -158,11 +159,56 @@ def test_cli_reports_pending_or_error_with_actions_summary(
     )
     assert result.returncode == expected, result.stdout + result.stderr
     assert result.stdout.strip() in summary.read_text()
+    assert result.stderr.count("retrying in 0s") == (2 if client_fails else 0)
     if client_fails:
         assert "Cannot establish public CVMFS readiness" in result.stdout
     else:
         assert "revision 123" in result.stdout
         assert "Missing public container: missing" in result.stdout
+
+
+@pytest.mark.parametrize(
+    ("status", "failures", "attempts", "succeeds"),
+    [(16, 2, 3, True), (16, 99, 4, False), (15, 99, 1, False)],
+)
+def test_only_catalog_failures_are_retried_within_bounds(
+    tmp_path, monkeypatch, status, failures, attempts, succeeds
+):
+    roots = tmp_path / "roots"
+    binary = tmp_path / "bin"
+    binary.mkdir()
+    script = binary / "cvmfs2"
+    script.write_text(
+        f"""#!/bin/bash
+echo "${{@: -1}}" >> {roots}
+(( $(wc -l < {roots}) <= {failures} )) && exit {status}
+touch "${{@: -1}}/mounted"
+exec sleep 60
+"""
+    )
+    script.chmod(0o755)
+    unmount = binary / "fusermount"
+    unmount.write_text('#!/bin/bash\nrm "${@: -1}/mounted"\n')
+    unmount.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{binary}:{os.environ['PATH']}")
+    monkeypatch.setattr(
+        publication.os.path, "ismount", lambda root: (Path(root) / "mounted").exists()
+    )
+    monkeypatch.setattr(publication, "_identity", lambda root: ("1", "a" * 40))
+    monkeypatch.setattr(publication, "_inspect_snapshot", lambda root, ids: ())
+    monkeypatch.setattr(publication, "CATALOG_RETRY_DELAYS", (0, 0, 0))
+    log = tmp_path / "log"
+    log.write_text("ready categories:a,\n")
+
+    if succeeds:
+        assert publication.inspect_with_retries(log).missing == ()
+    else:
+        with pytest.raises(publication.PublicationUnavailable, match=f"exit {status}"):
+            publication.inspect_with_retries(log)
+
+    used = roots.read_text().splitlines()
+    assert len(used) == len(set(used)) == attempts
+    assert not any(Path(root).exists() for root in used)
 
 
 def test_client_exit_racing_cleanup_does_not_invalidate_snapshot(client, monkeypatch):
