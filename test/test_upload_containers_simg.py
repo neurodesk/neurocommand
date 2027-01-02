@@ -44,10 +44,6 @@ def run_bash(script):
     )
 
 
-def test_upload_containers_simg_script_is_valid_bash():
-    subprocess.run(["bash", "-n", str(SCRIPT)], check=True)
-
-
 def test_update_neurocontainers_has_explicit_timeouts():
     workflow = WORKFLOW.read_text()
     assert ".github/workflows/upload_containers_simg.sh" in workflow

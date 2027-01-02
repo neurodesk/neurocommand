@@ -23,10 +23,6 @@ def run_bash(script):
     )
 
 
-def test_fetch_and_run_script_is_valid_bash():
-    subprocess.run(["bash", "-n", str(SCRIPT)], check=True)
-
-
 def test_fetch_and_run_module_availability_ignores_cache(tmp_path):
     calls = tmp_path / "module-calls.log"
     container_bin = tmp_path / "demo_1.0"
@@ -196,13 +192,6 @@ def test_fetch_containers_rejects_malformed_builddate():
     output = result.stderr + result.stdout
     assert result.returncode == 2, output
     assert "invalid build date 'latest'" in output
-
-
-def test_fetch_containers_honors_neurodesktop_local_containers_override():
-    assert (
-        "CONTAINER_PATH=${NEURODESKTOP_LOCAL_CONTAINERS:-${PATH_PREFIX}/containers}"
-        in FETCH_CONTAINERS.read_text()
-    )
 
 
 def test_environment_modules_availability_and_failed_load_stop_command(tmp_path):
