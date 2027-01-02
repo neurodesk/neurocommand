@@ -1196,7 +1196,7 @@
     "braid": {
         "apps": {
             "braid 1.0.0": {
-                "version": "20261024",
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2915,7 +2915,7 @@
     "deep-quality-estimation": {
         "apps": {
             "deep-quality-estimation 0.0.3": {
-                "version": "20261024",
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -2931,7 +2931,7 @@
     "deep-quality-estimation_arm64": {
         "apps": {
             "deep-quality-estimation_arm64 0.0.3": {
-                "version": "20261024",
+                "version": "20270101",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4561,7 +4561,7 @@
     "gliomoda": {
         "apps": {
             "gliomoda 0.0.4": {
-                "version": "20261024",
+                "version": "20270102",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -4593,7 +4593,7 @@
     "gliomoda_arm64": {
         "apps": {
             "gliomoda_arm64 0.0.4": {
-                "version": "20261024",
+                "version": "20270102",
                 "exec": "",
                 "apptainer_args": []
             }
@@ -8048,19 +8048,6 @@
         ],
         "citation": "Rorden C, Webster M, Drake C, Jenkinson M, Clayden JD, Li N, Hanayik T (2024) niimath and fslmaths: replication as a method to enhance popular neuroimaging tools. Aperture Neuro.4. doi:10.52294/001c.94384",
         "description": "It is said that `imitation is the sincerest form of flattery`. This project emulates the popular [fslmaths](https://fsl.fmrib.ox.ac.uk/fslcourse/lectures/practicals/intro3/index.html) tool. fslmaths is advertised as a `general image calculator` and is not only one of the foundational tools for FSL's brain imaging pipelines (such as [FEAT](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT)), but has also been widely adopted by many tools. This popularity suggests that it fulfills an important niche. While scientists are often encouraged to discover novel solutions, it sometimes seems that replication is undervalued."
-    },
-    "niistat": {
-        "apps": {
-            "niistat 1.0.20191216": {
-                "version": "20260629",
-                "exec": "",
-                "apptainer_args": []
-            }
-        },
-        "categories": [
-            "statistics"
-        ],
-        "description": "NiiStat is a set of Matlab/Octave scripts for analyzing neuroimaging data."
     },
     "nipype": {
         "apps": {
